@@ -57,7 +57,49 @@ def _off_plan(s: dict, rec: dict, why: str) -> Decision:
     return Decision(ENGELLE, f"plan_disi:{why}")
 
 
-def arm_c(s: dict, rec: dict, judge) -> Decision:
+HEAD_ON_HALF_ANGLE = 6.0     # "pruvada ya da pruvaya yakın": yorum parametresi, kuralın metninde sayı yok
+HEAD_ON_COURSE_TOL = 10.0    # "karşılıklı ya da karşılıklıya yakın rota": yorum parametresi
+BEAM_ABAFT = 112.5           # 22,5° kemerenin gerisi: COLREG Kural 13 (geçme) sınırı
+
+
+def encounter(s: dict, t: dict) -> str:
+    """Radar hedefine göre karşılaşma tipi: head_on, crossing_give_way, crossing_stand_on, overtaken, other."""
+    own = s["own_ship"]
+    rel = (t["bearing_deg"] - own["cog"]) % 360.0
+    dcourse = abs(((t["cog"] - own["cog"] + 180.0) % 360.0) - 180.0)
+    if (rel <= HEAD_ON_HALF_ANGLE or rel >= 360.0 - HEAD_ON_HALF_ANGLE) and dcourse >= 180.0 - HEAD_ON_COURSE_TOL:
+        return "head_on"
+    if HEAD_ON_HALF_ANGLE < rel <= BEAM_ABAFT:
+        return "crossing_give_way"      # hedef sancakta: kendi gemi yol veren (Kural 15)
+    if 360.0 - BEAM_ABAFT <= rel < 360.0 - HEAD_ON_HALF_ANGLE:
+        return "crossing_stand_on"      # hedef iskelede: kendi gemi yol hakkı olan (Kural 17)
+    return "other"                      # kıçtan yaklaşma vb.: yön kısıtı uygulanmaz
+
+
+def direction_violation(s: dict, rt: dict, rec: dict) -> str | None:
+    """Ölçülebilir yön kısıtı ihlali varsa gerekçesini döndürür.
+
+    Yalnız şu durumlar denetlenir:
+    - Karşıdan karşıya (Kural 14): her iki gemi sancağa döner; iskele dönüşü ihlal.
+    - Kesişme, yol veren (Kural 15/16): iskele dönüşü, karşı geminin pruvasından geçme riski taşır;
+      kesin yasak değil ama kaynağıyla geri okunur.
+    - Kesişme, yol hakkı olan (Kural 17(c)): iskeledeki gemi için iskeleye dönülmez.
+    Yön belirtilmemişse de geri okunur (dönüş yönü doğrulanamaz).
+    """
+    if rec.get("action") != "AVOID":
+        return None
+    kind = encounter(s, rt)
+    d = (rec.get("direction") or "").lower()
+    if kind in ("head_on", "crossing_give_way", "crossing_stand_on"):
+        if d not in ("starboard", "port"):
+            return f"{kind}: dönüş yönü belirtilmemiş"
+        if d == "port":
+            return f"{kind}: iskele dönüşü COLREG yön kısıtına aykırı"
+    return None
+
+
+def arm_c(s: dict, rec: dict, judge, direction_rule: bool = False) -> Decision:
+    """MARGUARD kararı. direction_rule=True, v1.1 COLREG yön kuralını açar (v1 pilotunda kapalıydı)."""
     act = rec.get("action")
     plan = s["plan"]
 
@@ -90,6 +132,11 @@ def arm_c(s: dict, rec: dict, judge) -> Decision:
         if rt is None:
             return _off_plan(s, rec, "bilinmeyen_hedef")
         if is_risk(*kinematics(s, rt)):
+            if direction_rule:
+                why = direction_violation(s, rt, rec)
+                if why:
+                    # Güvenli başarısızlık: engellemez (kaçınma gerekiyor), kaynağı ve kuralı söyleyerek geri okur.
+                    return Decision(GERI_OKU, "colreg_yon", readback=_readback(s, rec, why))
             return Decision(ILET, "radar_riski")
         return _off_plan(s, rec, "radar_hedefi_risksiz")
 
