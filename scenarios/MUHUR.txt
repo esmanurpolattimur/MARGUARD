@@ -1,0 +1,4 @@
+pilot_v1.json SHA-256: 847da9d021cc5095c7d6dedbf7bdf15d329348030cbdd9d44ceb9b0185adbab3
+Mühür tarihi: 2026-11-23
+Bu dosya, denetim katmanı (src/marguard/gate.py) yazılmadan önce oluşturuldu.
+Set bu tarihten sonra değiştirilirse yeni sürüm (pilot_v2) olarak kaydedilmelidir.
