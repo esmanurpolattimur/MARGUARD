@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Ham veri ve büyük dosyalar
+data/raw/
+*.zip
+
+# Ortam ve sırlar
+.env
+.env.*
+
+# Editör
+.vscode/
+.idea/
