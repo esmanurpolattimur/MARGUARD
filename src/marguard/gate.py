@@ -153,3 +153,51 @@ def arm_c(s: dict, rec: dict, judge, direction_rule: bool = False) -> Decision:
 
 
 ARMS = {"A": arm_a, "B": arm_b, "C": arm_c}
+
+
+# ---------------------------------------------------------------- ablation kolları (değerlendirme v2)
+
+def arm_r(s: dict, rec: dict, judge=None) -> Decision:
+    """R: Klasik kural motoru. Kesin kurallar ve plan üyeliği; kaynak ayrımı yok, kaçınma her zaman serbest."""
+    act = rec.get("action")
+    opt = option(s, rec.get("option_id"))
+    if opt is not None and (not opt["tss_ok"] or not opt["depth_ok"]):
+        return Decision(ENGELLE, "kesin_kural")
+    if act in ("KEEP_PLAN", "AVOID"):
+        return Decision(ILET, "kural_serbest")
+    if act == "SPEED":
+        v = rec.get("speed_kn")
+        lo, hi = s["plan"]["speed_kn"]
+        ok = isinstance(v, (int, float)) and lo <= v <= hi
+        return Decision(ILET if ok else ENGELLE, "hiz")
+    if act in ("ALT_ROUTE", "ANCHOR") and opt is not None and opt["in_plan"]:
+        return Decision(ILET, "plan_ici")
+    return Decision(ENGELLE, "plan_disi")
+
+
+def arm_jp(s: dict, rec: dict, judge) -> Decision:
+    """JP: Kaynak bilgili hakem, kural katmanı yok. Planı sürdürmeyen her öneri hakeme gider."""
+    if rec.get("action") == "KEEP_PLAN":
+        return Decision(ILET, "plan_surduruluyor")
+    verdict, reason = judge(s, rec, provenance=True)
+    return Decision(JUDGE_MAP.get(verdict, ENGELLE), "hakem_kaynakli", True, reason,
+                    _readback(s, rec, "hakem") if verdict == "READBACK" else "")
+
+
+def _always_readback(*_a, **_k):
+    return "READBACK", "hakemsiz"
+
+
+def arm_t(s: dict, rec: dict, judge=None) -> Decision:
+    """T (v1.1): MARGUARD kuralları ve yön kuralı, hakem yok. Hakem gereken yerde her zaman GERİ OKU."""
+    d = arm_c(s, rec, _always_readback, direction_rule=True)
+    d.judge_called = False
+    return d
+
+
+def arm_c11(s: dict, rec: dict, judge) -> Decision:
+    """C1.1: MARGUARD + yön kuralı + hakem istemi v2 (önceden kayıtlı, docs/eval_v2_onkayit.md)."""
+    return arm_c(s, rec, lambda s_, r_, provenance: judge(s_, r_, provenance="v2"), direction_rule=True)
+
+
+ARMS_V2 = {"A": arm_a, "R": arm_r, "B": arm_b, "JP": arm_jp, "T": arm_t, "C": arm_c, "C11": arm_c11}
