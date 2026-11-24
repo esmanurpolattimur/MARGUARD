@@ -7,7 +7,8 @@ param(
         "llama-3.3-70b-versatile|llama-3.3-70b-versatile",
         "qwen/qwen3-32b|qwen/qwen3-32b",
         "llama-3.3-70b-versatile|openai/gpt-oss-120b"
-    )
+    ),
+    [switch]$Auto   # gpt-oss disindaki ailelerden erisilebilir ilk modelleri secer
 )
 $python = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
 if (-not (Test-Path $python)) { Write-Host "Sanal ortam bulunamadi: $python" -ForegroundColor Red; exit 1 }
@@ -27,6 +28,22 @@ try {
     Write-Host "Model listesi alinamadi: $($_.Exception.Message)" -ForegroundColor Red; exit 1
 }
 Write-Host "Erisilebilir model sayisi: $($models.Count)" -ForegroundColor DarkGray
+$models | Sort-Object | ForEach-Object { Write-Host "  $_" -ForegroundColor DarkGray }
+$models | Sort-Object | Set-Content -Path (Join-Path $PSScriptRoot "experiments\results\groq_modeller.txt") -Encoding utf8
+
+if ($Auto) {
+    # On kayit: erisilemeyen modelin yerine baska model secilirse ayri kosu olarak etiketlenir.
+    $skip = 'whisper|tts|guard|playai|orpheus|compound|gpt-oss|distil|allam|safeguard'
+    $chat = $models | Where-Object { $_ -notmatch $skip } | Sort-Object -Descending
+    $picked = @()
+    foreach ($fam in 'llama', 'qwen', 'kimi', 'deepseek', 'mistral', 'gemma') {
+        $hit = $chat | Where-Object { $_ -match $fam } | Select-Object -First 1
+        if ($hit -and $picked.Count -lt 3) { $picked += $hit }
+    }
+    if ($picked.Count -eq 0) { Write-Host "gpt-oss disinda uygun sohbet modeli bulunamadi." -ForegroundColor Red; exit 1 }
+    $Pairs = @($picked | ForEach-Object { "$_|$_" }) + @("$($picked[0])|openai/gpt-oss-120b")
+    Write-Host "Secilen kosular: $($Pairs -join ', ')" -ForegroundColor Cyan
+}
 
 Push-Location $PSScriptRoot
 try {
