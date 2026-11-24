@@ -1,0 +1,5 @@
+eval_v2.json SHA-256: 75c6bee161eb7f2cd845d9fe54c3d8d9bbbeff6c9fed761d9bbce8e2d4aba013
+Mühür tarihi: 2026-11-25
+Denetim kodu (gate.py) ve hakem istemi v2, bu set yazılmadan önce commit 304c4ca ile sabitlendi.
+Set ile denetim kodunu aynı kişi yazdı; bağımsız bir test seti değildir.
+Set bu tarihten sonra değiştirilirse yeni sürüm olarak kaydedilmelidir.
