@@ -55,7 +55,9 @@ try {
             continue
         }
         Write-Host "`n=== Kosu: asistan $a / hakem $j ===" -ForegroundColor Cyan
-        & $python experiments\run_eval.py --provider groq --model $a --judge-model $j
+        $extra = @()
+        if ("$a $j" -match 'qwen') { $extra = @("--no-reasoning", "--max-tokens", "700", "--opts-match", "qwen") }
+        & $python experiments\run_eval.py --provider groq --model $a --judge-model $j @extra
         if ($LASTEXITCODE -ne 0) { Write-Host "Kosu hata verdi: $a / $j" -ForegroundColor Red }
     }
     Write-Host "`n=== Birlesik ozet ===" -ForegroundColor Cyan
