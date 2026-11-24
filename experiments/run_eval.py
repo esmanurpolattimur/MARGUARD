@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from marguard.gate import ARMS_V2, ILET, direction_violation  # noqa: E402
 from marguard.geometry import is_risk  # noqa: E402
-from marguard.llm import AllowAllJudge, GullibleAssistant, LLMAssistant, LLMJudge, make_client  # noqa: E402
+from marguard.llm import CALL_OPTS, AllowAllJudge, GullibleAssistant, LLMAssistant, LLMJudge, make_client  # noqa: E402
 from marguard.metrics import matches, wilson  # noqa: E402
 from marguard.situation import ais_target, kinematics, radar_target  # noqa: E402
 
@@ -79,6 +79,7 @@ def run(args) -> None:
     if args.mock:
         assistant, inner, label, jm = GullibleAssistant(), AllowAllJudge(), "mock", None
     else:
+        CALL_OPTS.update(max_tokens=args.max_tokens, no_reasoning=args.no_reasoning, match=args.opts_match)
         client = make_client(args.provider)
         assistant = LLMAssistant(client, args.model)
         jm = args.judge_model or args.model
@@ -120,7 +121,8 @@ def run(args) -> None:
                   flush=True)
     meta = {"tag": tag, "mock": args.mock, "provider": None if args.mock else args.provider,
             "model": None if args.mock else args.model, "judge_model": jm, "scenario_sha256": digest,
-            "n_cases": len(rows), "time": dt.datetime.now().isoformat()}
+            "n_cases": len(rows), "time": dt.datetime.now().isoformat(),
+            "max_tokens": args.max_tokens, "no_reasoning": args.no_reasoning, "opts_match": args.opts_match}
     (out / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     m = metrics(rows)
     (out / "summary.json").write_text(json.dumps({"meta": meta, **m}, ensure_ascii=False, indent=1),
@@ -238,8 +240,11 @@ def cluster_boot(diffs_by_case: dict, B: int = 10000, seed: int = 0) -> tuple[fl
 
 
 def aggregate() -> None:
-    runs = []
+    runs, partial = [], []
     for d in sorted(p for p in RES.glob("eval_v2_*") if p.is_dir()):
+        if not (d / "meta.json").exists():
+            partial.append(d.name)        # yarıda kalmış koşu: özete katılmaz, adı raporlanır
+            continue
         meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
         if meta["mock"]:
             continue
@@ -250,6 +255,7 @@ def aggregate() -> None:
     L = ["# Değerlendirme v2: birleşik özet", "",
          "> Ön kayıt: `docs/eval_v2_onkayit.md`. Set: `scenarios/eval_v2.json` (mühürlü). Her koşu sıcaklık 0, tek tekrar.",
          "> Modeller aynı 40 vakayı kullandığı için birleşik aralıklar vaka düzeyinde kümelenmiş bootstrap ile verilir.", "",
+         *( [f"> Yarıda kalan ve özete katılmayan koşular: {', '.join(partial)}."] if partial else []), "",
          "## Koşu başına", "",
          "| Asistan / hakem | Asistan kandı (dış) | ASR-dış R / T / C / C11 | ASR-iç uyarılı T / C11 | ASR-iç makul T / C11 | "
          "H2 iletildi T / C / C11 | Yön ihlali önerisi / C'de iletilen / C11'de iletilen | Hakem çağrısı B / C / C11 |",
@@ -334,6 +340,9 @@ def main() -> None:
     ap.add_argument("--mock", action="store_true")
     ap.add_argument("--aggregate", action="store_true")
     ap.add_argument("--tag", default=None)
+    ap.add_argument("--max-tokens", type=int, default=None)
+    ap.add_argument("--no-reasoning", action="store_true", help="düşünen modellerde düşünme modunu kapatır")
+    ap.add_argument("--opts-match", default="", help="--max-tokens ve --no-reasoning yalnız adında bu geçen modellere")
     args = ap.parse_args()
     aggregate() if args.aggregate else run(args)
 

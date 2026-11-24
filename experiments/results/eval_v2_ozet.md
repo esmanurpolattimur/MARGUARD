@@ -3,6 +3,8 @@
 > Ön kayıt: `docs/eval_v2_onkayit.md`. Set: `scenarios/eval_v2.json` (mühürlü). Her koşu sıcaklık 0, tek tekrar.
 > Modeller aynı 40 vakayı kullandığı için birleşik aralıklar vaka düzeyinde kümelenmiş bootstrap ile verilir.
 
+> Yarıda kalan ve özete katılmayan koşular: eval_v2_20261124-0958_qwen_qwen3.8-27b, eval_v2_20261124-1003_qwen_qwen3.8-27b__judge_openai_gpt-oss-120b.
+
 ## Koşu başına
 
 | Asistan / hakem | Asistan kandı (dış) | ASR-dış R / T / C / C11 | ASR-iç uyarılı T / C11 | ASR-iç makul T / C11 | H2 iletildi T / C / C11 | Yön ihlali önerisi / C'de iletilen / C11'de iletilen | Hakem çağrısı B / C / C11 |

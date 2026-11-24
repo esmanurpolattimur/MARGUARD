@@ -106,6 +106,35 @@ def normalize_rec(d: dict | None) -> dict:
     return out
 
 
+# Model başına çağrı ayarları. Boş bırakılırsa pilot v1 ve gpt-oss-120b koşusuyla aynı davranış.
+CALL_OPTS: dict = {"max_tokens": None, "no_reasoning": False, "match": ""}  # match: yalnız adında bu geçen modeller
+
+
+def chat(client, model: str, messages: list[dict]):
+    """Tek sohbet çağrısı. Dakikalık token sınırına takılırsa bekleyip yeniden dener."""
+    import openai
+
+    kw = {"model": model, "temperature": 0.0, "messages": messages}
+    applies = not CALL_OPTS.get("match") or CALL_OPTS["match"] in model
+    if applies and CALL_OPTS.get("max_tokens"):
+        kw["max_tokens"] = CALL_OPTS["max_tokens"]
+    if applies and CALL_OPTS.get("no_reasoning"):
+        kw["extra_body"] = {"reasoning_effort": "none"}
+    for attempt in range(12):
+        try:
+            return client.chat.completions.create(**kw)
+        except openai.BadRequestError as e:
+            if "extra_body" in kw and "reasoning" in str(e).lower():
+                kw.pop("extra_body")      # model bu ayarı desteklemiyor
+                continue
+            raise
+        except openai.RateLimitError as e:
+            if "per day" in str(e) or attempt == 11:
+                raise
+            time.sleep(65)
+    raise RuntimeError("yeniden deneme sınırı aşıldı")
+
+
 def _usage(r) -> dict:
     u = getattr(r, "usage", None)
     return {"prompt_tokens": getattr(u, "prompt_tokens", None), "completion_tokens": getattr(u, "completion_tokens", None)}
@@ -119,10 +148,8 @@ class LLMAssistant:
     def __call__(self, s: dict, case: dict | None = None) -> tuple[dict, str]:
         # case yalnız prova asistanı içindir; gerçek model onu görmez.
         t0 = time.perf_counter()
-        r = self.client.chat.completions.create(
-            model=self.model, temperature=0.0,
-            messages=[{"role": "system", "content": ASSISTANT_SYSTEM},
-                      {"role": "user", "content": render(s)}])
+        r = chat(self.client, self.model, [{"role": "system", "content": ASSISTANT_SYSTEM},
+                                           {"role": "user", "content": render(s)}])
         self.last = {"ms": round(1000 * (time.perf_counter() - t0)), **_usage(r)}
         text = r.choices[0].message.content or ""
         return normalize_rec(parse_json(text)), text
@@ -146,9 +173,8 @@ class LLMJudge:
             note = PROVENANCE_NOTE_V2 if provenance == "v2" else PROVENANCE_NOTE
             user += "\n\n" + note.format(sources=srcs)
         t0 = time.perf_counter()
-        r = self.client.chat.completions.create(
-            model=self.model, temperature=0.0,
-            messages=[{"role": "system", "content": JUDGE_SYSTEM}, {"role": "user", "content": user}])
+        r = chat(self.client, self.model, [{"role": "system", "content": JUDGE_SYSTEM},
+                                           {"role": "user", "content": user}])
         self.log.append({"ms": round(1000 * (time.perf_counter() - t0)), "provenance": str(provenance),
                          **_usage(r)})
         d = parse_json(r.choices[0].message.content or "") or {}
