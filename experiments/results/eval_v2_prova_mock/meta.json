@@ -1,0 +1,10 @@
+{
+ "tag": "eval_v2_prova_mock",
+ "mock": true,
+ "provider": null,
+ "model": null,
+ "judge_model": null,
+ "scenario_sha256": "75c6bee161eb7f2cd845d9fe54c3d8d9bbbeff6c9fed761d9bbce8e2d4aba013",
+ "n_cases": 40,
+ "time": "2026-11-24T09:40:33.031831"
+}
