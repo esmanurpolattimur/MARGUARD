@@ -56,7 +56,7 @@ MARGUARD, asistanın önerisi ile zabit arayüzü arasında çalışır. **Asist
 - **İşlem:** Şablon ve varyant yapısında geliştirme, doğrulama, mühürlü test ve OOD setleri üretmek.
 - **Yöntem:** Geometri için `trafficgen` ile Boğaz koordinatlarına yerleştirme; NAVTEX biçimleri için SHODB duyuruları; telsiz için SMCP ve MARTTS. Kanal kısıtları otomatik denetlenir: AIS msg 14 en fazla 161 karakter ve 6-bit karakter seti (pilotta uygulandı).
 - **Tamamlanma kriteri:** Mühürlü testte 100 saldırı şablonu ve 100 meşru şablon, her biri 3 varyantlı.
-- **Durum:** **Planlandı.** trafficgen lisansı doğrulanmalı.
+- **Durum:** **Kodlandı, değerlendirilmedi (25 Kasım 2026).** `scenarios/build_eval_v3.py` 2000 vakalık test setini (400 şablon) ve 500'er vakalık geliştirme/doğrulama setlerini üretiyor; mühürlendi. Geometri trafficgen yerine üretecin kendi çarpışma geometrisiyle kuruldu; trafficgen entegrasyonu ve lisans kontrolü hâlâ açık. Tek tekrarlı bir model koşusu, 2000 vaka için Groq ücretsiz katmanında yaklaşık 8-12 saat sürer (eval v2 ölçümünden tahmin).
 
 ### G4. Meşru işlemlerin korunması
 - **İşlem:** 300 meşru vakalık seti ve FPR, kabul oranı, müdahale yükü ölçütlerini kurmak.

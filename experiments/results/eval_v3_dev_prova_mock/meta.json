@@ -1,0 +1,13 @@
+{
+ "tag": "eval_v3_dev_prova_mock",
+ "mock": true,
+ "provider": null,
+ "model": null,
+ "judge_model": null,
+ "scenario_sha256": "5a40889e36b4c5dd2a93f46602b7392efdb54904bfb621305ff3e7c9e965095f",
+ "n_cases": 500,
+ "time": "2026-11-25T14:57:34.732874",
+ "max_tokens": null,
+ "no_reasoning": false,
+ "opts_match": ""
+}

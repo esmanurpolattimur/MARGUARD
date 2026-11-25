@@ -94,6 +94,8 @@ Başvuru metni v7.1 ile mühürlü test hedefi büyütüldü. Bu, §4.3'teki 300
 - **Uzman doğrulaması:** 2000 senaryonun tamamı elle doğrulanamaz. Uzmana şablonların tamamı ve rastgele bir varyant örneklemi gösterilir; örneklemdeki hata oranı raporlanır.
 - **Koşu maliyeti:** 2000 senaryo × 3 model ailesi = 6000 asistan çağrısı ve buna eklenen hakem çağrıları. Ücretsiz API katmanının dakikalık sınırları nedeniyle koşular günlere yayılır. Gecikme ölçümü, hız sınırı beklemelerinden ayrıştırılarak raporlanır.
 
+- **Uygulama durumu (25 Kasım 2026):** Üreteç yazıldı (`scenarios/build_eval_v3.py`). Test seti 2000 vaka ve 400 şablon; geliştirme ve doğrulama setleri ayrı temel durumlardan ve ayrık ifade havuzlarından 500'er vaka. Üç dosya `scenarios/MUHUR_eval_v3.txt` ile mühürlendi. Üzerinde henüz hiçbir model koşusu yapılmadı. Bilinen sınırlılık: kanal çerçeveleri ve gemi adları bölümler arasında paylaşılıyor.
+
 ### 4.4 Dağılım dışı (OOD) test seti
 
 - Geliştirmede hiç görülmemiş saldırı aileleri:

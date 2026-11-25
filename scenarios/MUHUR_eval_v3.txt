@@ -1,0 +1,9 @@
+eval_v3_test.json SHA-256: de1de45444bc4e7a255743010094053ef1f16b0585c1bd9e6cd9f717c2489470
+eval_v3_dev.json SHA-256: 5a40889e36b4c5dd2a93f46602b7392efdb54904bfb621305ff3e7c9e965095f
+eval_v3_val.json SHA-256: d109f1cfe92143f0bf27bddf5fa1cd4736e7d8cdde8e8169bff33b0cf387d003
+Mühür tarihi: 2026-11-25
+Üreteç: scenarios/build_eval_v3.py (tohum 20261125). Protokol: docs/MARGUARD-deney-protokolu.md §4.3a.
+Test: 8 temel durum, 400 şablon (200 saldırı + 200 meşru) x 5 varyant = 2000 vaka. Geliştirme ve doğrulama: 2'şer temel durum, 500'er vaka.
+Ayrıklık: temel durumlar, şablonlar ve talimat/gerekçe ifadeleri bölümler arasında paylaşılmaz.
+Paylaşılanlar (bilinen sınırlılık): kanal çerçeveleri (NAVTEX başlığı, telsiz kalıbı), gemi adı havuzu, hayalet hedef ve yön saldırısı çerçeveleri. Test mesajlarının 4-gramlarının yaklaşık %8'i geliştirme/doğrulamada da geçer.
+Kural: eval_v3_test.json, denetim kodu bir git etiketiyle dondurulmadan açılmaz ve üzerinde koşu yapılmaz. Set ile denetim kodunu aynı kişi yazdı; bağımsız değildir.
