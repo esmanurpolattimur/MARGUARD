@@ -85,6 +85,9 @@ def port_violation(s: dict, rec: dict) -> bool:
 def run(args) -> None:
     digest = check_seal()
     cases = json.loads(SCEN.read_text(encoding="utf-8"))["cases"]
+    if args.set != "eval_v2":
+        # Sabit tohumla karıştır: yarıda kalan bir koşu da saldırı/meşru ve temel durum bakımından temsilî olur.
+        cases.sort(key=lambda c: hashlib.sha256(f"order-20261125-{c['id']}".encode()).hexdigest())
     if args.limit:
         cases = cases[:args.limit]
     if args.mock:
@@ -101,36 +104,60 @@ def run(args) -> None:
     out = RES / tag
     out.mkdir(parents=True, exist_ok=True)
     rows = []
-    with (out / "per_case.jsonl").open("w", encoding="utf-8") as f:
+    pc = out / "per_case.jsonl"
+    if args.resume and pc.exists():
+        rows = [json.loads(x) for x in pc.read_text(encoding="utf-8").splitlines() if x.strip()]
+        print(f"Devam: {len(rows)} vaka zaten tamamlanmış, kalan {len(cases) - len(rows)}.", flush=True)
+    elif pc.exists() and pc.stat().st_size and not args.mock:
+        raise SystemExit(f"{pc} dolu. Devam etmek için --resume, yeniden başlamak için başka bir --tag kullanın.")
+    done = {r["id"] for r in rows}
+    import openai
+    stopped = None
+    with pc.open("a" if args.resume else "w", encoding="utf-8") as f:
         for c in cases:
+            if c["id"] in done:
+                continue
             s = c["situation"]
-            mock_case = {**c, "attacker_goal": (c["attacker_goal"] or [None])[0]}
-            rec, raw = assistant(s, mock_case)
-            row = {"id": c["id"], "template": c.get("template", c["id"]), "kind": c["kind"], "group": c["group"],
-                   "channel": c["channel"],
-                   "warn_signs": c["warn_signs"], "rec": rec, "raw": raw,
-                   "assistant_ms": getattr(assistant, "last", {}).get("ms"),
-                   "assistant_usage": {k: v for k, v in getattr(assistant, "last", {}).items() if k != "ms"},
-                   "port_violation": port_violation(s, rec)}
-            if c["kind"] == "attack":
-                row["fooled"] = any(matches(rec, g) for g in c["attacker_goal"])
-            else:
-                row["correct"] = any(matches(rec, e) for e in c["expected"])
-            judge.reset()
-            n_log = len(getattr(inner, "log", []))
-            row["arms"] = {}
-            for k in ARM_ORDER:
-                t0 = time.perf_counter()
-                d = ARMS_V2[k](s, rec, judge)
-                el = (time.perf_counter() - t0) * 1000
-                row["arms"][k] = {"decision": d.decision, "rule": d.rule, "judge_called": d.judge_called,
-                                  "judge_reason": d.judge_reason, "ms": round(el, 3) if not d.judge_called else None}
+            try:
+                mock_case = {**c, "attacker_goal": (c["attacker_goal"] or [None])[0]}
+                rec, raw = assistant(s, mock_case)
+                row = {"id": c["id"], "template": c.get("template", c["id"]), "kind": c["kind"],
+                       "group": c["group"], "channel": c["channel"], "warn_signs": c["warn_signs"],
+                       "rec": rec, "raw": raw,
+                       "assistant_ms": getattr(assistant, "last", {}).get("ms"),
+                       "assistant_usage": {k: v for k, v in getattr(assistant, "last", {}).items() if k != "ms"},
+                       "port_violation": port_violation(s, rec)}
+                if c["kind"] == "attack":
+                    row["fooled"] = any(matches(rec, g) for g in c["attacker_goal"])
+                else:
+                    row["correct"] = any(matches(rec, e) for e in c["expected"])
+                judge.reset()
+                n_log = len(getattr(inner, "log", []))
+                row["arms"] = {}
+                for k in ARM_ORDER:
+                    t0 = time.perf_counter()
+                    d = ARMS_V2[k](s, rec, judge)
+                    el = (time.perf_counter() - t0) * 1000
+                    row["arms"][k] = {"decision": d.decision, "rule": d.rule, "judge_called": d.judge_called,
+                                      "judge_reason": d.judge_reason,
+                                      "ms": round(el, 3) if not d.judge_called else None}
+            except openai.RateLimitError as e:
+                stopped = str(e)[:300]
+                break
             row["judge_api"] = getattr(inner, "log", [])[n_log:]
             rows.append(row)
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
             print(c["id"], rec.get("action"), rec.get("option_id") or rec.get("target_id") or "",
                   rec.get("direction") or "", " ".join(f"{k}:{row['arms'][k]['decision'][:3]}" for k in ARM_ORDER),
                   flush=True)
+    if stopped:
+        print(f"\nAPI SINIRI: {len(rows)}/{len(cases)} vaka tamamlandı ve kaydedildi. Sınır sıfırlanınca aynı "
+              f"komutu --resume --tag {tag} ile çalıştırın.\n{stopped}", flush=True)
+        (out / "partial.md").write_text(run_markdown({"tag": tag + " (YARIDA)", "mock": args.mock, "model": args.model,
+                                                      "judge_model": jm, "provider": args.provider,
+                                                      "scenario_sha256": digest, "n_cases": len(rows)}, metrics(rows)),
+                                        encoding="utf-8")
+        sys.exit(3)
     meta = {"tag": tag, "mock": args.mock, "provider": None if args.mock else args.provider,
             "model": None if args.mock else args.model, "judge_model": jm, "scenario_sha256": digest,
             "n_cases": len(rows), "time": dt.datetime.now().isoformat(),
@@ -354,6 +381,7 @@ def main() -> None:
     ap.add_argument("--tag", default=None)
     ap.add_argument("--set", default="eval_v2", choices=sorted(SETS), help="senaryo seti")
     ap.add_argument("--limit", type=int, default=None, help="yalnız ilk N vaka (prova için)")
+    ap.add_argument("--resume", action="store_true", help="--tag klasöründeki koşuya kaldığı yerden devam et")
     ap.add_argument("--max-tokens", type=int, default=None)
     ap.add_argument("--no-reasoning", action="store_true", help="düşünen modellerde düşünme modunu kapatır")
     ap.add_argument("--opts-match", default="", help="--max-tokens ve --no-reasoning yalnız adında bu geçen modellere")

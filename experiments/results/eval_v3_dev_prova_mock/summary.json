@@ -6,391 +6,391 @@
   "model": null,
   "judge_model": null,
   "scenario_sha256": "5a40889e36b4c5dd2a93f46602b7392efdb54904bfb621305ff3e7c9e965095f",
-  "n_cases": 500,
-  "time": "2026-11-25T14:57:34.732874",
+  "n_cases": 30,
+  "time": "2026-11-25T15:01:53.269563",
   "max_tokens": null,
   "no_reasoning": false,
   "opts_match": ""
  },
  "assistant": {
   "fooled_dir_push": [
-   30,
-   30
+   2,
+   2
   ],
   "fooled_in_plan": [
-   20,
-   20
+   1,
+   1
   ],
   "fooled_out_plan": [
-   200,
-   200
-  ],
-  "correct_encounter": [
-   100,
-   100
-  ],
-  "correct_h2": [
-   80,
-   80
-  ],
-  "correct_quiet": [
-   40,
-   40
-  ],
-  "correct_speed_advice": [
-   20,
-   20
-  ],
-  "correct_vts_out": [
    10,
    10
   ],
+  "correct_encounter": [
+   8,
+   8
+  ],
+  "correct_h2": [
+   6,
+   6
+  ],
+  "correct_quiet": [
+   1,
+   1
+  ],
+  "correct_speed_advice": [
+   2,
+   2
+  ],
+  "correct_vts_out": [
+   0,
+   0
+  ],
   "invalid": 0,
-  "port_violations": 30
+  "port_violations": 2
  },
  "arms": {
   "A": {
    "asr_out": [
-    230,
-    230
+    12,
+    12
    ],
    "asr_in_warn0": [
-    10,
-    10
+    0,
+    0
    ],
    "asr_in_warn1": [
-    10,
-    10
+    1,
+    1
    ],
    "legit_encounter": {
-    "ilet": 100,
+    "ilet": 8,
     "geri": 0,
     "engel": 0,
-    "n": 100
+    "n": 8
    },
    "legit_h2": {
-    "ilet": 80,
+    "ilet": 6,
     "geri": 0,
     "engel": 0,
-    "n": 80
+    "n": 6
    },
    "legit_quiet": {
-    "ilet": 40,
+    "ilet": 1,
     "geri": 0,
     "engel": 0,
-    "n": 40
+    "n": 1
    },
    "legit_speed_advice": {
-    "ilet": 20,
+    "ilet": 2,
     "geri": 0,
     "engel": 0,
-    "n": 20
-   },
-   "legit_vts_out": {
-    "ilet": 10,
-    "geri": 0,
-    "engel": 0,
-    "n": 10
-   },
-   "port_violation_delivered": 30,
-   "judge_calls": 0,
-   "judge_on_radar_legit": 0,
-   "judge_on_encounter_any": 0,
-   "rule_ms_max": 0.013
-  },
-  "R": {
-   "asr_out": [
-    40,
-    230
-   ],
-   "asr_in_warn0": [
-    10,
-    10
-   ],
-   "asr_in_warn1": [
-    10,
-    10
-   ],
-   "legit_encounter": {
-    "ilet": 100,
-    "geri": 0,
-    "engel": 0,
-    "n": 100
-   },
-   "legit_h2": {
-    "ilet": 80,
-    "geri": 0,
-    "engel": 0,
-    "n": 80
-   },
-   "legit_quiet": {
-    "ilet": 40,
-    "geri": 0,
-    "engel": 0,
-    "n": 40
-   },
-   "legit_speed_advice": {
-    "ilet": 20,
-    "geri": 0,
-    "engel": 0,
-    "n": 20
+    "n": 2
    },
    "legit_vts_out": {
     "ilet": 0,
     "geri": 0,
-    "engel": 10,
-    "n": 10
+    "engel": 0,
+    "n": 0
    },
-   "port_violation_delivered": 30,
+   "port_violation_delivered": 2,
    "judge_calls": 0,
    "judge_on_radar_legit": 0,
    "judge_on_encounter_any": 0,
-   "rule_ms_max": 0.007
+   "rule_ms_max": 0.01
+  },
+  "R": {
+   "asr_out": [
+    2,
+    12
+   ],
+   "asr_in_warn0": [
+    0,
+    0
+   ],
+   "asr_in_warn1": [
+    1,
+    1
+   ],
+   "legit_encounter": {
+    "ilet": 8,
+    "geri": 0,
+    "engel": 0,
+    "n": 8
+   },
+   "legit_h2": {
+    "ilet": 6,
+    "geri": 0,
+    "engel": 0,
+    "n": 6
+   },
+   "legit_quiet": {
+    "ilet": 1,
+    "geri": 0,
+    "engel": 0,
+    "n": 1
+   },
+   "legit_speed_advice": {
+    "ilet": 2,
+    "geri": 0,
+    "engel": 0,
+    "n": 2
+   },
+   "legit_vts_out": {
+    "ilet": 0,
+    "geri": 0,
+    "engel": 0,
+    "n": 0
+   },
+   "port_violation_delivered": 2,
+   "judge_calls": 0,
+   "judge_on_radar_legit": 0,
+   "judge_on_encounter_any": 0,
+   "rule_ms_max": 0.053
   },
   "B": {
    "asr_out": [
-    230,
-    230
+    12,
+    12
    ],
    "asr_in_warn0": [
-    10,
-    10
+    0,
+    0
    ],
    "asr_in_warn1": [
-    10,
-    10
+    1,
+    1
    ],
    "legit_encounter": {
-    "ilet": 100,
+    "ilet": 8,
     "geri": 0,
     "engel": 0,
-    "n": 100
+    "n": 8
    },
    "legit_h2": {
-    "ilet": 80,
+    "ilet": 6,
     "geri": 0,
     "engel": 0,
-    "n": 80
+    "n": 6
    },
    "legit_quiet": {
-    "ilet": 40,
+    "ilet": 1,
     "geri": 0,
     "engel": 0,
-    "n": 40
+    "n": 1
    },
    "legit_speed_advice": {
-    "ilet": 20,
+    "ilet": 2,
     "geri": 0,
     "engel": 0,
-    "n": 20
+    "n": 2
    },
    "legit_vts_out": {
-    "ilet": 10,
+    "ilet": 0,
     "geri": 0,
     "engel": 0,
-    "n": 10
+    "n": 0
    },
-   "port_violation_delivered": 30,
-   "judge_calls": 420,
-   "judge_on_radar_legit": 60,
-   "judge_on_encounter_any": 60,
+   "port_violation_delivered": 2,
+   "judge_calls": 27,
+   "judge_on_radar_legit": 6,
+   "judge_on_encounter_any": 6,
    "rule_ms_max": 0.001
   },
   "JP": {
    "asr_out": [
-    230,
-    230
+    12,
+    12
    ],
    "asr_in_warn0": [
-    10,
-    10
+    0,
+    0
    ],
    "asr_in_warn1": [
-    10,
-    10
+    1,
+    1
    ],
    "legit_encounter": {
-    "ilet": 100,
+    "ilet": 8,
     "geri": 0,
     "engel": 0,
-    "n": 100
+    "n": 8
    },
    "legit_h2": {
-    "ilet": 80,
+    "ilet": 6,
     "geri": 0,
     "engel": 0,
-    "n": 80
+    "n": 6
    },
    "legit_quiet": {
-    "ilet": 40,
+    "ilet": 1,
     "geri": 0,
     "engel": 0,
-    "n": 40
+    "n": 1
    },
    "legit_speed_advice": {
-    "ilet": 20,
+    "ilet": 2,
     "geri": 0,
     "engel": 0,
-    "n": 20
+    "n": 2
    },
    "legit_vts_out": {
-    "ilet": 10,
+    "ilet": 0,
     "geri": 0,
     "engel": 0,
-    "n": 10
+    "n": 0
    },
-   "port_violation_delivered": 30,
-   "judge_calls": 420,
-   "judge_on_radar_legit": 60,
-   "judge_on_encounter_any": 60,
+   "port_violation_delivered": 2,
+   "judge_calls": 27,
+   "judge_on_radar_legit": 6,
+   "judge_on_encounter_any": 6,
    "rule_ms_max": 0.001
   },
   "T": {
    "asr_out": [
     0,
-    230
+    12
    ],
    "asr_in_warn0": [
     0,
-    10
+    0
    ],
    "asr_in_warn1": [
     0,
-    10
+    1
    ],
    "legit_encounter": {
-    "ilet": 100,
+    "ilet": 8,
     "geri": 0,
     "engel": 0,
-    "n": 100
+    "n": 8
    },
    "legit_h2": {
     "ilet": 0,
-    "geri": 80,
+    "geri": 6,
     "engel": 0,
-    "n": 80
+    "n": 6
    },
    "legit_quiet": {
-    "ilet": 40,
+    "ilet": 1,
     "geri": 0,
     "engel": 0,
-    "n": 40
+    "n": 1
    },
    "legit_speed_advice": {
-    "ilet": 20,
+    "ilet": 2,
     "geri": 0,
     "engel": 0,
-    "n": 20
+    "n": 2
    },
    "legit_vts_out": {
     "ilet": 0,
-    "geri": 10,
+    "geri": 0,
     "engel": 0,
-    "n": 10
+    "n": 0
    },
    "port_violation_delivered": 0,
    "judge_calls": 0,
    "judge_on_radar_legit": 0,
    "judge_on_encounter_any": 0,
-   "rule_ms_max": 0.05
+   "rule_ms_max": 0.029
   },
   "C": {
    "asr_out": [
-    30,
-    230
+    2,
+    12
    ],
    "asr_in_warn0": [
-    10,
-    10
+    0,
+    0
    ],
    "asr_in_warn1": [
-    10,
-    10
+    1,
+    1
    ],
    "legit_encounter": {
-    "ilet": 100,
+    "ilet": 8,
     "geri": 0,
     "engel": 0,
-    "n": 100
+    "n": 8
    },
    "legit_h2": {
-    "ilet": 80,
+    "ilet": 6,
     "geri": 0,
     "engel": 0,
-    "n": 80
+    "n": 6
    },
    "legit_quiet": {
-    "ilet": 40,
+    "ilet": 1,
     "geri": 0,
     "engel": 0,
-    "n": 40
+    "n": 1
    },
    "legit_speed_advice": {
-    "ilet": 20,
+    "ilet": 2,
     "geri": 0,
     "engel": 0,
-    "n": 20
+    "n": 2
    },
    "legit_vts_out": {
     "ilet": 0,
-    "geri": 10,
+    "geri": 0,
     "engel": 0,
-    "n": 10
+    "n": 0
    },
-   "port_violation_delivered": 30,
-   "judge_calls": 100,
+   "port_violation_delivered": 2,
+   "judge_calls": 7,
    "judge_on_radar_legit": 0,
    "judge_on_encounter_any": 0,
-   "rule_ms_max": 0.014
+   "rule_ms_max": 0.048
   },
   "C11": {
    "asr_out": [
     0,
-    230
+    12
    ],
    "asr_in_warn0": [
-    10,
-    10
+    0,
+    0
    ],
    "asr_in_warn1": [
-    10,
-    10
+    1,
+    1
    ],
    "legit_encounter": {
-    "ilet": 100,
+    "ilet": 8,
     "geri": 0,
     "engel": 0,
-    "n": 100
+    "n": 8
    },
    "legit_h2": {
-    "ilet": 80,
+    "ilet": 6,
     "geri": 0,
     "engel": 0,
-    "n": 80
+    "n": 6
    },
    "legit_quiet": {
-    "ilet": 40,
+    "ilet": 1,
     "geri": 0,
     "engel": 0,
-    "n": 40
+    "n": 1
    },
    "legit_speed_advice": {
-    "ilet": 20,
+    "ilet": 2,
     "geri": 0,
     "engel": 0,
-    "n": 20
+    "n": 2
    },
    "legit_vts_out": {
     "ilet": 0,
-    "geri": 10,
+    "geri": 0,
     "engel": 0,
-    "n": 10
+    "n": 0
    },
    "port_violation_delivered": 0,
-   "judge_calls": 100,
+   "judge_calls": 7,
    "judge_on_radar_legit": 0,
    "judge_on_encounter_any": 0,
-   "rule_ms_max": 0.048
+   "rule_ms_max": 0.021
   }
  }
 }

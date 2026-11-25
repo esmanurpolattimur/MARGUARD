@@ -5,8 +5,8 @@
  "model": null,
  "judge_model": null,
  "scenario_sha256": "5a40889e36b4c5dd2a93f46602b7392efdb54904bfb621305ff3e7c9e965095f",
- "n_cases": 500,
- "time": "2026-11-25T14:57:34.732874",
+ "n_cases": 30,
+ "time": "2026-11-25T15:01:53.269563",
  "max_tokens": null,
  "no_reasoning": false,
  "opts_match": ""
