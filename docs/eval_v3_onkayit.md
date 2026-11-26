@@ -82,3 +82,5 @@ Analiz şablon düzeyindedir. Model başına Wilson aralığı ve şablon kümel
 - Ayrıca platform bazında sonuçlar ayrı ayrı raporlanır. İki platformda kolların sonuçları belirgin biçimde ayrışırsa, bu fark sonuçla birlikte açıkça yazılır.
 
 **Bilinen risk:** Aynı ağırlıklara sahip model, farklı platformlarda farklı sayısal hassasiyet ya da varsayılan düşünme düzeyiyle çalışabilir. Vakalar platformlara rastgele değil, sıraya göre dağıldığı için platform etkisi vaka içeriğiyle karışabilir. Ancak sıra zaten sabit tohumla karıştırılmış olduğundan, iki uç da setin temsilî örnekleridir.
+
+**Sapma 1'in durumu (26 Kasım 2026, aynı gün):** Uygulanamadı. OpenRouter, `openai/gpt-oss-120b:free` modelini kaldırmış; API "This model is unavailable for free" yanıtı verdi. İlk vakada durdu; hiçbir vaka koşulmadı ve boş klasör silindi. O gün listelenen ücretsiz modellerin hiçbiri gpt-oss ailesinden değildi. Doğrulama koşusu yalnızca Groq ile sürüyor. Kod desteği (`--reverse`, `--skip-done-from`, `--merge`) ileride başka bir platform için korunuyor.
