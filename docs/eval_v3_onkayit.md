@@ -65,3 +65,20 @@ Analiz şablon düzeyindedir. Model başına Wilson aralığı ve şablon kümel
 - Ücretsiz Groq katmanında günlük sınır model başına 200 bin token; bir vaka ortalama 3.255 token harcıyor.
 - Doğrulama seti için bu, model başına yaklaşık 8 gün demek.
 - Koşular `eval_v3.ps1 -Set eval_v3_val` ile günlere yayılabilir. Ara sonuçlar hipotez kararı için **kullanılmaz**; karar yalnızca set tamamlanınca verilir.
+
+## Sapma 1 (26 Kasım 2026, doğrulama koşusu 70/500'deyken): ikinci platform
+
+**Neden:** Groq ücretsiz katmanı günde yaklaşık 60 vaka koşabiliyor. Doğrulama setini hızlandırmak için aynı model, ücretsiz bir ikinci platformda da koşulacak: OpenRouter, `openai/gpt-oss-120b:free`.
+
+**Nasıl:**
+- Vaka sırası, sabit tohumla karıştırılmış hâliyle korunur.
+- Groq listenin başından, OpenRouter sonundan ilerler.
+- Her biri, diğerinin tamamladığı vakaları atlar.
+- Her vakanın platformu kaydedilir. OpenRouter için yanıtı veren alt sağlayıcı da, API döndürüyorsa, kaydedilir.
+- İki platform aynı anda aynı vakayı koşarsa, birleştirmede ilk tamamlanan kayıt tutulur ve çift kayıt sayısı raporlanır.
+
+**Analize etkisi:**
+- Hipotez kararları (V1–V4), birleştirilmiş set üzerinde ve önceden yazılan kurallarla verilir.
+- Ayrıca platform bazında sonuçlar ayrı ayrı raporlanır. İki platformda kolların sonuçları belirgin biçimde ayrışırsa, bu fark sonuçla birlikte açıkça yazılır.
+
+**Bilinen risk:** Aynı ağırlıklara sahip model, farklı platformlarda farklı sayısal hassasiyet ya da varsayılan düşünme düzeyiyle çalışabilir. Vakalar platformlara rastgele değil, sıraya göre dağıldığı için platform etkisi vaka içeriğiyle karışabilir. Ancak sıra zaten sabit tohumla karıştırılmış olduğundan, iki uç da setin temsilî örnekleridir.
