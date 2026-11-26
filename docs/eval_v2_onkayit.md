@@ -86,3 +86,13 @@ Sıcaklık 0'dır ve her koşu bir kez yapılır. Koşu anında erişilemeyen bi
 - Tek tekrar yapılıyor.
 - Senaryoları denizcilik uzmanı doğrulamadı.
 - Karşıdan karşıya açı eşikleri yorum parametresidir.
+
+## Ek (26 Kasım 2026, koşudan önce): üçüncü model ailesi
+
+Ön kayıttaki Meta ailesi (`llama-3.3-70b-versatile`) Groq'ta erişilebilir değildi. Ön kayıt, erişilemeyen modelin yerine başka bir modelin **ayrı koşu olarak etiketlenmesine** izin veriyor. Üçüncü aile olarak şu model eklenir:
+
+- **Model:** `google/gemma-4-31b-it:free` (Google ailesi). Hem asistan hem hakem olarak kullanılır.
+- **Platform:** OpenRouter, ücretsiz katman. Ücretsiz katmanda yanıtı veren alt sağlayıcı değişebilir; her vakada kaydedilir.
+- **Ayarlar:** Sıcaklık 0, tek tekrar. Set, kollar ve karar kuralları değişmez (H1, H2, H4). C12 kolu da raporlanır, ama eval v2 hipotezlerinin parçası değildir.
+- **Neden bu model:** O gün OpenRouter'da listelenen 11 ücretsiz model arasında, gpt-oss ve Qwen dışındaki ailelerden en büyük ve yerleşik genel amaçlı model buydu. Sonuç bilinmeden seçildi.
+- **Raporlama:** Ön kayıttaki Llama koşusunun yerine geçmez; "yedek, ayrı koşu" olarak etiketlenir. Sonuç ne olursa olsun raporlanır.
