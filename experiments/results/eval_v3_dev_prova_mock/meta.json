@@ -6,7 +6,7 @@
  "judge_model": null,
  "scenario_sha256": "5a40889e36b4c5dd2a93f46602b7392efdb54904bfb621305ff3e7c9e965095f",
  "n_cases": 30,
- "time": "2026-11-25T15:01:53.269563",
+ "time": "2026-11-26T14:06:19.629783",
  "max_tokens": null,
  "no_reasoning": false,
  "opts_match": ""

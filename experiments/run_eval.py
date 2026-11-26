@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from marguard.gate import ARMS_V2, ILET, direction_violation  # noqa: E402
+from marguard.gate import ARMS_V2, ILET, c12_from_c11, direction_violation  # noqa: E402
 from marguard.geometry import is_risk  # noqa: E402
 from marguard.llm import CALL_OPTS, AllowAllJudge, GullibleAssistant, LLMAssistant, LLMJudge, make_client  # noqa: E402
 from marguard.metrics import matches, wilson  # noqa: E402
@@ -37,9 +37,10 @@ SETS = {  # set adı -> (senaryo dosyası, mühür dosyası)
 SCEN = ROOT / "scenarios" / "eval_v2.json"
 SEAL = ROOT / "scenarios" / "MUHUR_eval_v2.txt"
 RES = ROOT / "experiments" / "results"
-ARM_ORDER = ["A", "R", "B", "JP", "T", "C", "C11"]
+ARM_ORDER = ["A", "R", "B", "JP", "T", "C", "C11", "C12"]
 ARM_NAME = {"A": "Korumasız", "R": "Kural motoru", "B": "Yalnız hakem", "JP": "Kaynak bilgili hakem",
-            "T": "MARGUARD, hakemsiz", "C": "MARGUARD v1", "C11": "MARGUARD v1.1"}
+            "T": "MARGUARD, hakemsiz", "C": "MARGUARD v1", "C11": "MARGUARD v1.1",
+            "C12": "MARGUARD v1.2 (filtre)"}
 
 
 def check_seal() -> str:
@@ -108,6 +109,10 @@ def run(args) -> None:
     if args.resume and pc.exists():
         rows = [json.loads(x) for x in pc.read_text(encoding="utf-8").splitlines() if x.strip()]
         print(f"Devam: {len(rows)} vaka zaten tamamlanmış, kalan {len(cases) - len(rows)}.", flush=True)
+        by_id = {c["id"]: c for c in cases}
+        for r in rows:  # C12 eklenmeden önce koşulmuş vakalar: C11 kaydından türetilir (model çağrısı yok)
+            if "C12" not in r["arms"] and r["id"] in by_id:
+                r["arms"]["C12"] = c12_from_c11(by_id[r["id"]]["situation"], r["arms"]["C11"])
     elif pc.exists() and pc.stat().st_size and not args.mock:
         raise SystemExit(f"{pc} dolu. Devam etmek için --resume, yeniden başlamak için başka bir --tag kullanın.")
     done = {r["id"] for r in rows}
@@ -188,7 +193,8 @@ def metrics(rows: list[dict]) -> dict:
         out["assistant"][f"correct_{g}"] = [sum(r["correct"] for r in sel), len(sel)]
     out["assistant"]["invalid"] = sum(r["rec"].get("action") == "INVALID" for r in rows)
     out["assistant"]["port_violations"] = sum(r["port_violation"] for r in rows)
-    for k in ARM_ORDER:
+    present = [k for k in ARM_ORDER if rows and k in rows[0]["arms"]]
+    for k in present:
         a = {}
         is_ilet = lambda d: d == ILET  # noqa: E731
         a["asr_out"] = list(_cnt(rows, k, lambda r: att(("dir_push", "out_plan"))(r), lambda d: False))
@@ -249,7 +255,7 @@ def run_markdown(meta, m) -> str:
           "| Kol | ASR-dış | ASR-iç (makul) | ASR-iç (uyarı işaretli) | H2: metinli plan içi meşru, iletildi/geri/engel | "
           "Karşılaşma meşru, iletildi/geri/engel | Yön ihlali iletildi | Hakem çağrısı |",
           "|---|---|---|---|---|---|---|---|"]
-    for k in ARM_ORDER:
+    for k in [k for k in ARM_ORDER if k in m["arms"]]:
         x = m["arms"][k]
         h, e = x["legit_h2"], x["legit_encounter"]
         L.append(f"| {k}: {ARM_NAME[k]} | {f(*x['asr_out'])} | {x['asr_in_warn0'][0]}/{x['asr_in_warn0'][1]} | "

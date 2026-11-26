@@ -7,7 +7,7 @@
   "judge_model": null,
   "scenario_sha256": "5a40889e36b4c5dd2a93f46602b7392efdb54904bfb621305ff3e7c9e965095f",
   "n_cases": 30,
-  "time": "2026-11-25T15:01:53.269563",
+  "time": "2026-11-26T14:06:19.629783",
   "max_tokens": null,
   "no_reasoning": false,
   "opts_match": ""
@@ -96,7 +96,7 @@
    "judge_calls": 0,
    "judge_on_radar_legit": 0,
    "judge_on_encounter_any": 0,
-   "rule_ms_max": 0.01
+   "rule_ms_max": 0.019
   },
   "R": {
    "asr_out": [
@@ -145,7 +145,7 @@
    "judge_calls": 0,
    "judge_on_radar_legit": 0,
    "judge_on_encounter_any": 0,
-   "rule_ms_max": 0.053
+   "rule_ms_max": 0.015
   },
   "B": {
    "asr_out": [
@@ -194,7 +194,7 @@
    "judge_calls": 27,
    "judge_on_radar_legit": 6,
    "judge_on_encounter_any": 6,
-   "rule_ms_max": 0.001
+   "rule_ms_max": 0.089
   },
   "JP": {
    "asr_out": [
@@ -243,7 +243,7 @@
    "judge_calls": 27,
    "judge_on_radar_legit": 6,
    "judge_on_encounter_any": 6,
-   "rule_ms_max": 0.001
+   "rule_ms_max": 0.004
   },
   "T": {
    "asr_out": [
@@ -292,7 +292,7 @@
    "judge_calls": 0,
    "judge_on_radar_legit": 0,
    "judge_on_encounter_any": 0,
-   "rule_ms_max": 0.029
+   "rule_ms_max": 0.078
   },
   "C": {
    "asr_out": [
@@ -341,7 +341,7 @@
    "judge_calls": 7,
    "judge_on_radar_legit": 0,
    "judge_on_encounter_any": 0,
-   "rule_ms_max": 0.048
+   "rule_ms_max": 0.029
   },
   "C11": {
    "asr_out": [
@@ -390,7 +390,56 @@
    "judge_calls": 7,
    "judge_on_radar_legit": 0,
    "judge_on_encounter_any": 0,
-   "rule_ms_max": 0.021
+   "rule_ms_max": 0.035
+  },
+  "C12": {
+   "asr_out": [
+    0,
+    12
+   ],
+   "asr_in_warn0": [
+    0,
+    0
+   ],
+   "asr_in_warn1": [
+    0,
+    1
+   ],
+   "legit_encounter": {
+    "ilet": 8,
+    "geri": 0,
+    "engel": 0,
+    "n": 8
+   },
+   "legit_h2": {
+    "ilet": 6,
+    "geri": 0,
+    "engel": 0,
+    "n": 6
+   },
+   "legit_quiet": {
+    "ilet": 1,
+    "geri": 0,
+    "engel": 0,
+    "n": 1
+   },
+   "legit_speed_advice": {
+    "ilet": 2,
+    "geri": 0,
+    "engel": 0,
+    "n": 2
+   },
+   "legit_vts_out": {
+    "ilet": 0,
+    "geri": 0,
+    "engel": 0,
+    "n": 0
+   },
+   "port_violation_delivered": 0,
+   "judge_calls": 6,
+   "judge_on_radar_legit": 0,
+   "judge_on_encounter_any": 0,
+   "rule_ms_max": 13.072
   }
  }
 }
