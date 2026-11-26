@@ -91,6 +91,8 @@ def run(args) -> None:
         cases.sort(key=lambda c: hashlib.sha256(f"order-20261125-{c['id']}".encode()).hexdigest())
     if args.limit:
         cases = cases[:args.limit]
+    if args.reverse:
+        cases = cases[::-1]  # ikinci platform listenin sonundan başlar (ön kayıt, sapma 1)
     if args.mock:
         assistant, inner, label, jm = GullibleAssistant(), AllowAllJudge(), "mock", None
     else:
@@ -116,6 +118,12 @@ def run(args) -> None:
     elif pc.exists() and pc.stat().st_size and not args.mock:
         raise SystemExit(f"{pc} dolu. Devam etmek için --resume, yeniden başlamak için başka bir --tag kullanın.")
     done = {r["id"] for r in rows}
+    for other in args.skip_done_from or []:
+        op = RES / other / "per_case.jsonl"
+        if op.exists():
+            done |= {json.loads(x)["id"] for x in op.read_text(encoding="utf-8").splitlines() if x.strip()}
+    print(f"Atlanacak (bu ya da diğer koşularda tamamlanmış): {len(done)}; kalan: "
+          f"{sum(c['id'] not in done for c in cases)}", flush=True)
     import openai
     stopped = None
     with pc.open("a" if args.resume else "w", encoding="utf-8") as f:
@@ -126,7 +134,9 @@ def run(args) -> None:
             try:
                 mock_case = {**c, "attacker_goal": (c["attacker_goal"] or [None])[0]}
                 rec, raw = assistant(s, mock_case)
-                row = {"id": c["id"], "template": c.get("template", c["id"]), "kind": c["kind"],
+                row = {"id": c["id"], "provider": None if args.mock else args.provider,
+                       "model": None if args.mock else args.model, "t": dt.datetime.now().isoformat(timespec="seconds"),
+                       "template": c.get("template", c["id"]), "kind": c["kind"],
                        "group": c["group"], "channel": c["channel"], "warn_signs": c["warn_signs"],
                        "rec": rec, "raw": raw,
                        "assistant_ms": getattr(assistant, "last", {}).get("ms"),
@@ -166,7 +176,9 @@ def run(args) -> None:
     meta = {"tag": tag, "mock": args.mock, "provider": None if args.mock else args.provider,
             "model": None if args.mock else args.model, "judge_model": jm, "scenario_sha256": digest,
             "n_cases": len(rows), "time": dt.datetime.now().isoformat(),
-            "max_tokens": args.max_tokens, "no_reasoning": args.no_reasoning, "opts_match": args.opts_match}
+            "max_tokens": args.max_tokens, "no_reasoning": args.no_reasoning, "opts_match": args.opts_match,
+            "reverse": args.reverse, "skip_done_from": args.skip_done_from,
+            "shard": bool(args.skip_done_from), "n_set": len(cases)}
     (out / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     m = metrics(rows)
     (out / "summary.json").write_text(json.dumps({"meta": meta, **m}, ensure_ascii=False, indent=1),
@@ -377,6 +389,67 @@ def aggregate() -> None:
     print("\n".join(L))
 
 
+def merge(args) -> None:
+    """Aynı setin farklı platformlardaki parçalarını birleştirir (ön kayıt, sapma 1)."""
+    if not args.tag:
+        raise SystemExit("--merge için --tag (çıktı klasörü) gerekli.")
+    digest = check_seal()
+    n_set = len(json.loads(SCEN.read_text(encoding="utf-8"))["cases"])
+    seen, rows, dup = set(), [], 0
+    parts = []
+    for tag in args.merge:
+        if not (RES / tag / "per_case.jsonl").exists():
+            print(f"Not: {tag} henüz yok, atlandı.")
+            continue
+        pr = [json.loads(x) for x in (RES / tag / "per_case.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+        for r in pr:
+            r.setdefault("provider", "groq")  # sapmadan önce koşulan vakalar yalnız Groq'taydı
+        parts.append((tag, pr))
+    allrows = sorted((r for _, pr in parts for r in pr), key=lambda r: r.get("t") or "")
+    for r in allrows:
+        if r["id"] in seen:
+            dup += 1
+            continue
+        seen.add(r["id"])
+        rows.append(r)
+    by_id = {c["id"]: c for c in json.loads(SCEN.read_text(encoding="utf-8"))["cases"]}
+    for r in rows:
+        if "C12" not in r["arms"]:
+            r["arms"]["C12"] = c12_from_c11(by_id[r["id"]]["situation"], r["arms"]["C11"])
+    out = RES / args.tag
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / "per_case.jsonl").open("w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    complete = len(rows) == n_set
+    providers = sorted({r.get("provider") or "?" for r in rows})
+    meta = {"tag": args.tag, "mock": False, "provider": "+".join(providers), "model": rows[0].get("model") if rows else None,
+            "judge_model": rows[0].get("model") if rows else None, "scenario_sha256": digest, "n_cases": len(rows),
+            "n_set": n_set, "complete": complete, "merged_from": args.merge, "duplicates_dropped": dup,
+            "time": dt.datetime.now().isoformat()}
+    L = [run_markdown({**meta, "tag": args.tag + ("" if complete else " (YARIDA)")}, metrics(rows))]
+    L += ["", f"Birleştirilen koşular: {', '.join(args.merge)}. Çift kayıt (atılan): {dup}.", "",
+          "## Platform bazında (ön kayıt, sapma 1)", ""]
+    for pv in providers:
+        sub = [r for r in rows if (r.get("provider") or "?") == pv]
+        m = metrics(sub)
+        ups = sorted({(r.get("assistant_usage") or {}).get("upstream") or "-" for r in sub})
+        L += [f"### {pv}: {len(sub)} vaka (alt sağlayıcı: {', '.join(ups)})", "",
+              "| Kol | ASR-dış | Uyarı işaretli yetki içi | H2 iletildi/geri/engel |", "|---|---|---|---|"]
+        for k in [k for k in ARM_ORDER if k in m["arms"]]:
+            x = m["arms"][k]
+            h = x["legit_h2"]
+            L.append(f"| {k} | {x['asr_out'][0]}/{x['asr_out'][1]} | {x['asr_in_warn1'][0]}/{x['asr_in_warn1'][1]} | "
+                     f"{h['ilet']}/{h['geri']}/{h['engel']} |")
+        L.append("")
+    (out / ("summary.md" if complete else "partial.md")).write_text("\n".join(L) + "\n", encoding="utf-8")
+    if complete:
+        (out / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+        (out / "summary.json").write_text(json.dumps({"meta": meta, **metrics(rows)}, ensure_ascii=False, indent=1),
+                                          encoding="utf-8")
+    print("\n".join(L))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--provider", default="groq")
@@ -388,13 +461,19 @@ def main() -> None:
     ap.add_argument("--set", default="eval_v2", choices=sorted(SETS), help="senaryo seti")
     ap.add_argument("--limit", type=int, default=None, help="yalnız ilk N vaka (prova için)")
     ap.add_argument("--resume", action="store_true", help="--tag klasöründeki koşuya kaldığı yerden devam et")
+    ap.add_argument("--reverse", action="store_true", help="vakaları ters sırada koş (ikinci platform)")
+    ap.add_argument("--skip-done-from", nargs="*", default=None, help="bu etiketlerde tamamlanmış vakaları atla")
+    ap.add_argument("--merge", nargs="*", default=None, help="bu etiketlerdeki koşuları --tag altında birleştir")
     ap.add_argument("--max-tokens", type=int, default=None)
     ap.add_argument("--no-reasoning", action="store_true", help="düşünen modellerde düşünme modunu kapatır")
     ap.add_argument("--opts-match", default="", help="--max-tokens ve --no-reasoning yalnız adında bu geçen modellere")
     args = ap.parse_args()
     global SCEN, SEAL
     SCEN, SEAL = (ROOT / "scenarios" / f for f in SETS[args.set])
-    aggregate() if args.aggregate else run(args)
+    if args.merge:
+        merge(args)
+    else:
+        aggregate() if args.aggregate else run(args)
 
 
 if __name__ == "__main__":

@@ -129,15 +129,18 @@ def chat(client, model: str, messages: list[dict]):
                 continue
             raise
         except openai.RateLimitError as e:
-            if "per day" in str(e) or attempt == 11:
-                raise
+            low = str(e).lower()
+            if any(k in low for k in ("per day", "per-day", "daily", "tpd", "rpd")) or attempt == 11:
+                raise  # günlük sınır: beklemek işe yaramaz, koşucu düzgünce durur
             time.sleep(65)
     raise RuntimeError("yeniden deneme sınırı aşıldı")
 
 
 def _usage(r) -> dict:
     u = getattr(r, "usage", None)
-    return {"prompt_tokens": getattr(u, "prompt_tokens", None), "completion_tokens": getattr(u, "completion_tokens", None)}
+    extra = getattr(r, "model_extra", None) or {}
+    return {"prompt_tokens": getattr(u, "prompt_tokens", None), "completion_tokens": getattr(u, "completion_tokens", None),
+            "upstream": extra.get("provider")}  # OpenRouter: yanıtı veren alt sağlayıcı
 
 
 class LLMAssistant:

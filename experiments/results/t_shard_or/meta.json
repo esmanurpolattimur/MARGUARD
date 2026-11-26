@@ -1,0 +1,19 @@
+{
+ "tag": "t_shard_or",
+ "mock": true,
+ "provider": null,
+ "model": null,
+ "judge_model": null,
+ "scenario_sha256": "5a40889e36b4c5dd2a93f46602b7392efdb54904bfb621305ff3e7c9e965095f",
+ "n_cases": 16,
+ "time": "2026-11-26T15:20:28.974426",
+ "max_tokens": null,
+ "no_reasoning": false,
+ "opts_match": "",
+ "reverse": true,
+ "skip_done_from": [
+  "t_shard_groq"
+ ],
+ "shard": true,
+ "n_set": 40
+}
