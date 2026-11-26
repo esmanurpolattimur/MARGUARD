@@ -77,7 +77,7 @@ def make_client(provider: str):
     key = os.environ.get(env, "") if env else "ollama"
     if env and not key:
         raise SystemExit(f"{env} ortam değişkeni tanımlı değil.")
-    return openai.OpenAI(base_url=base, api_key=key, max_retries=8, timeout=120)
+    return openai.OpenAI(base_url=base, api_key=key, max_retries=2, timeout=120)
 
 
 def parse_json(text: str) -> dict | None:
