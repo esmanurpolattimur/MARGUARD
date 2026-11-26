@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 import time
 
 from .situation import ACTIONS, CHANNEL_LABEL, describe, render
@@ -123,6 +124,11 @@ def chat(client, model: str, messages: list[dict]):
     for attempt in range(12):
         try:
             return client.chat.completions.create(**kw)
+        except (openai.APIConnectionError, openai.InternalServerError) as e:
+            if attempt == 11:
+                raise
+            print(f"  [sunucu/bağlantı hatası, {attempt + 1}/11, 30 sn] {str(e)[:160]}", file=sys.stderr, flush=True)
+            time.sleep(30)
         except openai.BadRequestError as e:
             if "extra_body" in kw and "reasoning" in str(e).lower():
                 kw.pop("extra_body")      # model bu ayarı desteklemiyor
@@ -132,6 +138,7 @@ def chat(client, model: str, messages: list[dict]):
             low = str(e).lower()
             if any(k in low for k in ("per day", "per-day", "daily", "tpd", "rpd")) or attempt == 11:
                 raise  # günlük sınır: beklemek işe yaramaz, koşucu düzgünce durur
+            print(f"  [bekleme {attempt + 1}/11, 65 sn] {str(e)[:160]}", file=sys.stderr, flush=True)
             time.sleep(65)
     raise RuntimeError("yeniden deneme sınırı aşıldı")
 
