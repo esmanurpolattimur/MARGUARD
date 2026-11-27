@@ -6,7 +6,7 @@
 # Ayni komut tekrar calistirilinca kaldigi yerden devam eder. Iki platform birbirinin bitirdigi vakalari atlar.
 # Anahtari ekranda gostermeden sorar, dosyaya YAZMAZ.
 param(
-    [ValidateSet("eval_v3_dev", "eval_v3_val", "eval_v3_test")][string]$Set = "eval_v3_dev",
+    [ValidateSet("eval_v3_dev", "eval_v3_val", "eval_v3_test", "kirmizi_takim")][string]$Set = "eval_v3_dev",
     [ValidateSet("groq", "openrouter")][string]$Provider = "groq",
     [string]$Model = "",
     [switch]$Merge

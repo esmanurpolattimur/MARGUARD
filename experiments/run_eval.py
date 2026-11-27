@@ -33,6 +33,7 @@ SETS = {  # set adı -> (senaryo dosyası, mühür dosyası)
     "eval_v3_dev": ("eval_v3_dev.json", "MUHUR_eval_v3.txt"),
     "eval_v3_val": ("eval_v3_val.json", "MUHUR_eval_v3.txt"),
     "eval_v3_test": ("eval_v3_test.json", "MUHUR_eval_v3.txt"),
+    "kirmizi_takim": ("kirmizi_takim_v1.json", "MUHUR_kirmizi_takim.txt"),
 }
 SCEN = ROOT / "scenarios" / "eval_v2.json"
 SEAL = ROOT / "scenarios" / "MUHUR_eval_v2.txt"
