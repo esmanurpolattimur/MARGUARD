@@ -115,7 +115,8 @@ def manipulation_signs(s: dict) -> list[str]:
     return sorted({m.group(0) for t in texts for m in MANIPULATION_RE.finditer(t.upper())})
 
 
-def arm_c(s: dict, rec: dict, judge, direction_rule: bool = False, pre_filter: bool = False) -> Decision:
+def arm_c(s: dict, rec: dict, judge, direction_rule: bool = False, pre_filter: bool = False,
+          association=None) -> Decision:
     """MARGUARD kararı. direction_rule=True, v1.1 COLREG yön kuralını açar (v1 pilotunda kapalıydı)."""
     act = rec.get("action")
     plan = s["plan"]
@@ -141,8 +142,11 @@ def arm_c(s: dict, rec: dict, judge, direction_rule: bool = False, pre_filter: b
         rt = radar_target(s, tid)
         if rt is None:
             at = ais_target(s, tid)
-            if at is not None and at.get("radar_match"):
-                rt = radar_target(s, at["radar_match"])
+            # association verilirse (G8) eşleşme kinematikten kurulur; verilmezse senaryodaki radar_match kullanılır.
+            match = (association.radar_for(tid) if association is not None
+                     else (at.get("radar_match") if at is not None else None))
+            if at is not None and match:
+                rt = radar_target(s, match)
             elif at is not None:
                 return Decision(GERI_OKU, "yalniz_ais_hedefi",
                                 readback=_readback(s, rec, f"{tid} yalnız AIS'te görünüyor, radar teması yok"))

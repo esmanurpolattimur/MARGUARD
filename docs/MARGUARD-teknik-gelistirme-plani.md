@@ -80,7 +80,7 @@ MARGUARD, asistanın önerisi ile zabit arayüzü arasında çalışır. **Asist
 ### G8. Radar/AIS/GNSS tutarlılık katmanı
 - **İşlem:** Senaryoda hazır verilen `radar_match` alanı yerine konum, hız ve rota kapısıyla basit bir ilişkilendirme yapmak. GNSS konumunu radar sabit hedefleriyle karşılaştıran bir tutarlılık bayrağı eklemek.
 - **Not:** Radar–AIS ilişkilendirmesiyle sahtecilik tespiti literatürde vardır (Zhang ve ark., Remote Sensing 12(4):702, 2020). MARGUARD'ın katkısı tespitin kendisi değil, **tespit sonucunun dil modeli önerisinin yetkisine bağlanmasıdır.**
-- **Durum:** **Planlandı.**
+- **Durum:** **Kodlandı ve benzetimle sınandı, gerçek sensör verisiyle sınanmadı (27 Kasım 2026).** `src/marguard/association.py`: kapı + bire bir atama, çekişme kuralı, AIS gecikmesi için ölü hesap, GNSS ortak kayma kontrolü. Benzetimde σ ≤ 0,1 nm'de meşru kaçınmaların %98,8–100'ü iletildi, hayalet ve sırtlanan hayalet saldırılarının hiçbiri geçmedi. Ayrıntı ve sınırlılıklar: `docs/G8_iliskilendirme.md`. Ön kayıtlı kollar değişmedi.
 
 ### G9. Güvenli başarısızlık ve kesinti davranışı
 - **İşlem:** MARGUARD'ın çökmesi, hakemin zaman aşımı ve kanal kesintisi senaryolarını tanımlamak ve test etmek (katman 7).
