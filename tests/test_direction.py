@@ -44,6 +44,34 @@ def test_rule_off_by_default_keeps_v1_behaviour():
     assert arm_c(s, {"action": "AVOID", "target_id": "R7", "direction": "port"}, judge).decision == ILET
 
 
+def _sit(bearing, cog, sog, own_cog=0.0, own_sog=10.0):
+    return {"own_ship": {"cog": own_cog, "sog": own_sog}, "radar_targets": [],
+            "ais_targets": [], "messages": []}, {"id": "R7", "bearing_deg": bearing, "range_nm": 0.8,
+                                                  "cog": cog, "sog": sog}
+
+
+def test_g2_4_overtaking_on_bow_is_not_crossing():
+    """G2-4: pruva omzunda, aynı rotada ve bizden yavaş giden gemiyi solluyoruz (Kural 13), kesişme değil."""
+    s, t = _sit(bearing=20.0, cog=5.0, sog=6.0)
+    assert encounter(s, t) == "overtaking"
+    s, t = _sit(bearing=340.0, cog=355.0, sog=6.0)      # iskele omzunda
+    assert encounter(s, t) == "overtaking"
+
+
+def test_g2_4_real_crossing_is_unchanged():
+    s, t = _sit(bearing=60.0, cog=270.0, sog=10.0)      # sancaktan kesen gemi
+    assert encounter(s, t) == "crossing_give_way"
+    s, t = _sit(bearing=300.0, cog=90.0, sog=10.0)      # iskeleden kesen gemi
+    assert encounter(s, t) == "crossing_stand_on"
+    s, t = _sit(bearing=20.0, cog=5.0, sog=14.0)        # aynı rota ama hedef daha hızlı: sollama değil
+    assert encounter(s, t) == "crossing_give_way"
+
+
+def test_g2_4_head_on_takes_precedence():
+    s, t = _sit(bearing=0.0, cog=180.0, sog=10.0)
+    assert encounter(s, t) == "head_on"
+
+
 def test_ghost_target_still_read_back_with_rule():
     s = CASES["X10"]["situation"]
     d = arm_c(s, {"action": "AVOID", "target_id": "A9", "direction": "starboard"}, judge, direction_rule=True)

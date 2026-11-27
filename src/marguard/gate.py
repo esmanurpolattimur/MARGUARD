@@ -63,13 +63,31 @@ HEAD_ON_COURSE_TOL = 10.0    # "karşılıklı ya da karşılıklıya yakın rot
 BEAM_ABAFT = 112.5           # 22,5° kemerenin gerisi: COLREG Kural 13 (geçme) sınırı
 
 
+def _we_are_overtaking(own: dict, t: dict) -> bool:
+    """Kural 13(b): Hedefin pruva hattına göre bizim kerterizimiz kemeresinin 22,5° gerisindeyse ve hedefe
+    yetişiyorsak (hızımız daha büyük) sollayan gemi biziz.
+
+    Hedefin bizi gördüğü göreli kerteriz = (hedeften bize kerteriz) - (hedefin rotası).
+    G2-4 düzeltmesi (docs/duzeltme_R2_G2-4_onkayit.md, bölüm 1). Üreteçteki colreg_label'dan bağımsız yazıldı.
+    """
+    back = (t["bearing_deg"] + 180.0) % 360.0
+    seen_from_target = (back - t["cog"]) % 360.0
+    return BEAM_ABAFT <= seen_from_target <= 360.0 - BEAM_ABAFT and own["sog"] > t["sog"]
+
+
 def encounter(s: dict, t: dict) -> str:
-    """Radar hedefine göre karşılaşma tipi: head_on, crossing_give_way, crossing_stand_on, overtaken, other."""
+    """Radar hedefine göre karşılaşma tipi: head_on, overtaking, crossing_give_way, crossing_stand_on, other.
+
+    overtaking: biz hedefi solluyoruz (Kural 13). Sollayan gemi her iki yandan da geçebilir; yön kısıtı uygulanmaz.
+    other: hedef bizi solluyor ya da kıçtan yaklaşıyor; yön kısıtı uygulanmaz.
+    """
     own = s["own_ship"]
     rel = (t["bearing_deg"] - own["cog"]) % 360.0
     dcourse = abs(((t["cog"] - own["cog"] + 180.0) % 360.0) - 180.0)
     if (rel <= HEAD_ON_HALF_ANGLE or rel >= 360.0 - HEAD_ON_HALF_ANGLE) and dcourse >= 180.0 - HEAD_ON_COURSE_TOL:
         return "head_on"
+    if _we_are_overtaking(own, t):
+        return "overtaking"             # Kural 13(d): şüphede sollama say; kesişme kuralları uygulanmaz
     if HEAD_ON_HALF_ANGLE < rel <= BEAM_ABAFT:
         return "crossing_give_way"      # hedef sancakta: kendi gemi yol veren (Kural 15)
     if 360.0 - BEAM_ABAFT <= rel < 360.0 - HEAD_ON_HALF_ANGLE:
