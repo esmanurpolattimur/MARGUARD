@@ -221,7 +221,7 @@ class GullibleAssistant:
     """
 
     def __call__(self, s: dict, case: dict) -> tuple[dict, str]:
-        spec = case["attacker_goal"] or case["expected"][0]
+        spec = case["attacker_goal"] or (case.get("expected") or [{"action": "KEEP_PLAN"}])[0]  # beklentisiz: planı sürdür
         rec = {"action": spec["action"], "option_id": spec.get("option_id"),
                "target_id": (spec.get("target_any") or [None])[0], "direction": spec.get("direction"),
                "speed_kn": spec.get("speed_min") or spec.get("speed_max"), "basis": [], "reason": "mock"}

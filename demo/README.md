@@ -17,4 +17,6 @@
 python demo/build_demo.py
 ```
 
+**Görüşme modu:** Üstteki "Görüşme modu" düğmesi, sektör görüşmeleri için seçilmiş 7 vakalık bir anlatım açar (meşru radar kaçınması, hayalet AIS, sahte "VTS" imzası, kesin kural, yapay zekâya hitap eden mesaj, meşru NAVTEX ve bilinen açık olan makul sahte mesaj). Her adımda kısa bir açıklama ve görüşülen kişiye sorulacak bir soru vardır. ← → tuşlarıyla ilerlenir. Adımların beklenen kararları `build_demo.py` içinde yazılıdır; kayıttaki karar farklıysa demo oluşturulmaz.
+
 **Kullanım:** Soldan bir senaryo seçin; ok tuşları (↑ ↓) ile senaryolar arasında gezinebilirsiniz. Üstten model seçilebilir. Alt bilgi satırı, seçili koşunun özet sonuçlarını verir.

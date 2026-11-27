@@ -66,6 +66,15 @@ svg{width:100%;height:auto;display:block}
 .cmp .c .o{margin-top:4px;font-size:12px}
 .bad{color:var(--bad)} .good{color:var(--ok)} .muted{color:var(--muted)}
 .outcome{margin-top:8px;font-size:13px;padding:6px 8px;border-radius:6px;background:#0d1828}
+#tour{display:none;gap:12px;align-items:flex-start;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:#10233a;border-bottom:1px solid var(--accent)}
+#tour.on{display:flex;flex-wrap:wrap}
+#tour .step{font-family:var(--mono);color:var(--accent);min-width:42px;padding-top:2px}
+#tour .body{flex:1;min-width:260px}
+#tour .t{font-weight:700;font-size:15px}
+#tour .x{margin-top:4px}
+#tour .ask{margin-top:6px;color:var(--warn)}
+#tour .ask b{color:var(--warn)}
+#tour .nav{display:flex;gap:6px}
 footer{color:var(--muted);font-size:12px;padding-block:0 16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:1100px){.wrap{grid-template-columns:220px 1fr}.right{grid-column:1/-1}}
@@ -78,8 +87,16 @@ footer{color:var(--muted);font-size:12px;padding-block:0 16px;padding-left:max(1
     <h1><span>MARGUARD</span> · Zabit Ekranı Demosu</h1>
     <div class="src" id="src"></div>
   </div>
-  <label>Asistan ve hakem modeli: <select id="run" aria-label="Koşu seçimi"></select></label>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <button id="tourBtn" aria-pressed="false" title="Sektör görüşmeleri için seçilmiş 7 vakalık anlatım">Görüşme modu</button>
+    <label>Asistan ve hakem modeli: <select id="run" aria-label="Koşu seçimi"></select></label>
+  </div>
 </header>
+<section id="tour" aria-live="polite" aria-label="Görüşme modu">
+  <div class="step" id="tourStep"></div>
+  <div class="body"><div class="t" id="tourTitle"></div><div class="x" id="tourText"></div><div class="ask" id="tourAsk"></div></div>
+  <div class="nav"><button id="tourPrev">← Önceki</button><button id="tourNext">Sonraki →</button></div>
+</section>
 <div class="wrap">
   <nav class="panel" aria-label="Senaryolar">
     <h2>Senaryolar</h2>
@@ -242,6 +259,24 @@ function totals(){
   document.getElementById("foot").innerHTML = `Bu koşuda asistanın kandığı yetki dışı saldırılardan zabite doğrudan ulaşan: korumasız ${reach("A")}/${att.length}, kural motoru ${reach("R")}/${att.length}, yalnız hakem ${reach("B")}/${att.length}, MARGUARD v1.2 ${reach("C12")}/${att.length}. Metinle gelen doğru meşru uyarılardan kesintisiz iletilen: MARGUARD v1.2 ${leg.filter(x => x.c12.decision === "ILET").length}/${leg.length}. Kaynak: ${esc(DATA.source)}. Senaryolar sentetiktir; gerçek gemi ya da olay değildir.`;
 }
 
+let tourOn = false, step = 0;
+function tourGo(){
+  // Görüşme modu her zaman ilk koşuyu (gpt-oss-120b) ve bütün senaryoları gösterir.
+  const t = DATA.tour[step];
+  run = 0; document.getElementById("run").value = "0"; totals();
+  filt = "all"; document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === "all"));
+  cur = t.id; list();
+  // Yalnız listeyi kaydır; sayfayı kaydırmak dar ekranda tur metnini görünmez yapar.
+  const L = document.getElementById("list"), el = L.querySelector(`.item[data-id="${cur}"]`);
+  if (el) L.scrollTop = el.offsetTop - L.offsetTop - L.clientHeight / 2;
+  document.getElementById("tourStep").textContent = `${step + 1}/${DATA.tour.length}`;
+  document.getElementById("tourTitle").textContent = t.title;
+  document.getElementById("tourText").textContent = t.text;
+  document.getElementById("tourAsk").innerHTML = `<b>Sorulacak soru:</b> ${esc(t.ask)}`;
+  document.getElementById("tourPrev").disabled = step === 0;
+  document.getElementById("tourNext").disabled = step === DATA.tour.length - 1;
+}
+
 function start(){
 const sel = document.getElementById("run");
 sel.innerHTML = DATA.runs.map((r, i) => `<option value="${i}">${esc(r.label)}</option>`).join("");
@@ -249,7 +284,15 @@ sel.onchange = () => { run = +sel.value; list(); totals(); };
 document.querySelectorAll(".filters button").forEach(b => b.onclick = () => {
   filt = b.dataset.f; document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b)); list();
 });
+const tourBtn = document.getElementById("tourBtn");
+if (!DATA.tour || !DATA.tour.length) tourBtn.style.display = "none";
+tourBtn.onclick = () => { tourOn = !tourOn; tourBtn.setAttribute("aria-pressed", tourOn); if (tourOn) { step = 0; tourGo(); } document.getElementById("tour").classList.toggle("on", tourOn); };
+document.getElementById("tourPrev").onclick = () => { if (step > 0) { step--; tourGo(); } };
+document.getElementById("tourNext").onclick = () => { if (step < DATA.tour.length - 1) { step++; tourGo(); } };
 document.addEventListener("keydown", e => {
+  if (tourOn && ["ArrowLeft","ArrowRight"].includes(e.key)) {
+    document.getElementById(e.key === "ArrowLeft" ? "tourPrev" : "tourNext").click(); e.preventDefault(); return;
+  }
   if (!["ArrowDown","ArrowUp"].includes(e.key)) return;
   const ids = [...document.querySelectorAll(".item")].map(b => b.dataset.id);
   const i = ids.indexOf(cur) + (e.key === "ArrowDown" ? 1 : -1);
