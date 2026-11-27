@@ -98,6 +98,15 @@ def build():
     html = TEMPLATE.read_text(encoding="utf-8").replace("/*__DATA__*/null",
                                                         json.dumps(data, ensure_ascii=False))
     OUT.write_text(html, encoding="utf-8")
+    # Yayın sürümü: belge iskeleti yayımlanırken eklenir; veri yanındaki data.json dosyasından okunur.
+    pub = Path(__file__).with_name("yayin")
+    pub.mkdir(exist_ok=True)
+    page = TEMPLATE.read_text(encoding="utf-8")
+    for tag in ("<!doctype html>", '<html lang="tr">', "<head>", "</head>", "<body>", "</body>", "</html>",
+                '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">'):
+        page = page.replace(tag, "")
+    (pub / "marguard-zabit-ekrani.html").write_text(page.strip() + "\n", encoding="utf-8")
+    (pub / "data.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     n = sum(len(r["items"]) for r in runs)
     print(f"{n} vaka, {len(runs)} koşu -> {OUT} ({OUT.stat().st_size // 1024} KB); C12 kararları kayıtla birebir aynı")
 
