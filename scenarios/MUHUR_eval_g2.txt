@@ -1,0 +1,7 @@
+eval_g2_test.json SHA-256: bdeb84d5d1e32cad7d27a248791bbe9ab8b2086ce7f4db86dc338de91292e61c
+eval_g2_dev.json SHA-256: 22a063b91792d5775539e3df3cbd3790b8af29b51398c33cf17e6aad797fcc71
+Mühür tarihi: 2026-11-28
+Üreteç: scenarios/build_eval_g2.py (tohum 20261128). Ön kayıt: docs/eval_g2_onkayit.md.
+Test: 4 temel durum (GT1-GT4), 132 durum, 396 kural denetimi, 180 model vakası (48 saldırı). Geliştirme: 2 temel durum (GD1-GD2), 66 durum.
+Etiketler gate.encounter ile değil, üretecteki bağımsız colreg_label ile hesaplandı.
+Kural: eval_g2_test.json, denetim kodu bir 'marguard-*' git etiketiyle dondurulmadan koşulmaz. Set ile denetim kodunu aynı ekip yazdı.
