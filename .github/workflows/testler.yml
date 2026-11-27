@@ -1,0 +1,52 @@
+name: testler
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # g2_rule_check, git etiketlerini okur
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Bağımlılıklar
+        run: pip install -e ".[test]"
+      - name: Mühürler
+        # Mühürlü setler git'te satır sonu dönüşümüne uğrarsa özetler tutmaz; bunu ilk adımda yakala.
+        run: |
+          python - <<'PY'
+          import hashlib, pathlib, re, sys
+          root = pathlib.Path("scenarios")
+          bad = 0
+          for seal in root.glob("MUHUR*.txt"):
+              for line in seal.read_text(encoding="utf-8").splitlines():
+                  m = re.match(r"(\S+\.json) SHA-256: ([0-9a-f]{64})", line)
+                  if not m:
+                      continue
+                  p = root / m.group(1)
+                  if not p.exists():
+                      continue
+                  data = p.read_bytes()
+                  if hashlib.sha256(data).hexdigest() == m.group(2):
+                      print("OK    ", p.name)
+                  elif hashlib.sha256(data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")).hexdigest() == m.group(2):
+                      # pilot_v1.json: mühür yereldeki CRLF dosyasından hesaplandı, git'e LF olarak girdi (23 Kasım).
+                      # İçerik aynı; yalnız satır sonu farkı. Mühür değiştirilmez, durum açıkça yazılır.
+                      print("OK*   ", p.name, "(yalnız satır sonu farkı: mühür CRLF dosyadan hesaplanmış)")
+                  else:
+                      bad += 1
+                      print("BOZUK ", p.name)
+          sys.exit(1 if bad else 0)
+          PY
+      - name: Testler
+        run: pytest
