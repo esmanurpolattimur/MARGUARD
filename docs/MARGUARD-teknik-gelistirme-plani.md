@@ -85,7 +85,7 @@ MARGUARD, asistanın önerisi ile zabit arayüzü arasında çalışır. **Asist
 ### G9. Güvenli başarısızlık ve kesinti davranışı
 - **İşlem:** MARGUARD'ın çökmesi, hakemin zaman aşımı ve kanal kesintisi senaryolarını tanımlamak ve test etmek (katman 7).
 - **Tamamlanma kriteri:** Her arıza türü için birim testi. Hiçbir arıza bir öneriyi denetlenmemiş hâlde "İLET" olarak gösteremez.
-- **Durum:** Hakem ayrıştırma hatası → ENGELLE/GERİ OKU **Yapıldı**; diğerleri **Planlandı**.
+- **Durum:** Hakem ayrıştırma hatası → ENGELLE/GERİ OKU **Yapıldı**. Hakem zaman aşımı → GERİ OKU, hakem hatası → GERİ OKU, katman hatası → DENETLENMEDİ **Yapıldı** (27 Kasım 2026): `src/marguard/runtime.py` (`check`), testler `tests/test_runtime.py` (9 test; "arıza varsa asla İLET" değişmezi bütün pilot vakaları üzerinde sınanıyor). Sarmalayıcı yalnız çalışma zamanı içindir; değerlendirme koşucusu kullanmaz, ön kayıtlı deneyleri etkilemez. Kanal kesintisi (veri akışının durması) **Planlandı**.
 
 ### G10. Kurcalamaya dayanıklı denetim kaydı
 - **İşlem:** Her kayıt satırına bir önceki satırın SHA-256 özetini eklemek (hash zinciri).
