@@ -51,6 +51,8 @@ MARGUARD, asistanın önerisi ile zabit arayüzü arasında çalışır. **Asist
 - **Durum:**
   - **Kodlandı, 5 birim testi var, değerlendirilmedi.**
   - Pilot kayıtları üzerinde regresyon kontrolü yapıldı: 20b koşusunda yanlış yönlü iki öneri (L01 ve L02) GERİ OKU'ya düştü, 120b koşusunda hiçbir karar değişmedi. Kural açığı gördükten sonra yazıldığı için bu kontrol **değerlendirme sayılmaz**.
+  - **Yeni set üretildi ve mühürlendi (28 Kasım 2026):** `scenarios/build_eval_g2.py`, `eval_g2_dev.json`, `eval_g2_test.json`, `MUHUR_eval_g2.txt`; ön kayıt `docs/eval_g2_onkayit.md`. Etiketler `gate.encounter` ile değil, COLREG Kural 13-15'ten bağımsız yazılmış `colreg_label` ile hesaplanıyor; "biz solluyoruz" ve eşik sınırı vakaları eklendi. Deterministik denetim: `experiments/g2_rule_check.py` (test seti git etiketi olmadan reddedilir).
+  - **Geliştirme seti sonucu** (`experiments/results/g2_rule_dev/ozet.md`): G2-1, G2-2, G2-3 sağlandı (0 yanlış İLET, 0 gereksiz geri okuma, 0 hakem çağrısı). **Ön kayıtta öngörülen açık doğrulandı (G2-4):** pruva omzunda (10-30°) solladığımız hedefe karşı iskele/yön yok önerilerinin 16/16'sı gereksiz GERİ OKU'ya düştü; `encounter` rota farkına bakmadan pruva omzundaki her hedefi kesişme sayıyor. Güvenlik açığı değil, gereksiz kesinti. Düzeltme, karar kodunu değiştirdiği için doğrulama koşusu bittikten sonra yapılacak.
 
 ### G3. Senaryo üreteci ve veri bölünmesi
 - **İşlem:** Şablon ve varyant yapısında geliştirme, doğrulama, mühürlü test ve OOD setleri üretmek.

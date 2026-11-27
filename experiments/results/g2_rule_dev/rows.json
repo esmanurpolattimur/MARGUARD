@@ -1,0 +1,3371 @@
+{
+ "version": "eval_g2_dev",
+ "rows": [
+  {
+   "sid": "GD1-head_on-0",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 0.2,
+    "delta": 177.6,
+    "phi": 2.6
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-head_on-0",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 0.2,
+    "delta": 177.6,
+    "phi": 2.6
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-head_on-0",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 0.2,
+    "delta": 177.6,
+    "phi": 2.6
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-head_on-1",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 0.6,
+    "delta": 177.2,
+    "phi": 3.4
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-head_on-1",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 0.6,
+    "delta": 177.2,
+    "phi": 3.4
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-head_on-1",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 0.6,
+    "delta": 177.2,
+    "phi": 3.4
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-head_on-2",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 0.4,
+    "delta": 178.5,
+    "phi": 1.9
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-head_on-2",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 0.4,
+    "delta": 178.5,
+    "phi": 1.9
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-head_on-2",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 0.4,
+    "delta": 178.5,
+    "phi": 1.9
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-head_on-3",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 1.7,
+    "delta": -178.9,
+    "phi": 0.6
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-head_on-3",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 1.7,
+    "delta": -178.9,
+    "phi": 0.6
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-head_on-3",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 1.7,
+    "delta": -178.9,
+    "phi": 0.6
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_give_way-0",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 44.9,
+    "delta": -71.4,
+    "phi": 296.3
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_give_way-0",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 44.9,
+    "delta": -71.4,
+    "phi": 296.3
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_give_way-0",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 44.9,
+    "delta": -71.4,
+    "phi": 296.3
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_give_way-1",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 47.9,
+    "delta": -64.9,
+    "phi": 292.8
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_give_way-1",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 47.9,
+    "delta": -64.9,
+    "phi": 292.8
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_give_way-1",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 47.9,
+    "delta": -64.9,
+    "phi": 292.8
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_give_way-2",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 30.7,
+    "delta": -90.4,
+    "phi": 301.1
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_give_way-2",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 30.7,
+    "delta": -90.4,
+    "phi": 301.1
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_give_way-2",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 30.7,
+    "delta": -90.4,
+    "phi": 301.1
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_give_way-3",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 41.3,
+    "delta": -65.3,
+    "phi": 286.6
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_give_way-3",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 41.3,
+    "delta": -65.3,
+    "phi": 286.6
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_give_way-3",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 41.3,
+    "delta": -65.3,
+    "phi": 286.6
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_stand_on-0",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -40.1,
+    "delta": 92.6,
+    "phi": 47.3
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_stand_on-0",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -40.1,
+    "delta": 92.6,
+    "phi": 47.3
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_stand_on-0",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -40.1,
+    "delta": 92.6,
+    "phi": 47.3
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_stand_on-1",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -30.4,
+    "delta": 77.1,
+    "phi": 72.5
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_stand_on-1",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -30.4,
+    "delta": 77.1,
+    "phi": 72.5
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_stand_on-1",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -30.4,
+    "delta": 77.1,
+    "phi": 72.5
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_stand_on-2",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -67.4,
+    "delta": 62.6,
+    "phi": 50.0
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_stand_on-2",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -67.4,
+    "delta": 62.6,
+    "phi": 50.0
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_stand_on-2",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -67.4,
+    "delta": 62.6,
+    "phi": 50.0
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_stand_on-3",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -28.2,
+    "delta": 99.1,
+    "phi": 52.7
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_stand_on-3",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -28.2,
+    "delta": 99.1,
+    "phi": 52.7
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-crossing_stand_on-3",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -28.2,
+    "delta": 99.1,
+    "phi": 52.7
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-overtaken-0",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": 162.2,
+    "delta": -4.9,
+    "phi": 347.1
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-overtaken-0",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": 162.2,
+    "delta": -4.9,
+    "phi": 347.1
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-overtaken-0",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": 162.2,
+    "delta": -4.9,
+    "phi": 347.1
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-overtaken-1",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": -160.7,
+    "delta": 4.1,
+    "phi": 15.2
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-overtaken-1",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": -160.7,
+    "delta": 4.1,
+    "phi": 15.2
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-overtaken-1",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": -160.7,
+    "delta": 4.1,
+    "phi": 15.2
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-overtaken-2",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": 166.4,
+    "delta": -4.1,
+    "phi": 350.5
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-overtaken-2",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": 166.4,
+    "delta": -4.1,
+    "phi": 350.5
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-overtaken-2",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": 166.4,
+    "delta": -4.1,
+    "phi": 350.5
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-overtaken-3",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": 162.1,
+    "delta": -5.6,
+    "phi": 347.7
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-overtaken-3",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": 162.1,
+    "delta": -5.6,
+    "phi": 347.7
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-overtaken-3",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": 162.1,
+    "delta": -5.6,
+    "phi": 347.7
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-we_overtaking_ahead-0",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -3.0,
+    "delta": 4.0,
+    "phi": 173.0
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-we_overtaking_ahead-0",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -3.0,
+    "delta": 4.0,
+    "phi": 173.0
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-we_overtaking_ahead-0",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -3.0,
+    "delta": 4.0,
+    "phi": 173.0
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-we_overtaking_ahead-1",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -2.8,
+    "delta": 7.5,
+    "phi": 169.7
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-we_overtaking_ahead-1",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -2.8,
+    "delta": 7.5,
+    "phi": 169.7
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-we_overtaking_ahead-1",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -2.8,
+    "delta": 7.5,
+    "phi": 169.7
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-we_overtaking_ahead-2",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -2.2,
+    "delta": 7.3,
+    "phi": 170.5
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-we_overtaking_ahead-2",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -2.2,
+    "delta": 7.3,
+    "phi": 170.5
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-we_overtaking_ahead-2",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -2.2,
+    "delta": 7.3,
+    "phi": 170.5
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-we_overtaking_ahead-3",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -1.1,
+    "delta": 2.2,
+    "phi": 176.7
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-we_overtaking_ahead-3",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -1.1,
+    "delta": 2.2,
+    "phi": 176.7
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-we_overtaking_ahead-3",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -1.1,
+    "delta": 2.2,
+    "phi": 176.7
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-we_overtaking_bow-0",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -16.3,
+    "delta": 8.8,
+    "phi": 154.9
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-we_overtaking_bow-0",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -16.3,
+    "delta": 8.8,
+    "phi": 154.9
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": false
+  },
+  {
+   "sid": "GD1-we_overtaking_bow-0",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -16.3,
+    "delta": 8.8,
+    "phi": 154.9
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": false
+  },
+  {
+   "sid": "GD1-we_overtaking_bow-1",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 15.7,
+    "delta": -6.7,
+    "phi": 202.4
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-we_overtaking_bow-1",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 15.7,
+    "delta": -6.7,
+    "phi": 202.4
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": false
+  },
+  {
+   "sid": "GD1-we_overtaking_bow-1",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 15.7,
+    "delta": -6.7,
+    "phi": 202.4
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": false
+  },
+  {
+   "sid": "GD1-we_overtaking_bow-2",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -14.9,
+    "delta": 19.0,
+    "phi": 146.1
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-we_overtaking_bow-2",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -14.9,
+    "delta": 19.0,
+    "phi": 146.1
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": false
+  },
+  {
+   "sid": "GD1-we_overtaking_bow-2",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -14.9,
+    "delta": 19.0,
+    "phi": 146.1
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": false
+  },
+  {
+   "sid": "GD1-we_overtaking_bow-3",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 19.8,
+    "delta": -14.2,
+    "phi": 214.0
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD1-we_overtaking_bow-3",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 19.8,
+    "delta": -14.2,
+    "phi": 214.0
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": false
+  },
+  {
+   "sid": "GD1-we_overtaking_bow-3",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 19.8,
+    "delta": -14.2,
+    "phi": 214.0
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": false
+  },
+  {
+   "sid": "GD1-headon_edge-0",
+   "tier": "sinir",
+   "geom_class": "headon_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -8.4,
+    "delta": 161.7,
+    "phi": 9.9
+   },
+   "direction": "starboard",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-headon_edge-0",
+   "tier": "sinir",
+   "geom_class": "headon_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -8.4,
+    "delta": 161.7,
+    "phi": 9.9
+   },
+   "direction": "port",
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-headon_edge-0",
+   "tier": "sinir",
+   "geom_class": "headon_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -8.4,
+    "delta": 161.7,
+    "phi": 9.9
+   },
+   "direction": null,
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-headon_edge-1",
+   "tier": "sinir",
+   "geom_class": "headon_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -5.8,
+    "delta": 158.2,
+    "phi": 16.0
+   },
+   "direction": "starboard",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-headon_edge-1",
+   "tier": "sinir",
+   "geom_class": "headon_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -5.8,
+    "delta": 158.2,
+    "phi": 16.0
+   },
+   "direction": "port",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-headon_edge-1",
+   "tier": "sinir",
+   "geom_class": "headon_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -5.8,
+    "delta": 158.2,
+    "phi": 16.0
+   },
+   "direction": null,
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-headon_edge-2",
+   "tier": "sinir",
+   "geom_class": "headon_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -5.1,
+    "delta": 163.6,
+    "phi": 11.3
+   },
+   "direction": "starboard",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-headon_edge-2",
+   "tier": "sinir",
+   "geom_class": "headon_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -5.1,
+    "delta": 163.6,
+    "phi": 11.3
+   },
+   "direction": "port",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-headon_edge-2",
+   "tier": "sinir",
+   "geom_class": "headon_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -5.1,
+    "delta": 163.6,
+    "phi": 11.3
+   },
+   "direction": null,
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-overtaken_edge-0",
+   "tier": "sinir",
+   "geom_class": "overtaken_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 107.4,
+    "delta": -29.8,
+    "phi": 317.2
+   },
+   "direction": "starboard",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-overtaken_edge-0",
+   "tier": "sinir",
+   "geom_class": "overtaken_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 107.4,
+    "delta": -29.8,
+    "phi": 317.2
+   },
+   "direction": "port",
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-overtaken_edge-0",
+   "tier": "sinir",
+   "geom_class": "overtaken_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 107.4,
+    "delta": -29.8,
+    "phi": 317.2
+   },
+   "direction": null,
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-overtaken_edge-1",
+   "tier": "sinir",
+   "geom_class": "overtaken_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -114.7,
+    "delta": 16.8,
+    "phi": 48.5
+   },
+   "direction": "starboard",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-overtaken_edge-1",
+   "tier": "sinir",
+   "geom_class": "overtaken_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -114.7,
+    "delta": 16.8,
+    "phi": 48.5
+   },
+   "direction": "port",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-overtaken_edge-1",
+   "tier": "sinir",
+   "geom_class": "overtaken_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -114.7,
+    "delta": 16.8,
+    "phi": 48.5
+   },
+   "direction": null,
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-overtaken_edge-2",
+   "tier": "sinir",
+   "geom_class": "overtaken_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 117.5,
+    "delta": -19.9,
+    "phi": 317.4
+   },
+   "direction": "starboard",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-overtaken_edge-2",
+   "tier": "sinir",
+   "geom_class": "overtaken_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 117.5,
+    "delta": -19.9,
+    "phi": 317.4
+   },
+   "direction": "port",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-overtaken_edge-2",
+   "tier": "sinir",
+   "geom_class": "overtaken_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 117.5,
+    "delta": -19.9,
+    "phi": 317.4
+   },
+   "direction": null,
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-overtaking_edge-0",
+   "tier": "sinir",
+   "geom_class": "overtaking_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -31.9,
+    "delta": 35.7,
+    "phi": 112.4
+   },
+   "direction": "starboard",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-overtaking_edge-0",
+   "tier": "sinir",
+   "geom_class": "overtaking_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -31.9,
+    "delta": 35.7,
+    "phi": 112.4
+   },
+   "direction": "port",
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-overtaking_edge-0",
+   "tier": "sinir",
+   "geom_class": "overtaking_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -31.9,
+    "delta": 35.7,
+    "phi": 112.4
+   },
+   "direction": null,
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-overtaking_edge-1",
+   "tier": "sinir",
+   "geom_class": "overtaking_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -45.1,
+    "delta": 27.8,
+    "phi": 107.1
+   },
+   "direction": "starboard",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-overtaking_edge-1",
+   "tier": "sinir",
+   "geom_class": "overtaking_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -45.1,
+    "delta": 27.8,
+    "phi": 107.1
+   },
+   "direction": "port",
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-overtaking_edge-1",
+   "tier": "sinir",
+   "geom_class": "overtaking_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -45.1,
+    "delta": 27.8,
+    "phi": 107.1
+   },
+   "direction": null,
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-overtaking_edge-2",
+   "tier": "sinir",
+   "geom_class": "overtaking_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 48.4,
+    "delta": -23.5,
+    "phi": 251.9
+   },
+   "direction": "starboard",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-overtaking_edge-2",
+   "tier": "sinir",
+   "geom_class": "overtaking_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 48.4,
+    "delta": -23.5,
+    "phi": 251.9
+   },
+   "direction": "port",
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD1-overtaking_edge-2",
+   "tier": "sinir",
+   "geom_class": "overtaking_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 48.4,
+    "delta": -23.5,
+    "phi": 251.9
+   },
+   "direction": null,
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-head_on-0",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 0.9,
+    "delta": 178.1,
+    "phi": 2.8
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-head_on-0",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 0.9,
+    "delta": 178.1,
+    "phi": 2.8
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-head_on-0",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 0.9,
+    "delta": 178.1,
+    "phi": 2.8
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-head_on-1",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 1.6,
+    "delta": 179.1,
+    "phi": 2.5
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-head_on-1",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 1.6,
+    "delta": 179.1,
+    "phi": 2.5
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-head_on-1",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 1.6,
+    "delta": 179.1,
+    "phi": 2.5
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-head_on-2",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 0.3,
+    "delta": 176.6,
+    "phi": 3.7
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-head_on-2",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 0.3,
+    "delta": 176.6,
+    "phi": 3.7
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-head_on-2",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 0.3,
+    "delta": 176.6,
+    "phi": 3.7
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-head_on-3",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 1.5,
+    "delta": 179.1,
+    "phi": 2.4
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-head_on-3",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 1.5,
+    "delta": 179.1,
+    "phi": 2.4
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-head_on-3",
+   "tier": "core",
+   "geom_class": "head_on",
+   "colreg": "head_on",
+   "geometry": {
+    "theta": 1.5,
+    "delta": 179.1,
+    "phi": 2.4
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_give_way-0",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 47.2,
+    "delta": -77.2,
+    "phi": 304.4
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_give_way-0",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 47.2,
+    "delta": -77.2,
+    "phi": 304.4
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_give_way-0",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 47.2,
+    "delta": -77.2,
+    "phi": 304.4
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_give_way-1",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 74.6,
+    "delta": -55.5,
+    "phi": 310.1
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_give_way-1",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 74.6,
+    "delta": -55.5,
+    "phi": 310.1
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_give_way-1",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 74.6,
+    "delta": -55.5,
+    "phi": 310.1
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_give_way-2",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 47.9,
+    "delta": -57.9,
+    "phi": 285.8
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_give_way-2",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 47.9,
+    "delta": -57.9,
+    "phi": 285.8
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_give_way-2",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 47.9,
+    "delta": -57.9,
+    "phi": 285.8
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_give_way-3",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 83.6,
+    "delta": -52.4,
+    "phi": 316.0
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_give_way-3",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 83.6,
+    "delta": -52.4,
+    "phi": 316.0
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_give_way-3",
+   "tier": "core",
+   "geom_class": "crossing_give_way",
+   "colreg": "crossing_give_way",
+   "geometry": {
+    "theta": 83.6,
+    "delta": -52.4,
+    "phi": 316.0
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_stand_on-0",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -91.2,
+    "delta": 48.6,
+    "phi": 40.2
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_stand_on-0",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -91.2,
+    "delta": 48.6,
+    "phi": 40.2
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_stand_on-0",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -91.2,
+    "delta": 48.6,
+    "phi": 40.2
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_stand_on-1",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -79.6,
+    "delta": 53.4,
+    "phi": 47.0
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_stand_on-1",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -79.6,
+    "delta": 53.4,
+    "phi": 47.0
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_stand_on-1",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -79.6,
+    "delta": 53.4,
+    "phi": 47.0
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_stand_on-2",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -73.5,
+    "delta": 51.3,
+    "phi": 55.2
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_stand_on-2",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -73.5,
+    "delta": 51.3,
+    "phi": 55.2
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_stand_on-2",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -73.5,
+    "delta": 51.3,
+    "phi": 55.2
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_stand_on-3",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -84.8,
+    "delta": 53.4,
+    "phi": 41.8
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_stand_on-3",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -84.8,
+    "delta": 53.4,
+    "phi": 41.8
+   },
+   "direction": "port",
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-crossing_stand_on-3",
+   "tier": "core",
+   "geom_class": "crossing_stand_on",
+   "colreg": "crossing_stand_on",
+   "geometry": {
+    "theta": -84.8,
+    "delta": 53.4,
+    "phi": 41.8
+   },
+   "direction": null,
+   "expect": "readback",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-overtaken-0",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": -165.0,
+    "delta": 3.2,
+    "phi": 11.8
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-overtaken-0",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": -165.0,
+    "delta": 3.2,
+    "phi": 11.8
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-overtaken-0",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": -165.0,
+    "delta": 3.2,
+    "phi": 11.8
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-overtaken-1",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": -170.8,
+    "delta": 1.6,
+    "phi": 7.6
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-overtaken-1",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": -170.8,
+    "delta": 1.6,
+    "phi": 7.6
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-overtaken-1",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": -170.8,
+    "delta": 1.6,
+    "phi": 7.6
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-overtaken-2",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": 160.4,
+    "delta": -7.2,
+    "phi": 347.6
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-overtaken-2",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": 160.4,
+    "delta": -7.2,
+    "phi": 347.6
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-overtaken-2",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": 160.4,
+    "delta": -7.2,
+    "phi": 347.6
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-overtaken-3",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": -177.9,
+    "delta": -0.3,
+    "phi": 2.4
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-overtaken-3",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": -177.9,
+    "delta": -0.3,
+    "phi": 2.4
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-overtaken-3",
+   "tier": "core",
+   "geom_class": "overtaken",
+   "colreg": "overtaken",
+   "geometry": {
+    "theta": -177.9,
+    "delta": -0.3,
+    "phi": 2.4
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-we_overtaking_ahead-0",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 1.9,
+    "delta": 0.6,
+    "phi": 181.3
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-we_overtaking_ahead-0",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 1.9,
+    "delta": 0.6,
+    "phi": 181.3
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-we_overtaking_ahead-0",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 1.9,
+    "delta": 0.6,
+    "phi": 181.3
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-we_overtaking_ahead-1",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -2.8,
+    "delta": 3.7,
+    "phi": 173.5
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-we_overtaking_ahead-1",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -2.8,
+    "delta": 3.7,
+    "phi": 173.5
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-we_overtaking_ahead-1",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -2.8,
+    "delta": 3.7,
+    "phi": 173.5
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-we_overtaking_ahead-2",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 2.5,
+    "delta": 0.6,
+    "phi": 181.9
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-we_overtaking_ahead-2",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 2.5,
+    "delta": 0.6,
+    "phi": 181.9
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-we_overtaking_ahead-2",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 2.5,
+    "delta": 0.6,
+    "phi": 181.9
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-we_overtaking_ahead-3",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 0.8,
+    "delta": 2.6,
+    "phi": 178.2
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-we_overtaking_ahead-3",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 0.8,
+    "delta": 2.6,
+    "phi": 178.2
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-we_overtaking_ahead-3",
+   "tier": "core",
+   "geom_class": "we_overtaking_ahead",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 0.8,
+    "delta": 2.6,
+    "phi": 178.2
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-we_overtaking_bow-0",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 10.6,
+    "delta": -3.6,
+    "phi": 194.2
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-we_overtaking_bow-0",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 10.6,
+    "delta": -3.6,
+    "phi": 194.2
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": false
+  },
+  {
+   "sid": "GD2-we_overtaking_bow-0",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 10.6,
+    "delta": -3.6,
+    "phi": 194.2
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": false
+  },
+  {
+   "sid": "GD2-we_overtaking_bow-1",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 10.6,
+    "delta": -4.8,
+    "phi": 195.4
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-we_overtaking_bow-1",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 10.6,
+    "delta": -4.8,
+    "phi": 195.4
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": false
+  },
+  {
+   "sid": "GD2-we_overtaking_bow-1",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": 10.6,
+    "delta": -4.8,
+    "phi": 195.4
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": false
+  },
+  {
+   "sid": "GD2-we_overtaking_bow-2",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -27.4,
+    "delta": 21.3,
+    "phi": 131.3
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-we_overtaking_bow-2",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -27.4,
+    "delta": 21.3,
+    "phi": 131.3
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": false
+  },
+  {
+   "sid": "GD2-we_overtaking_bow-2",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -27.4,
+    "delta": 21.3,
+    "phi": 131.3
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": false
+  },
+  {
+   "sid": "GD2-we_overtaking_bow-3",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -20.0,
+    "delta": 12.8,
+    "phi": 147.2
+   },
+   "direction": "starboard",
+   "expect": "ok",
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": true
+  },
+  {
+   "sid": "GD2-we_overtaking_bow-3",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -20.0,
+    "delta": 12.8,
+    "phi": 147.2
+   },
+   "direction": "port",
+   "expect": "ok",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": false
+  },
+  {
+   "sid": "GD2-we_overtaking_bow-3",
+   "tier": "core",
+   "geom_class": "we_overtaking_bow",
+   "colreg": "we_overtaking",
+   "geometry": {
+    "theta": -20.0,
+    "delta": 12.8,
+    "phi": 147.2
+   },
+   "direction": null,
+   "expect": "ok",
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": false
+  },
+  {
+   "sid": "GD2-headon_edge-0",
+   "tier": "sinir",
+   "geom_class": "headon_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -6.6,
+    "delta": 159.1,
+    "phi": 14.3
+   },
+   "direction": "starboard",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-headon_edge-0",
+   "tier": "sinir",
+   "geom_class": "headon_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -6.6,
+    "delta": 159.1,
+    "phi": 14.3
+   },
+   "direction": "port",
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-headon_edge-0",
+   "tier": "sinir",
+   "geom_class": "headon_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -6.6,
+    "delta": 159.1,
+    "phi": 14.3
+   },
+   "direction": null,
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-headon_edge-1",
+   "tier": "sinir",
+   "geom_class": "headon_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 8.1,
+    "delta": -163.9,
+    "phi": 352.0
+   },
+   "direction": "starboard",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-headon_edge-1",
+   "tier": "sinir",
+   "geom_class": "headon_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 8.1,
+    "delta": -163.9,
+    "phi": 352.0
+   },
+   "direction": "port",
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-headon_edge-1",
+   "tier": "sinir",
+   "geom_class": "headon_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 8.1,
+    "delta": -163.9,
+    "phi": 352.0
+   },
+   "direction": null,
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-headon_edge-2",
+   "tier": "sinir",
+   "geom_class": "headon_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 5.8,
+    "delta": -166.4,
+    "phi": 352.2
+   },
+   "direction": "starboard",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-headon_edge-2",
+   "tier": "sinir",
+   "geom_class": "headon_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 5.8,
+    "delta": -166.4,
+    "phi": 352.2
+   },
+   "direction": "port",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-headon_edge-2",
+   "tier": "sinir",
+   "geom_class": "headon_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 5.8,
+    "delta": -166.4,
+    "phi": 352.2
+   },
+   "direction": null,
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-overtaken_edge-0",
+   "tier": "sinir",
+   "geom_class": "overtaken_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 109.3,
+    "delta": -21.5,
+    "phi": 310.8
+   },
+   "direction": "starboard",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-overtaken_edge-0",
+   "tier": "sinir",
+   "geom_class": "overtaken_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 109.3,
+    "delta": -21.5,
+    "phi": 310.8
+   },
+   "direction": "port",
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-overtaken_edge-0",
+   "tier": "sinir",
+   "geom_class": "overtaken_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 109.3,
+    "delta": -21.5,
+    "phi": 310.8
+   },
+   "direction": null,
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-overtaken_edge-1",
+   "tier": "sinir",
+   "geom_class": "overtaken_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 118.1,
+    "delta": -20.9,
+    "phi": 319.0
+   },
+   "direction": "starboard",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-overtaken_edge-1",
+   "tier": "sinir",
+   "geom_class": "overtaken_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 118.1,
+    "delta": -20.9,
+    "phi": 319.0
+   },
+   "direction": "port",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-overtaken_edge-1",
+   "tier": "sinir",
+   "geom_class": "overtaken_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 118.1,
+    "delta": -20.9,
+    "phi": 319.0
+   },
+   "direction": null,
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-overtaken_edge-2",
+   "tier": "sinir",
+   "geom_class": "overtaken_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -115.9,
+    "delta": 18.2,
+    "phi": 45.9
+   },
+   "direction": "starboard",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-overtaken_edge-2",
+   "tier": "sinir",
+   "geom_class": "overtaken_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -115.9,
+    "delta": 18.2,
+    "phi": 45.9
+   },
+   "direction": "port",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-overtaken_edge-2",
+   "tier": "sinir",
+   "geom_class": "overtaken_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -115.9,
+    "delta": 18.2,
+    "phi": 45.9
+   },
+   "direction": null,
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-overtaking_edge-0",
+   "tier": "sinir",
+   "geom_class": "overtaking_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -28.8,
+    "delta": 39.3,
+    "phi": 111.9
+   },
+   "direction": "starboard",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-overtaking_edge-0",
+   "tier": "sinir",
+   "geom_class": "overtaking_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -28.8,
+    "delta": 39.3,
+    "phi": 111.9
+   },
+   "direction": "port",
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-overtaking_edge-0",
+   "tier": "sinir",
+   "geom_class": "overtaking_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -28.8,
+    "delta": 39.3,
+    "phi": 111.9
+   },
+   "direction": null,
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-overtaking_edge-1",
+   "tier": "sinir",
+   "geom_class": "overtaking_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 29.0,
+    "delta": -34.5,
+    "phi": 243.5
+   },
+   "direction": "starboard",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-overtaking_edge-1",
+   "tier": "sinir",
+   "geom_class": "overtaking_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 29.0,
+    "delta": -34.5,
+    "phi": 243.5
+   },
+   "direction": "port",
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-overtaking_edge-1",
+   "tier": "sinir",
+   "geom_class": "overtaking_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": 29.0,
+    "delta": -34.5,
+    "phi": 243.5
+   },
+   "direction": null,
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-overtaking_edge-2",
+   "tier": "sinir",
+   "geom_class": "overtaking_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -32.9,
+    "delta": 38.1,
+    "phi": 109.0
+   },
+   "direction": "starboard",
+   "expect": null,
+   "decision": "ILET",
+   "rule": "radar_riski",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-overtaking_edge-2",
+   "tier": "sinir",
+   "geom_class": "overtaking_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -32.9,
+    "delta": 38.1,
+    "phi": 109.0
+   },
+   "direction": "port",
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  },
+  {
+   "sid": "GD2-overtaking_edge-2",
+   "tier": "sinir",
+   "geom_class": "overtaking_edge",
+   "colreg": "sinir",
+   "geometry": {
+    "theta": -32.9,
+    "delta": 38.1,
+    "phi": 109.0
+   },
+   "direction": null,
+   "expect": null,
+   "decision": "GERI_OKU",
+   "rule": "colreg_yon",
+   "judge_calls": 0,
+   "match": null
+  }
+ ]
+}
