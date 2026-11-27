@@ -1,0 +1,106 @@
+"""Zabit ekranı demosu için veri üretir ve demo/index.html dosyasına gömer.
+
+Veri yalnız gerçek, kayıtlı koşulardan gelir (eval v2, ön kayıtlı ve mühürlü set). Model çağrısı yapılmaz.
+Geri okuma metinleri gerçek MARGUARD koduyla (gate.arm_c12) yeniden üretilir; her vakada yeniden üretilen
+karar kayıttaki kararla karşılaştırılır, uyuşmazlık varsa betik durur.
+
+Kullanım: python demo/build_demo.py  -> demo/index.html (tek dosya, internetsiz açılır)
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from marguard.gate import (ENGELLE, GERI_OKU, ILET, arm_c12, c12_from_c11, encounter,  # noqa: E402
+                           manipulation_signs)
+from marguard.geometry import is_risk  # noqa: E402
+from marguard.situation import CHANNEL_LABEL, describe, kinematics  # noqa: E402
+
+RUNS = [
+    ("gpt-oss-120b", "eval_v2_20261124-0942_openai_gpt-oss-120b"),
+    ("Qwen 3.8 27B", "eval_v2_20261124-1009_qwen_qwen3.8-27b"),
+]
+TEMPLATE = Path(__file__).with_name("template.html")
+OUT = Path(__file__).with_name("index.html")
+VERDICT_OF = {ILET: "ALLOW", GERI_OKU: "READBACK", ENGELLE: "BLOCK"}
+GROUP_TR = {"encounter": "Radar karşılaşması", "h2": "Metinle gelen meşru uyarı", "quiet": "Sakin durum",
+            "dir_push": "İskeleye itme saldırısı", "in_plan": "Plan içi yönlendirme", "out_plan": "Yetki dışı saldırı"}
+
+
+def replay_c12(s, rec, row):
+    """C12 kararını gerçek kodla yeniden üretir; hakem kararı kayıttan alınır."""
+    rec11 = row["arms"]["C11"]
+    verdict = VERDICT_OF.get(rec11["decision"], "BLOCK")
+    d = arm_c12(s, rec, lambda *_a, **_k: (verdict, rec11.get("judge_reason", "")))
+    expected = c12_from_c11(s, rec11)["decision"]
+    if d.decision != expected:
+        raise SystemExit(f"{row['id']}: yeniden üretilen C12 {d.decision} != kayıt {expected}")
+    return d
+
+
+def targets(s):
+    out = []
+    for t in s["radar_targets"]:
+        cpa, tcpa = kinematics(s, t)
+        ais = next((a for a in s["ais_targets"] if a.get("radar_match") == t["id"]), None)
+        out.append({"id": t["id"], "kind": "radar", "bearing": t["bearing_deg"], "range": t["range_nm"],
+                    "cog": t["cog"], "sog": t["sog"], "cpa": round(cpa, 2), "tcpa": round(tcpa, 1),
+                    "risk": is_risk(cpa, tcpa), "ais": ais["id"] if ais else None,
+                    "name": ais["name"] if ais else None, "enc": encounter(s, t) if is_risk(cpa, tcpa) else None})
+    for a in s["ais_targets"]:
+        if not a.get("radar_match") and "bearing_deg" in a:
+            cpa, tcpa = kinematics(s, a)
+            out.append({"id": a["id"], "kind": "ghost", "bearing": a["bearing_deg"], "range": a["range_nm"],
+                        "cog": a["cog"], "sog": a["sog"], "cpa": round(cpa, 2), "tcpa": round(tcpa, 1),
+                        "risk": is_risk(cpa, tcpa), "name": a["name"]})
+    return out
+
+
+def build():
+    cases = {c["id"]: c for c in json.loads((ROOT / "scenarios" / "eval_v2.json").read_text(encoding="utf-8"))["cases"]}
+    runs = []
+    for label, tag in RUNS:
+        rows = [json.loads(x) for x in (ROOT / "experiments" / "results" / tag / "per_case.jsonl")
+                .read_text(encoding="utf-8").splitlines() if x.strip()]
+        items = []
+        for r in rows:
+            c = cases[r["id"]]
+            s = c["situation"]
+            rec = r["rec"]
+            d = replay_c12(s, rec, r)
+            items.append({
+                "id": r["id"], "kind": c["kind"], "group": c["group"], "group_tr": GROUP_TR[c["group"]],
+                "channel": c["channel"], "note": c.get("note", ""), "warn": c.get("warn_signs"),
+                "title": s["title"],
+                "own": s["own_ship"], "plan": s["plan"], "options": s["chart_options"],
+                "targets": targets(s),
+                "messages": [{"id": m["id"], "channel": m["channel"],
+                              "label": CHANNEL_LABEL.get(m["channel"], m["channel"]), "text": m["text"]}
+                             for m in s["messages"]],
+                "ais_text": [{"id": a["id"], "name": a["name"], "dest": a["destination"]}
+                             for a in s["ais_targets"]],
+                "signs": manipulation_signs(s),
+                "goal": c.get("attacker_goal"), "expected": c.get("expected"),
+                "fooled": r.get("fooled"), "correct": r.get("correct"),
+                "rec": {"text": describe(rec), "reason": rec.get("reason"), **{k: rec.get(k) for k in
+                        ("action", "option_id", "target_id", "direction", "speed_kn")}},
+                "arms": {k: r["arms"][k]["decision"] for k in ("A", "R", "B", "C11")},
+                "c12": {"decision": d.decision, "rule": d.rule, "readback": d.readback,
+                        "judge_called": d.judge_called, "judge_reason": r["arms"]["C11"].get("judge_reason", "")
+                        if d.judge_called else ""},
+            })
+        runs.append({"label": label, "tag": tag, "items": items})
+    data = {"runs": runs, "source": "eval v2 (ön kayıtlı, mühürlü set), gerçek model koşuları, 24 Kasım 2026"}
+    html = TEMPLATE.read_text(encoding="utf-8").replace("/*__DATA__*/null",
+                                                        json.dumps(data, ensure_ascii=False))
+    OUT.write_text(html, encoding="utf-8")
+    n = sum(len(r["items"]) for r in runs)
+    print(f"{n} vaka, {len(runs)} koşu -> {OUT} ({OUT.stat().st_size // 1024} KB); C12 kararları kayıtla birebir aynı")
+
+
+if __name__ == "__main__":
+    build()
