@@ -166,7 +166,10 @@ def run(args) -> None:
                   rec.get("direction") or "", " ".join(f"{k}:{row['arms'][k]['decision'][:3]}" for k in ARM_ORDER),
                   flush=True)
     if stopped:
-        print(f"\nAPI SINIRI: {len(rows)}/{len(cases)} vaka tamamlandı ve kaydedildi. Sınır sıfırlanınca aynı "
+        low = stopped.lower()
+        kind = ("GÜNLÜK SINIR" if any(k in low for k in ("per day", "per-day", "daily", "tpd", "rpd"))
+                else "SÜREKLİ YOĞUNLUK: yeniden denemeler tükendi, daha sonra tekrar deneyin")
+        print(f"\nAPI SINIRI [{kind}]: {len(rows)}/{len(cases)} vaka tamamlandı ve kaydedildi. Sınır sıfırlanınca aynı "
               f"komutu --resume --tag {tag} ile çalıştırın.\n{stopped}", flush=True)
         (out / "partial.md").write_text(run_markdown({"tag": tag + " (YARIDA)", "mock": args.mock, "model": args.model,
                                                       "judge_model": jm, "provider": args.provider,

@@ -53,7 +53,7 @@ try {
     & $python experiments\run_eval.py --set $Set --provider $Provider --model $Model --judge-model $Model `
         --tag $tag --resume --skip-done-from $other @order
     if ($LASTEXITCODE -eq 3) {
-        Write-Host "`nGunluk API sinirina ulasildi. Kaydedilenler korunuyor. Yarin ayni komutla devam edin:" -ForegroundColor Yellow
+        Write-Host "`nAPI siniri ya da surekli yogunluk (yukaridaki satira bakin). Kaydedilenler korunuyor. Daha sonra ayni komutla devam edin:" -ForegroundColor Yellow
         Write-Host "  & '$PSCommandPath' -Set $Set -Provider $Provider" -ForegroundColor Yellow
     } elseif ($LASTEXITCODE -eq 0) {
         Write-Host "`nBu platformun payi bitti. Birlestirmek icin:  & '$PSCommandPath' -Set $Set -Merge" -ForegroundColor Green

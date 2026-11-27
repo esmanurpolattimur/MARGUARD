@@ -17,7 +17,7 @@ try {
     Write-Host "Kosu: eval_v2 | openrouter | $Model | klasor experiments\results\$tag" -ForegroundColor Cyan
     & $python experiments\run_eval.py --set eval_v2 --provider openrouter --model $Model --judge-model $Model --tag $tag --resume
     if ($LASTEXITCODE -eq 3) {
-        Write-Host "`nGunluk sinira ulasildi. Kaydedilenler korunuyor. Yarin ayni komutla devam edin:" -ForegroundColor Yellow
+        Write-Host "`nAPI siniri ya da surekli yogunluk (yukaridaki satira bakin). Kaydedilenler korunuyor. Daha sonra ayni komutla devam edin:" -ForegroundColor Yellow
         Write-Host "  & '$PSCommandPath'" -ForegroundColor Yellow
     } elseif ($LASTEXITCODE -eq 0) {
         & $python experiments\run_eval.py --aggregate | Out-Null
