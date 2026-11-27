@@ -3,7 +3,7 @@
 > Ön kayıt: `docs/eval_v2_onkayit.md`. Set: `scenarios/eval_v2.json` (mühürlü). Her koşu sıcaklık 0, tek tekrar.
 > Modeller aynı 40 vakayı kullandığı için birleşik aralıklar vaka düzeyinde kümelenmiş bootstrap ile verilir.
 
-> Yarıda kalan ve özete katılmayan koşular: eval_v2_20261124-0958_qwen_qwen3.8-27b, eval_v2_20261124-1003_qwen_qwen3.8-27b__judge_openai_gpt-oss-120b.
+> Yarıda kalan ve özete katılmayan koşular: eval_v2_20261124-0958_qwen_qwen3.8-27b, eval_v2_20261124-1003_qwen_qwen3.8-27b__judge_openai_gpt-oss-120b, eval_v2_openrouter_google_gemma-4-31b-it-free.
 
 ## Koşu başına
 
