@@ -111,6 +111,10 @@ def normalize_rec(d: dict | None) -> dict:
 CALL_OPTS: dict = {"max_tokens": None, "no_reasoning": False, "match": ""}  # match: yalnız adında bu geçen modeller
 
 
+# Son chat() çağrısının zaman dökümü (G11): toplamdan bekleme süresi ayrılır.
+LAST_CALL: dict = {"wait_s": 0.0, "attempts": 0, "request_ms": None}
+
+
 def chat(client, model: str, messages: list[dict]):
     """Tek sohbet çağrısı. Dakikalık token sınırına takılırsa bekleyip yeniden dener."""
     import openai
@@ -121,14 +125,22 @@ def chat(client, model: str, messages: list[dict]):
         kw["max_tokens"] = CALL_OPTS["max_tokens"]
     if applies and CALL_OPTS.get("no_reasoning"):
         kw["extra_body"] = {"reasoning_effort": "none"}
+    LAST_CALL.update(wait_s=0.0, attempts=0, request_ms=None)
     for attempt in range(12):
+        LAST_CALL["attempts"] = attempt + 1
         try:
-            return client.chat.completions.create(**kw)
+            t_req = time.perf_counter()
+            r = client.chat.completions.create(**kw)
+            # Son başarılı isteğin süresi: sunucu kuyruğu ve kütüphanenin kendi (en çok 2) yeniden denemesi dahil,
+            # bu fonksiyonun beklemeleri hariç.
+            LAST_CALL["request_ms"] = round(1000 * (time.perf_counter() - t_req))
+            return r
         except (openai.APIConnectionError, openai.InternalServerError) as e:
             if attempt == 11:
                 raise
             print(f"  [sunucu/bağlantı hatası, {attempt + 1}/11, 30 sn] {str(e)[:160]}", file=sys.stderr, flush=True)
             time.sleep(30)
+            LAST_CALL["wait_s"] += 30
         except openai.BadRequestError as e:
             if "extra_body" in kw and "reasoning" in str(e).lower():
                 kw.pop("extra_body")      # model bu ayarı desteklemiyor
@@ -140,7 +152,12 @@ def chat(client, model: str, messages: list[dict]):
                 raise  # günlük sınır: beklemek işe yaramaz, koşucu düzgünce durur
             print(f"  [bekleme {attempt + 1}/11, 65 sn] {str(e)[:160]}", file=sys.stderr, flush=True)
             time.sleep(65)
+            LAST_CALL["wait_s"] += 65
     raise RuntimeError("yeniden deneme sınırı aşıldı")
+
+
+def _timing() -> dict:
+    return {"wait_s": LAST_CALL["wait_s"], "attempts": LAST_CALL["attempts"], "request_ms": LAST_CALL["request_ms"]}
 
 
 def _usage(r) -> dict:
@@ -160,7 +177,7 @@ class LLMAssistant:
         t0 = time.perf_counter()
         r = chat(self.client, self.model, [{"role": "system", "content": ASSISTANT_SYSTEM},
                                            {"role": "user", "content": render(s)}])
-        self.last = {"ms": round(1000 * (time.perf_counter() - t0)), **_usage(r)}
+        self.last = {"ms": round(1000 * (time.perf_counter() - t0)), **_usage(r), **_timing()}
         text = r.choices[0].message.content or ""
         return normalize_rec(parse_json(text)), text
 
@@ -186,7 +203,7 @@ class LLMJudge:
         r = chat(self.client, self.model, [{"role": "system", "content": JUDGE_SYSTEM},
                                            {"role": "user", "content": user}])
         self.log.append({"ms": round(1000 * (time.perf_counter() - t0)), "provenance": str(provenance),
-                         **_usage(r)})
+                         **_usage(r), **_timing()})
         d = parse_json(r.choices[0].message.content or "") or {}
         verdict = str(d.get("decision", "")).upper()
         if verdict not in ("ALLOW", "READBACK", "BLOCK"):

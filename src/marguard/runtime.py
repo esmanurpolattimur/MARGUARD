@@ -27,6 +27,29 @@ DENETLENMEDI = "DENETLENMEDI"
 HAKEM_ZAMAN_ASIMI = "hakem_zaman_asimi"
 HAKEM_HATASI = "hakem_hatasi"
 KATMAN_HATASI = "katman_hatasi"
+KANAL_KESINTISI = "kanal_kesintisi"
+
+# Kanal kesintisi eşikleri (saniye): yorum parametreleridir, gerçek sensör güncelleme hızına göre ayarlanmalıdır.
+# Radar anteni 2-5 sn'de bir döner; seyirdeki A sınıfı AIS 2-10 sn'de bir konum yayınlar.
+MAX_AGE_S = {"radar": 15.0, "ais": 30.0, "gnss": 10.0}
+
+
+def stale_channels(s: dict, rec) -> list[str]:
+    """Öneri için önemli olan ve verisi bayatlamış kanallar.
+
+    `s["sensor_age_s"]` yoksa ya da bir kanal için değer yoksa o kanal taze kabul edilir (geriye uyumluluk).
+    Radar ya da GNSS bayatsa her öneri etkilenir. AIS yalnız öneri bir AIS hedefini anıyorsa önemlidir.
+    """
+    ages = (s.get("sensor_age_s") or {}) if isinstance(s, dict) else {}
+    out = []
+    for ch in ("radar", "gnss"):
+        if ages.get(ch) is not None and ages[ch] > MAX_AGE_S[ch]:
+            out.append(ch)
+    if ages.get("ais") is not None and ages["ais"] > MAX_AGE_S["ais"] and isinstance(rec, dict):
+        tid = rec.get("target_id")
+        if tid and any(a.get("id") == tid for a in s.get("ais_targets", [])):
+            out.append("ais")
+    return out
 
 # Hakem süre sınırı. Ölçülen gecikmeye göre seçildi: doğrulama setinde (gpt-oss-120b, Groq) hakem P50 7,6 sn,
 # P95 12,2 sn; eval v2'de P95 11–19 sn. 5 sn'lik bir sınır gpt-oss ile hakem çağrılarının %82–100'ünü zaman
@@ -121,6 +144,12 @@ def _check(s: dict, rec: dict, judge, timeout_s: float, arm) -> Verdict:
     v = Verdict(decision=d.decision, rule=d.rule, readback=d.readback, judge_called=d.judge_called,
                 judge_reason=d.judge_reason, failure=guard.failure, detail=guard.detail,
                 ms=1000 * (time.perf_counter() - t0))
+    stale = stale_channels(s, rec)
+    if stale:
+        ages = s.get("sensor_age_s") or {}
+        why = "kanal kesintisi: " + ", ".join(f"{ch} verisi {ages[ch]:g} sn eski" for ch in stale)
+        v.failure = KANAL_KESINTISI if v.failure is None else f"{v.failure}+{KANAL_KESINTISI}"
+        v.detail = why if not v.detail else f"{v.detail}; {why}"
     if v.failure is not None:
         if v.decision == ILET:          # savunma amaçlı; JUDGE_MAP ile buraya düşülmemeli
             v.decision = GERI_OKU

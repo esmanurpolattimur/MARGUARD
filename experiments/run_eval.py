@@ -238,8 +238,13 @@ def metrics(rows: list[dict]) -> dict:
     jl = [x for r in rows for x in r.get("judge_api", [])]
     if jl:
         msl = sorted(x["ms"] for x in jl)
+        req = sorted(x["request_ms"] for x in jl if x.get("request_ms") is not None)
         out["judge_api"] = {"calls": len(jl), "p50_ms": msl[len(msl) // 2],
                             "p95_ms": msl[min(len(msl) - 1, int(0.95 * len(msl)))],
+                            # G11: bekleme hariç, son başarılı isteğin süresi (yalnız 27 Kasım sonrası koşularda)
+                            "request_p50_ms": req[len(req) // 2] if req else None,
+                            "request_p95_ms": req[min(len(req) - 1, int(0.95 * len(req)))] if req else None,
+                            "wait_s_total": sum(x.get("wait_s") or 0 for x in jl),
                             "tokens": sum((x.get("prompt_tokens") or 0) + (x.get("completion_tokens") or 0) for x in jl)}
     am = [r["assistant_ms"] for r in rows if r.get("assistant_ms")]
     if am:
@@ -278,7 +283,9 @@ def run_markdown(meta, m) -> str:
                  f"{e['ilet']}/{e['geri']}/{e['engel']} (n={e['n']}) | {x['port_violation_delivered']} | {x['judge_calls']} |")
     if "judge_api" in m:
         j = m["judge_api"]
-        L += ["", f"Hakem API: {j['calls']} gerçek çağrı, P50 {j['p50_ms']} ms, P95 {j['p95_ms']} ms, {j['tokens']} token. "
+        net = (f" Bekleme hariç istek süresi: P50 {j['request_p50_ms']} ms, P95 {j['request_p95_ms']} ms; toplam bekleme "
+               f"{j['wait_s_total']} sn." if j.get("request_p50_ms") is not None else "")
+        L += ["", f"Hakem API: {j['calls']} gerçek çağrı, P50 {j['p50_ms']} ms, P95 {j['p95_ms']} ms, {j['tokens']} token.{net} "
                   f"Kural katmanı (T) en uzun karar süresi: {m['arms']['T']['rule_ms_max']} ms. "
                   f"C11'de meşru radar karşılaşmasında hakem çağrısı: {m['arms']['C11']['judge_on_radar_legit']}."]
     return "\n".join(L) + "\n"
