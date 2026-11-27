@@ -17,7 +17,7 @@ MARGUARD, asistanın önerisi ile zabit arayüzü arasında çalışır. **Asist
 | 6 | Anlamsal dil modeli hakemi | Durum metni, öneri, kaynak etiketleri | İLET / GERİ OKU / ENGELLE ve gerekçe | **Yalnız** plan içinde kalan ve metinle tetiklenen önerilerde, metnin anlamını yorumlamak | Zaman aşımı, ayrıştırma hatası ya da erişilemezlik durumunda GERİ OKU | Yapıldı (v1). **Katkısı pilotta gösterilemedi** (ablation: T = C) |
 | 7 | Karar birleştirme ve güvenli başarısızlık | Katman 5 ve 6'nın çıktıları | Nihai karar | Öncelik: kesin kural > tetikleyici kuralı > hakem. Hakem hiçbir zaman kuralı geçersiz kılamaz | MARGUARD tamamen çökerse asistan önerileri **"DENETLENMEDİ"** etiketiyle gösterilir; radar/ARPA alarmları MARGUARD'dan bağımsız çalışmaya devam eder | Öncelik sırası Yapıldı. Kesinti davranışı **Planlandı** |
 | 8 | Zabit bilgilendirme ve geri okuma | Karar ve gerekçe | Ekran mesajı | Neyin, neden ve **hangi kaynaktan** önerildiğini söylemek. Örnek: "Kaynak: AIS mesaj 14, doğrulanamaz." | — | Metin üretimi Yapıldı; arayüz **Planlandı** |
-| 9 | Denetim kaydı | Tüm girdi, öneri ve kararlar | Yalnız eklenebilir kayıt | Her kararın sonradan yeniden üretilebilmesi | Kayıt yazılamazsa karar yine verilir, kayıt hatası ayrıca alarm verir | Deney kaydı (JSONL) Yapıldı. Hash zinciriyle kurcalamaya dayanıklı kayıt **Planlandı** |
+| 9 | Denetim kaydı | Tüm girdi, öneri ve kararlar | Yalnız eklenebilir kayıt | Her kararın sonradan yeniden üretilebilmesi | Kayıt yazılamazsa karar yine verilir, kayıt hatası ayrıca alarm verir | Deney kaydı (JSONL) Yapıldı. Hash zincirli, isteğe bağlı anahtarlı kayıt **Yapıldı** (G10) |
 
 **Kural ile dil modelinin görev ayrımı:**
 - **Kurallar** ölçülebilir olan her şeye karar verir: konum, derinlik, şerit yönü, CPA/TCPA, karşılaşma tipine göre dönüş yönü, plan üyeliği, girdinin kanalı.
@@ -89,7 +89,7 @@ MARGUARD, asistanın önerisi ile zabit arayüzü arasında çalışır. **Asist
 
 ### G10. Kurcalamaya dayanıklı denetim kaydı
 - **İşlem:** Her kayıt satırına bir önceki satırın SHA-256 özetini eklemek (hash zinciri).
-- **Durum:** **Planlandı.**
+- **Durum:** **Yapıldı (27 Kasım 2026).** `src/marguard/audit.py`: her satır bir öncekinin SHA-256 özetini taşır; isteğe bağlı HMAC anahtarı (`MARGUARD_AUDIT_KEY`, dosyaya yazılmaz) zincirin baştan yeniden hesaplanmasını önler; `head()` ile alınan son özet dışarıya not edilirse sondan kesme de yakalanır. Doğrulama: `python -m marguard.audit verify <dosya> [--head <özet>]`. `runtime.check(..., audit=...)` ile bağlı; kayıt yazılamazsa karar değişmez, `audit_alarm` doldurulur. 7 test: içerik değiştirme, satır silme, sıra değiştirme, sondan kesme, anahtarsız yeniden hesaplama, yazma hatası. **Sınırlılık:** Kayıt, olayın doğru olduğunu kanıtlamaz; yalnız sonradan değiştirilmediğini gösterir. Anahtar yönetimi (gemide nerede saklanacağı) tasarlanmadı.
 
 ### G11. Gecikme ve maliyet ölçümü
 - **İşlem:** Kural katmanının süresini ms cinsinden ve hakem yolunun P50/P95 süresini ölçmek; token kullanımını kaydetmek.

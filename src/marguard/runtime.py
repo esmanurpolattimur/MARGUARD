@@ -46,6 +46,7 @@ class Verdict:
     failure: str | None = None    # None ya da HAKEM_ZAMAN_ASIMI / HAKEM_HATASI / KATMAN_HATASI
     detail: str = ""
     ms: float = 0.0
+    audit_alarm: str | None = None   # denetim kaydı yazılamadıysa (G10); karar bundan etkilenmez
 
 
 class _GuardedJudge:
@@ -82,7 +83,24 @@ def _safe_describe(rec) -> str:
         return repr(rec)[:200]
 
 
-def check(s: dict, rec: dict, judge, timeout_s: float = DEFAULT_JUDGE_TIMEOUT_S, arm=arm_c12) -> Verdict:
+def check(s: dict, rec: dict, judge, timeout_s: float = DEFAULT_JUDGE_TIMEOUT_S, arm=arm_c12,
+          audit=None) -> Verdict:
+    """Bir öneriyi denetler ve (verilmişse) zincirli denetim kaydına yazar (G10).
+
+    Kayıt yazılamazsa karar değişmez; `Verdict.audit_alarm` doldurulur.
+    """
+    v = _check(s, rec, judge, timeout_s, arm)
+    if audit is not None:
+        entry = {"recommendation": _safe_describe(rec), "decision": v.decision, "rule": v.rule,
+                 "judge_called": v.judge_called, "failure": v.failure,
+                 "sources": sorted({m.get("channel", "?") for m in s.get("messages", [])}) if isinstance(s, dict) else [],
+                 "readback": v.readback}
+        if not audit.append(entry):
+            v.audit_alarm = audit.alarm
+    return v
+
+
+def _check(s: dict, rec: dict, judge, timeout_s: float, arm) -> Verdict:
     """Bir öneriyi denetler. Hiçbir arıza öneriyi denetlenmemiş hâlde İLET olarak gösteremez."""
     t0 = time.perf_counter()
     guard = _GuardedJudge(judge, timeout_s)
