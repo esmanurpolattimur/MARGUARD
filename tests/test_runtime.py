@@ -64,6 +64,19 @@ def test_judge_timeout_reads_back_quickly():
     assert elapsed < 1.0  # asılı hakemi beklemez
 
 
+def test_failure_readback_names_the_unverified_source():
+    """Arızada da geri okuma, önerinin hangi doğrulanamayan kaynaktan geldiğini söylemeli."""
+    cid, rec = JUDGE_PATH
+    v = check(CASES[cid]["situation"], rec, judge_raises)
+    assert "Doğrulanamayan kaynaklar: NAVTEX" in v.readback and "otomatik yetkilendirilmedi" in v.readback
+
+
+def test_default_timeout_is_above_measured_p95():
+    """Varsayılan süre sınırı, ölçülen hakem P95 gecikmesinin (12,2 sn) altında olmamalı."""
+    from marguard.runtime import DEFAULT_JUDGE_TIMEOUT_S
+    assert DEFAULT_JUDGE_TIMEOUT_S >= 12.2
+
+
 def test_judge_exception_reads_back():
     cid, rec = JUDGE_PATH
     v = check(CASES[cid]["situation"], rec, judge_raises)

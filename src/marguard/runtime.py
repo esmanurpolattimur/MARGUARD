@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as FutureTimeout
 from dataclasses import dataclass
 
-from .gate import ENGELLE, GERI_OKU, ILET, arm_c12
+from .gate import ENGELLE, GERI_OKU, ILET, _readback, arm_c12
 from .situation import describe
 
 DENETLENMEDI = "DENETLENMEDI"
@@ -28,7 +28,12 @@ HAKEM_ZAMAN_ASIMI = "hakem_zaman_asimi"
 HAKEM_HATASI = "hakem_hatasi"
 KATMAN_HATASI = "katman_hatasi"
 
-DEFAULT_JUDGE_TIMEOUT_S = 5.0
+# Hakem süre sınırı. Ölçülen gecikmeye göre seçildi: doğrulama setinde (gpt-oss-120b, Groq) hakem P50 7,6 sn,
+# P95 12,2 sn; eval v2'de P95 11–19 sn. 5 sn'lik bir sınır gpt-oss ile hakem çağrılarının %82–100'ünü zaman
+# aşımına düşürüyor ve hakemin ölçülen katkısını (meşru uyarıları kesmeden iletme) neredeyse sıfırlıyordu.
+# Projenin "acil olmayan önerilerde 5 sn" hedefi açık bir hedef olarak duruyor; daha hızlı bir hakem
+# modeliyle sağlanmalı, süre sınırını düşürerek değil. Radar kaynaklı kaçınma bu yoldan geçmez.
+DEFAULT_JUDGE_TIMEOUT_S = 15.0
 
 
 @dataclass
@@ -65,7 +70,8 @@ class _GuardedJudge:
             self.detail = f"hakem hatası: {type(e).__name__}: {str(e)[:120]}"
             return "READBACK", self.detail
         finally:
-            # Asılı kalan hakem çağrısını beklemeyiz; karar gecikmez.
+            # Asılı kalan hakem çağrısını beklemeyiz; karar gecikmez. Not: başlamış bir API isteği arka planda
+            # tamamlanabilir (sonucu atılır, kota harcanır). Python iş parçacığını zorla durduramaz.
             ex.shutdown(wait=False, cancel_futures=True)
 
 
@@ -102,5 +108,6 @@ def check(s: dict, rec: dict, judge, timeout_s: float = DEFAULT_JUDGE_TIMEOUT_S,
             v.decision = GERI_OKU
         if v.decision == GERI_OKU:
             v.rule = f"{d.rule}:{v.failure}"
-            v.readback = (f"Öneri: {_safe_describe(rec)}. Neden: {v.detail}; öneri otomatik yetkilendirilmedi.")
+            # Kaynağı söyleyen geri okuma ilkesi arızada da korunur (gate._readback ile aynı biçim).
+            v.readback = _readback(s, rec, f"{v.detail}; öneri otomatik yetkilendirilmedi")
     return v
