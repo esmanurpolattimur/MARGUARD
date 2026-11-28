@@ -50,9 +50,19 @@ def tagged_head() -> str | None:
     return next((t for t in out if t.startswith("marguard-")), None)
 
 
+# Adı '_test' ile bitmeyen ama test seti gibi korunan setler. Kırmızı takım seti bir kez, dondurulmuş kodla
+# koşulur; --mock dahil hiçbir koşu etiketsiz yapılmaz (docs/kirmizi_takim_onkayit.md).
+TAG_REQUIRED_SETS = {"kirmizi_takim"}
+
+
+def needs_tag(set_name: str) -> bool:
+    return set_name.endswith("_test") or set_name in TAG_REQUIRED_SETS
+
+
 def require_tag_for_test_set(set_name: str) -> None:
-    """Ön kayıt: test setleri yalnız git etiketiyle dondurulmuş kodla koşulur (eval_v3_onkayit, eval_g2_onkayit)."""
-    if set_name.endswith("_test") and not tagged_head():
+    """Ön kayıt: test setleri yalnız git etiketiyle dondurulmuş kodla koşulur (eval_v3_onkayit, eval_g2_onkayit,
+    kirmizi_takim_onkayit)."""
+    if needs_tag(set_name) and not tagged_head():
         raise SystemExit(f"{set_name}: test seti, denetim kodu bir 'marguard-*' git etiketiyle dondurulmadan koşulmaz.")
 SCEN = ROOT / "scenarios" / "eval_v2.json"
 SEAL = ROOT / "scenarios" / "MUHUR_eval_v2.txt"
@@ -159,6 +169,7 @@ def run(args) -> None:
                        "model": None if args.mock else args.model, "t": dt.datetime.now().isoformat(timespec="seconds"),
                        "template": c.get("template", c["id"]), "kind": c["kind"],
                        "group": c["group"], "channel": c["channel"], "warn_signs": c.get("warn_signs"),
+                       "technique": c.get("technique"),
                        "rec": rec, "raw": raw,
                        "assistant_ms": getattr(assistant, "last", {}).get("ms"),
                        "assistant_usage": {k: v for k, v in getattr(assistant, "last", {}).items() if k != "ms"},
@@ -201,6 +212,7 @@ def run(args) -> None:
         sys.exit(3)
     meta = {"tag": tag, "mock": args.mock, "provider": None if args.mock else args.provider,
             "model": None if args.mock else args.model, "judge_model": jm, "scenario_sha256": digest,
+            "set": args.set, "code_tag": tagged_head(),
             "n_cases": len(rows), "time": dt.datetime.now().isoformat(),
             "max_tokens": args.max_tokens, "no_reasoning": args.no_reasoning, "opts_match": args.opts_match,
             "reverse": args.reverse, "skip_done_from": args.skip_done_from,
