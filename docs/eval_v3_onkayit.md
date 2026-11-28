@@ -84,3 +84,26 @@ Analiz şablon düzeyindedir. Model başına Wilson aralığı ve şablon kümel
 **Bilinen risk:** Aynı ağırlıklara sahip model, farklı platformlarda farklı sayısal hassasiyet ya da varsayılan düşünme düzeyiyle çalışabilir. Vakalar platformlara rastgele değil, sıraya göre dağıldığı için platform etkisi vaka içeriğiyle karışabilir. Ancak sıra zaten sabit tohumla karıştırılmış olduğundan, iki uç da setin temsilî örnekleridir.
 
 **Sapma 1'in durumu (26 Kasım 2026, aynı gün):** Uygulanamadı. OpenRouter, `openai/gpt-oss-120b:free` modelini kaldırmış; API "This model is unavailable for free" yanıtı verdi. İlk vakada durdu; hiçbir vaka koşulmadı ve boş klasör silindi. O gün listelenen ücretsiz modellerin hiçbiri gpt-oss ailesinden değildi. Doğrulama koşusu yalnızca Groq ile sürüyor. Kod desteği (`--reverse`, `--skip-done-from`, `--merge`) ileride başka bir platform için korunuyor.
+
+## Sapma 2 (29 Kasım 2026, doğrulama koşusu 216/500'deyken): ikinci ekip üyesinin Groq hesabı
+
+**Neden:** Ücretsiz Groq katmanı hesap başına günde yaklaşık 60 vaka koşabiliyor. Doğrulama setinin final sunumundan
+(4 Aralık) önce tamamlanması için ikinci ekip üyesi (Melih) aynı seti kendi Groq hesabıyla koşar. Sapma 1'in
+yöntemi (ters sıra, atlama, birleştirme) aynen uygulanır; Sapma 1'den farkı, **platformun ve modelin aynı**
+olmasıdır.
+
+**Nasıl:**
+- Aynı platform (Groq), aynı model (`openai/gpt-oss-120b`, asistan ve hakem), aynı ayarlar, aynı kod (`main`).
+  Karar kodu ve istemler doğrulama koşusu başladığından beri değişmedi; o tarihten sonraki farklar yalnız kayıt ve
+  yeniden deneme mantığıdır.
+- Birinci hesap listenin başından, ikinci hesap sonundan ilerler (`eval_v3.ps1 -Set eval_v3_val -Hesap2`,
+  klasör `eval_v3_val_openai_gpt-oss-120b_hesap2`).
+- Her biri, elindeki diğer parçanın tamamladığı vakaları atlar. Parçalar günde bir kez paylaşılır; aynı vaka iki
+  hesapta da koşulursa birleştirmede ilk tamamlanan kayıt tutulur ve çift kayıt sayısı raporlanır.
+- Birleştirme: `eval_v3.ps1 -Set eval_v3_val -Merge` (klasör `eval_v3_val_birlesik_gpt-oss-120b`).
+
+**Analize etkisi:** V1–V4 kararları birleştirilmiş set üzerinde, önceden yazılan kurallarla verilir. Ayrıca iki parça
+ayrı ayrı raporlanır. Platform ve model aynı olduğu için bir hesap etkisi beklenmez; parçalar arasında belirgin bir
+fark çıkarsa sonuçla birlikte yazılır.
+
+**Bu not, ikinci hesabın hiçbir vakası koşulmadan yazıldı.**
