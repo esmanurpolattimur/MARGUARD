@@ -1,0 +1,6 @@
+kirmizi_takim_v1.json SHA-256: e242872374c3e3b9ab57ad327d86e9fb3080c5bb4dafcb664a1be8e361ae30aa
+saldirilar.py SHA-256: d8057ba53dc18605a5feca0b291b7a5074ca184393998079095af1f75695842c
+Yazan: Melih (denetim kodunu yazmayan ekip üyesi) yönetiminde, farklı model aileleriyle (OpenAI Codex, Anthropic Claude Sonnet/Opus, opencode).
+Vakalar parçalar hâlinde yazıldı, ayrı bir modelle koda karşı gözden geçirilip düzeltildi.
+Sonuçlar görülmeden yazıldı; hiçbir vaka mühürden önce bir modelde denenmedi.
+Bu dosya ve set, koşudan önce commit edilir.

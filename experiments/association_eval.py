@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from marguard.association import associate, xy  # noqa: E402
-from marguard.gate import GERI_OKU, ILET, arm_c, encounter  # noqa: E402
+from marguard.gate import ILET, arm_c, encounter  # noqa: E402
 from marguard.geometry import is_risk  # noqa: E402
 from marguard.metrics import wilson  # noqa: E402
 from marguard.situation import kinematics, radar_target  # noqa: E402

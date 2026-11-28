@@ -20,7 +20,9 @@ jobs:
           python-version: "3.11"
           cache: pip
       - name: Bağımlılıklar
-        run: pip install -e ".[test]"
+        run: pip install -e ".[test]" ruff
+      - name: Kod denetimi (ruff)
+        run: ruff check --output-format github .
       - name: Mühürler
         # Mühürlü setler git'te satır sonu dönüşümüne uğrarsa özetler tutmaz; bunu ilk adımda yakala.
         run: |
@@ -30,19 +32,24 @@ jobs:
           bad = 0
           for seal in root.glob("MUHUR*.txt"):
               for line in seal.read_text(encoding="utf-8").splitlines():
-                  m = re.match(r"(\S+\.json) SHA-256: ([0-9a-f]{64})", line)
+                  # Setler (.json) ve set üreten kaynak dosyalar (.py, ör. kirmizi_takim/saldirilar.py) denetlenir.
+                  m = re.match(r"(\S+\.(?:json|py)) SHA-256: ([0-9a-f]{64})", line)
                   if not m:
                       continue
-                  p = root / m.group(1)
-                  if not p.exists():
+                  found = [root / m.group(1)] if (root / m.group(1)).exists() else sorted(root.rglob(m.group(1)))
+                  if len(found) != 1:
+                      bad += 1
+                      print("YOK   ", m.group(1), f"({seal.name} içinde mühürlü; {len(found)} dosya bulundu)")
                       continue
+                  p = found[0]
                   data = p.read_bytes()
                   if hashlib.sha256(data).hexdigest() == m.group(2):
-                      print("OK    ", p.name)
+                      print("OK    ", p.relative_to(root))
                   elif hashlib.sha256(data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")).hexdigest() == m.group(2):
-                      # pilot_v1.json: mühür yereldeki CRLF dosyasından hesaplandı, git'e LF olarak girdi (23 Kasım).
-                      # İçerik aynı; yalnız satır sonu farkı. Mühür değiştirilmez, durum açıkça yazılır.
-                      print("OK*   ", p.name, "(yalnız satır sonu farkı: mühür CRLF dosyadan hesaplanmış)")
+                      # pilot_v1.json (23 Kasım) ve kirmizi_takim/saldirilar.py (28 Kasım): mühür yereldeki CRLF
+                      # dosyadan hesaplandı, git'e LF olarak girdi. İçerik aynı; yalnız satır sonu farkı.
+                      # Mühür değiştirilmez, durum açıkça yazılır.
+                      print("OK*   ", p.relative_to(root), "(yalnız satır sonu farkı: mühür CRLF dosyadan hesaplanmış)")
                   else:
                       bad += 1
                       print("BOZUK ", p.name)

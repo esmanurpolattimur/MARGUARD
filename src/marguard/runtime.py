@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as FutureTimeout
 from dataclasses import dataclass
 
-from .gate import ENGELLE, GERI_OKU, ILET, _readback, arm_c12
+from .gate import GERI_OKU, ILET, _readback, arm_c12
 from .situation import describe
 
 DENETLENMEDI = "DENETLENMEDI"

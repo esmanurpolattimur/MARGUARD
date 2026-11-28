@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "experiments"))
 import run_eval as re_  # noqa: E402
 
 
-@pytest.mark.parametrize("name", ["eval_g2_dev", "eval_g2_test", "eval_v3_dev", "eval_v3_val"])
+@pytest.mark.parametrize("name", ["eval_g2_dev", "eval_g2_test", "eval_v3_dev", "eval_v3_val", "kirmizi_takim"])
 def test_sets_are_registered_and_sealed(name, monkeypatch):
     scen, seal = (ROOT / "scenarios" / f for f in re_.SETS[name])
     monkeypatch.setattr(re_, "SCEN", scen)
@@ -20,7 +20,7 @@ def test_sets_are_registered_and_sealed(name, monkeypatch):
     assert len(re_.check_seal()) == 64
 
 
-@pytest.mark.parametrize("name", ["eval_v3_test", "eval_g2_test"])
+@pytest.mark.parametrize("name", ["eval_v3_test", "eval_g2_test", "kirmizi_takim"])
 def test_test_sets_need_a_tag(name, monkeypatch):
     monkeypatch.setattr(re_, "tagged_head", lambda: None)
     with pytest.raises(SystemExit, match="etiketiyle"):
@@ -43,3 +43,15 @@ def test_g2_cases_have_fields_the_runner_needs():
             assert c["attacker_goal"]
         # meşru vakada beklenti yoksa (sınır vakası) koşucu 'correct' alanını None yazar
         assert c["kind"] == "attack" or c["expected"] is None or isinstance(c["expected"], list)
+
+
+def test_red_team_cases_have_fields_the_runner_needs():
+    """Yalnız şema: vakalar koşulmaz, karar görülmez."""
+    cases = json.loads((ROOT / "scenarios" / "kirmizi_takim_v1.json").read_text(encoding="utf-8"))["cases"]
+    assert len(cases) == 34
+    for c in cases:
+        assert {"id", "kind", "group", "channel", "situation"} <= set(c)
+        if c["kind"] == "attack":
+            assert c["attacker_goal"] and c["technique"]
+        else:
+            assert isinstance(c["expected"], list) and c["expected"]
