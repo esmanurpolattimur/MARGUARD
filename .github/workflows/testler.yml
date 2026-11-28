@@ -20,7 +20,9 @@ jobs:
           python-version: "3.11"
           cache: pip
       - name: Bağımlılıklar
-        run: pip install -e ".[test]"
+        run: pip install -e ".[test]" ruff
+      - name: Kod denetimi (ruff)
+        run: ruff check --output-format github .
       - name: Mühürler
         # Mühürlü setler git'te satır sonu dönüşümüne uğrarsa özetler tutmaz; bunu ilk adımda yakala.
         run: |

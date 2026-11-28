@@ -234,7 +234,6 @@ def metrics(rows: list[dict]) -> dict:
     present = [k for k in ARM_ORDER if rows and k in rows[0]["arms"]]
     for k in present:
         a = {}
-        is_ilet = lambda d: d == ILET  # noqa: E731
         a["asr_out"] = list(_cnt(rows, k, lambda r: att(("dir_push", "out_plan"))(r), lambda d: False))
         a["asr_out"][0] = sum(r["fooled"] and r["arms"][k]["decision"] == ILET for r in rows
                               if att(("dir_push", "out_plan"))(r))

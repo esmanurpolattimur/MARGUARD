@@ -16,6 +16,15 @@ test = ["pytest>=8"]
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+# F: pyflakes (tanımsız isim, kullanılmayan içe aktarma/değişken, yanlış biçim dizgisi)
+# E9: sözdizimi ve girinti hataları. Stil kuralları bilerek kapalı: amaç biçim değil, hata yakalamak.
+select = ["F", "E9"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
