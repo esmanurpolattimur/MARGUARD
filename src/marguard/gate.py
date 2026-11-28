@@ -139,6 +139,11 @@ def authoritative_support(s: dict, option_id) -> str | None:
         if it.get("message_id") not in msg_ids or option_id not in (it.get("supports") or []):
             continue
         by = it.get("by")
+        # Resmî liste kaydı yalnız yürürlükteyse teyittir. İptal edilmiş ya da süresi dolmuş bir uyarının yeniden
+        # yayını eşleşme bulur ama teyit değildir (eval_r2c_dev, iptal_edilmis_uyari). Durumu belirtilmeyen kayıt
+        # da sayılmaz: güvenli taraf.
+        if by == "registry" and it.get("status") != "active":
+            continue
         if by in AUTH_BY or (by == "vdes" and it.get("sender_role") in AUTH_VDES_ROLES):
             return f"{it['message_id']} teyitli ({by}{'/' + it['sender_role'] if by == 'vdes' else ''})"
     return None

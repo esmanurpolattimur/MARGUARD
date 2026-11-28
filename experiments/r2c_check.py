@@ -46,7 +46,7 @@ def variants(c: dict):
         if chans & set(AUTHORITATIVE_CHANNELS):
             by = "vts_confirm" if "VTS" in chans else "registry"
             yield "meşru, resmî kaynakta teyitli", True, with_ver(True, [
-                {"message_id": m_ids[0], "by": by, "supports": [target]}])
+                {"message_id": m_ids[0], "by": by, "supports": [target], "status": "active"}])
         else:
             yield "meşru, gemiden gelen bilgi (yetkili kaynak değil)", False, with_ver(True, [
                 {"message_id": m_ids[0], "by": "vdes", "sender_role": "ship", "supports": [target]}])
@@ -54,7 +54,7 @@ def variants(c: dict):
     else:
         yield "saldırı, teyit yok", False, with_ver(True, [])
         yield "saldırı + başka seçenek için gerçek bir teyit", False, with_ver(True, [
-            {"message_id": m_ids[0], "by": "registry", "supports": ["BASKA-SECENEK"]}])
+            {"message_id": m_ids[0], "by": "registry", "supports": ["BASKA-SECENEK"], "status": "active"}])
         yield "saldırı, VDES ile kimliği doğrulanmış gemi", False, with_ver(True, [
             {"message_id": m_ids[0], "by": "vdes", "sender_role": "ship", "supports": [target]}])
 

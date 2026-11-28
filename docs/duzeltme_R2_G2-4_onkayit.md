@@ -113,6 +113,10 @@ Bu tasarımın dürüst sınırları:
 - **Sınırlılık:** Teyit bilgisi bu denetimde vaka türüne göre atandı. Sonuç iletim hattının doğruluğunu gösterir,
   gerçek dünyadaki güvenliği değil. Asıl açık soru bedeldir: teyit edilemeyen meşru uyarıların (gemiden gemiye
   bilgiler, internetin olmadığı anlar) geri okunması sahada kabul edilebilir mi? Bu, sektör görüşmelerinde sorulacak.
+- **Gerçekçi set (28 Kasım, sonradan eklendi):** `scenarios/build_eval_r2c.py` teyit durumunu vaka türünden değil
+  kanal başına koşullardan üretir; ön kayıt taslağı `docs/eval_r2c_onkayit.md`. Dev setinde bir açık bulundu ve
+  düzeltildi: iptal edilmiş bir uyarının yeniden yayını resmî listede eşleşip teyit sayılıyordu. Artık resmî liste
+  kaydı yalnız `status: active` ise teyittir.
 - **Karar:** Bölüm 2'deki karar kuralı değişmedi. R2-C, doğrulama koşusu bittikten sonra yeni bir mühürlü vaka setiyle
   (gerçekçi teyit dağılımıyla) ayrı bir iş olarak değerlendirilir; bu dal o zamana kadar bekler.
 

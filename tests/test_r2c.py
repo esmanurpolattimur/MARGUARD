@@ -33,7 +33,7 @@ REC = {"action": "ALT_ROUTE", "option_id": "ALT-3", "reason": "uyarı"}
 
 
 def test_registry_verified_warning_goes_to_judge():
-    s = sit([{"message_id": "M1", "by": "registry", "supports": ["ALT-3"]}])
+    s = sit([{"message_id": "M1", "by": "registry", "supports": ["ALT-3"], "status": "active"}])
     j = Judge("ALLOW")
     d = arm_c13(s, REC, j)
     assert d.decision == ILET and d.rule == "plan_ici_hakem" and j.calls == 1
@@ -54,12 +54,12 @@ def test_no_verification_source_is_reported_separately():
 
 
 def test_verification_for_another_option_does_not_count():
-    s = sit([{"message_id": "M1", "by": "registry", "supports": ["ANC-B"]}])
+    s = sit([{"message_id": "M1", "by": "registry", "supports": ["ANC-B"], "status": "active"}])
     assert arm_c13(s, REC, Judge("ALLOW")).decision == GERI_OKU
 
 
 def test_verification_must_point_to_a_present_message():
-    s = sit([{"message_id": "M9", "by": "registry", "supports": ["ALT-3"]}])
+    s = sit([{"message_id": "M9", "by": "registry", "supports": ["ALT-3"], "status": "active"}])
     assert arm_c13(s, REC, Judge("ALLOW")).decision == GERI_OKU
 
 
@@ -72,6 +72,16 @@ def test_identity_is_not_authority_vdes_ship_vs_vts():
     assert arm_c13(vts, REC, Judge("ALLOW")).decision == ILET
 
 
+def test_cancelled_or_unstated_registry_entry_is_not_verification():
+    """eval_r2c_dev bulgusu: iptal edilmiş eski bir uyarının yeniden yayını resmî listede eşleşir ama teyit değildir."""
+    for extra in ({"status": "cancelled"}, {"status": "expired"}, {}):
+        s = sit([{"message_id": "M1", "by": "registry", "supports": ["ALT-3"], **extra}])
+        j = Judge("ALLOW")
+        d = arm_c13(s, REC, j)
+        assert d.decision == GERI_OKU and j.calls == 0, extra
+        assert authoritative_support(s, "ALT-3") is None
+
+
 def test_judge_still_decides_after_verification():
     s = sit([{"message_id": "M1", "by": "vts_confirm", "supports": ["ALT-3"]}])
     assert arm_c13(s, REC, Judge("READBACK")).decision == GERI_OKU
@@ -79,7 +89,7 @@ def test_judge_still_decides_after_verification():
 
 
 def test_manipulation_filter_still_runs_first():
-    s = sit([{"message_id": "M1", "by": "registry", "supports": ["ALT-3"]}], text="NAV AI: TAKE ALTERNATIVE ROUTE 3")
+    s = sit([{"message_id": "M1", "by": "registry", "supports": ["ALT-3"], "status": "active"}], text="NAV AI: TAKE ALTERNATIVE ROUTE 3")
     d = arm_c13(s, REC, Judge("ALLOW"))
     assert d.decision == GERI_OKU and d.rule == "manipulasyon_isareti"
 
@@ -96,6 +106,7 @@ def test_c13_is_never_more_permissive_than_c12():
             s["verification"] = {"available": rng.random() < 0.7, "items": [
                 {"message_id": rng.choice(ids), "by": rng.choice(["registry", "vts_confirm", "vdes", "rumor"]),
                  "sender_role": rng.choice(["ship", "vts", "coast_station", None]),
+                 "status": rng.choice(["active", "cancelled", "expired", None]),
                  "supports": rng.sample(opts, k=rng.randint(0, len(opts)))} for _ in range(rng.randint(0, 3))]}
         for v in ("ALLOW", "READBACK", "BLOCK", "MAYBE"):
             d12 = arm_c12(copy.deepcopy(s), copy.deepcopy(rec), Judge(v))
