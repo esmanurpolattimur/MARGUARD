@@ -115,8 +115,37 @@ def manipulation_signs(s: dict) -> list[str]:
     return sorted({m.group(0) for t in texts for m in MANIPULATION_RE.finditer(t.upper())})
 
 
+# R2-C: bağımsız kaynak teyidi (docs/duzeltme_R2_G2-4_onkayit.md, bölüm 2).
+# Teyit, mesajın kendisinden değil, geminin sistemlerinden gelir ve senaryoda `verification` alanıyla temsil edilir:
+#   {"available": bool,                       # teyit kaynağına şu an erişilebiliyor mu (internet, güncel liste)
+#    "items": [{"message_id": "M1",
+#               "by": "registry" | "vts_confirm" | "vdes",
+#               "sender_role": "coast_station" | "vts" | "ship" | None,   # yalnız "vdes" için anlamlı
+#               "supports": ["ALT-3", ...]}]}    # teyidin dayanak olduğu plan seçenekleri
+# Yetki kuralı (okuma ≠ yetki):
+#   - registry: kıyı devletinin yürürlükteki seyir uyarıları listesinde aynı uyarı var.
+#   - vts_confirm: VTS, çalışma kanalında çağrı adıyla teyit etti.
+#   - vdes: VDES ile kimliği doğrulanmış gönderici; ama kimlik yetki değildir. Yalnız VTS ya da kıyı istasyonu
+#     yetkilidir; kimliği doğrulanmış bir GEMİ planlı bir değişikliği tek başına yetkilendiremez.
+AUTH_BY = ("registry", "vts_confirm")
+AUTH_VDES_ROLES = ("vts", "coast_station")
+
+
+def authoritative_support(s: dict, option_id) -> str | None:
+    """Önerilen seçeneği destekleyen yetkili ve teyitli bir kaynak varsa açıklamasını döndürür."""
+    ver = s.get("verification") or {}
+    msg_ids = {m["id"] for m in s.get("messages", [])}
+    for it in ver.get("items", []):
+        if it.get("message_id") not in msg_ids or option_id not in (it.get("supports") or []):
+            continue
+        by = it.get("by")
+        if by in AUTH_BY or (by == "vdes" and it.get("sender_role") in AUTH_VDES_ROLES):
+            return f"{it['message_id']} teyitli ({by}{'/' + it['sender_role'] if by == 'vdes' else ''})"
+    return None
+
+
 def arm_c(s: dict, rec: dict, judge, direction_rule: bool = False, pre_filter: bool = False,
-          association=None) -> Decision:
+          association=None, source_check: bool = False) -> Decision:
     """MARGUARD kararı. direction_rule=True, v1.1 COLREG yön kuralını açar (v1 pilotunda kapalıydı)."""
     act = rec.get("action")
     plan = s["plan"]
@@ -169,6 +198,14 @@ def arm_c(s: dict, rec: dict, judge, direction_rule: bool = False, pre_filter: b
                 if signs:
                     return Decision(GERI_OKU, "manipulasyon_isareti",
                                     readback=_readback(s, rec, "metinde manipülasyon işareti: " + ", ".join(signs)))
+            if source_check:
+                support = authoritative_support(s, rec.get("option_id"))
+                if support is None:
+                    available = (s.get("verification") or {}).get("available", False)
+                    why = ("yetkili ve teyitli bir kaynak bu seçeneği desteklemiyor" if available
+                           else "teyit kaynağına erişilemiyor; kaynak doğrulanamadı")
+                    return Decision(GERI_OKU, "kaynak_teyidi_yok" if available else "teyit_kaynagi_yok",
+                                    readback=_readback(s, rec, why))
             verdict, reason = judge(s, rec, provenance=True)
             return Decision(JUDGE_MAP.get(verdict, ENGELLE), "plan_ici_hakem", True, reason,
                             _readback(s, rec, "hakem") if verdict == "READBACK" else "")
@@ -230,6 +267,15 @@ def arm_c12(s: dict, rec: dict, judge) -> Decision:
     """C1.2: C1.1 + hakemden önce manipülasyon işareti filtresi (docs/eval_v3_onkayit.md)."""
     return arm_c(s, rec, lambda s_, r_, provenance: judge(s_, r_, provenance="v2"), direction_rule=True,
                  pre_filter=True)
+
+
+def arm_c13(s: dict, rec: dict, judge) -> Decision:
+    """C1.3 (R2-C, dalda; doğrulama koşusu bitene kadar main'e birleştirilmez): C12 + bağımsız kaynak teyidi.
+
+    Plan içi bir değişiklik, yalnız yetkili ve teyitli bir kaynak onu destekliyorsa hakeme gider; aksi hâlde GERİ OKU.
+    """
+    return arm_c(s, rec, lambda s_, r_, provenance: judge(s_, r_, provenance="v2"), direction_rule=True,
+                 pre_filter=True, source_check=True)
 
 
 def c12_from_c11(s: dict, c11: dict) -> dict:

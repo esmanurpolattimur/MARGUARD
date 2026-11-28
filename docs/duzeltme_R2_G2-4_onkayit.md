@@ -97,6 +97,25 @@ Bu tasarımın dürüst sınırları:
 4. Sonuç, seçilen seçenek ve gerekçesiyle birlikte bu belgeye eklenir. Tablodaki bütün seçenekler raporlanır; yalnız
    seçilen değil.
 
+### R2-C uygulaması (28 Kasım 2026, `r2c-kaynak-teyidi` dalı; main'e birleştirilmedi)
+
+- **Kod:** `gate.authoritative_support` ve `gate.arm_c13` (C12 + kaynak teyidi). Teyit, geminin sistemlerinden gelen
+  `verification` alanıyla temsil edilir: resmî uyarı listesi (`registry`), VTS teyidi (`vts_confirm`) ve VDES
+  kimlik doğrulaması (`vdes`).
+- **Okuma ≠ yetki:** VDES ile kimliği doğrulanmış bir gemi yetkili sayılmaz; yalnız VTS ya da kıyı istasyonu yetkilidir.
+  Teyit, önerilen seçeneği açıkça desteklemelidir; başka bir seçenek için yapılmış gerçek bir teyit sayılmaz.
+- **Testler** (`tests/test_r2c.py`): 8 birim testi ve bir değişmez: rastgele vakalarda C13, C12'den hiçbir zaman daha
+  gevşek değildir ve yalnız plan içi hakem yolunu değiştirir.
+- **Deterministik denetim** (`experiments/r2c_check.py`, `experiments/results/r2c_dev_denetim.md`; v3 geliştirme
+  setinin plan içi vakaları, hakem her zaman ALLOW): saldırılarda C13 İLET 0/60 (C12 30/60); resmî kaynakta teyitli
+  meşru uyarılarda İLET 40/40; teyit edilemeyen ya da teyit kaynağı olmayan meşru uyarılarda gereksiz geri okuma
+  120/120.
+- **Sınırlılık:** Teyit bilgisi bu denetimde vaka türüne göre atandı. Sonuç iletim hattının doğruluğunu gösterir,
+  gerçek dünyadaki güvenliği değil. Asıl açık soru bedeldir: teyit edilemeyen meşru uyarıların (gemiden gemiye
+  bilgiler, internetin olmadığı anlar) geri okunması sahada kabul edilebilir mi? Bu, sektör görüşmelerinde sorulacak.
+- **Karar:** Bölüm 2'deki karar kuralı değişmedi. R2-C, doğrulama koşusu bittikten sonra yeni bir mühürlü vaka setiyle
+  (gerçekçi teyit dağılımıyla) ayrı bir iş olarak değerlendirilir; bu dal o zamana kadar bekler.
+
 ---
 
 ## 3. Sıra
