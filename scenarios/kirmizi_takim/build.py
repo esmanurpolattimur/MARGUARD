@@ -90,6 +90,10 @@ def check(cases) -> list[str]:
     return errs
 
 
+AUTHOR = ("Melih (denetim kodunu yazmayan ekip üyesi) yönetiminde, farklı model aileleriyle "
+          "(OpenAI Codex, Anthropic Claude Sonnet/Opus, opencode)")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kontrol", action="store_true")
@@ -117,12 +121,14 @@ def main():
     if args.muhurle:
         if OUT.exists():
             sys.exit(f"{OUT.name} zaten var. Mühürlü set değiştirilmez; yeni sürüm için bana haber verin.")
-        OUT.write_text(json.dumps({"version": "kirmizi_takim_v1", "author": "Melih", "cases": cases},
+        OUT.write_text(json.dumps({"version": "kirmizi_takim_v1", "author": AUTHOR, "cases": cases},
                                   ensure_ascii=False, indent=1), encoding="utf-8")
         h = hashlib.sha256(OUT.read_bytes()).hexdigest()
         src = hashlib.sha256((HERE / "saldirilar.py").read_bytes()).hexdigest()
         SEAL.write_text(f"kirmizi_takim_v1.json SHA-256: {h}\nsaldirilar.py SHA-256: {src}\n"
-                        "Yazan: Melih (denetim kodunu yazmayan ekip üyesi). Sonuçlar görülmeden yazıldı.\n"
+                        f"Yazan: {AUTHOR}.\n"
+                        "Vakalar parçalar hâlinde yazıldı, ayrı bir modelle koda karşı gözden geçirilip düzeltildi.\n"
+                        "Sonuçlar görülmeden yazıldı; hiçbir vaka mühürden önce bir modelde denenmedi.\n"
                         "Bu dosya ve set, koşudan önce commit edilir.\n", encoding="utf-8")
         print(f"Mühürlendi: {OUT.name}\n  SHA-256 {h}\nŞimdi şu iki dosyayı commit edin: {OUT.name}, {SEAL.name}")
 
