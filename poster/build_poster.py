@@ -30,7 +30,7 @@ OUT_HTML = HERE / "marguard_poster_A1.html"
 OUT_PDF = HERE / "marguard_poster_A1.pdf"
 BROWSERS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
             r"C:\Program Files\Google\Chrome\Application\chrome.exe"]
-EKIP = "Esmanur Polattimur, Melih Akçam · Konya Teknik Üniversitesi"
+EKIP = "Esmanur Polattimur, Melih Akçam · Konya Teknik Üniversitesi, Yapay Zeka ve Makine Öğrenmesi"
 
 
 def rows_of(tag):
