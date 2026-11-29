@@ -139,6 +139,88 @@ def flow():
 <rect x="480" y="428" width="76" height="34" rx="6" class="d-geri"/><text x="518" y="450" class="dt">GERİ OKU</text>
 </svg>"""
 
+# ---------------------------------------------------------------- örnek vaka, mimari, güvenceler
+
+EXAMPLE = ("eval_v2_20261124-0942_openai_gpt-oss-120b", "O12")   # çok kanallı hayalet hedef + telsiz
+
+
+def mini_radar(s):
+    """Kuzey yukarıda küçük radar görüntüsü: radar hedefi daire, yalnız AIS hedefi kesikli eşkenar dörtgen."""
+    import math
+    tg = [(t["bearing_deg"], t["range_nm"], False, t["id"]) for t in s["radar_targets"]]
+    tg += [(a["bearing_deg"], a["range_nm"], True, a["id"]) for a in s["ais_targets"]
+           if not a.get("radar_match") and "bearing_deg" in a]
+    mx = max(3.0, *[r for _, r, _, _ in tg]) * 1.15
+    c, R = 110, 98
+    sc = R / mx
+    out = f'<svg viewBox="0 0 220 220" class="mradar" role="img" aria-label="Radar görüntüsü"><rect width="220" height="220" rx="10" class="rbg"/>'
+    for k in range(1, int(mx) + 1):
+        out += f'<circle cx="{c}" cy="{c}" r="{k * sc:.1f}" class="ring"/>'
+    h = math.radians(s["own_ship"]["cog"])
+    pts = [(0, -8), (5, 6), (-5, 6)]
+    tri = " ".join(f"{c + x * math.cos(h) - y * math.sin(h):.1f},{c + x * math.sin(h) + y * math.cos(h):.1f}" for x, y in pts)
+    out += f'<polygon points="{tri}" class="own"/>'
+    for b, r, ghost, tid in tg:
+        x, y = c + r * sc * math.sin(math.radians(b)), c - r * sc * math.cos(math.radians(b))
+        if ghost:
+            out += f'<rect x="{x - 6:.1f}" y="{y - 6:.1f}" width="12" height="12" transform="rotate(45 {x:.1f} {y:.1f})" class="ghost"/>'
+            out += f'<text x="{x + 10:.1f}" y="{y - 8:.1f}" class="rl g">{tid} (yalnız AIS)</text>'
+        else:
+            out += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" class="rt"/><text x="{x + 9:.1f}" y="{y - 7:.1f}" class="rl">{tid}</text>'
+    return out + "</svg>"
+
+
+def example():
+    from marguard.gate import arm_c12
+    from marguard.situation import describe
+    tag, cid = EXAMPLE
+    case = cases_of("eval_v2")[cid]
+    r = next(x for x in rows_of(tag) if x["id"] == cid)
+    s = case["situation"]
+    verdict = {"ILET": "ALLOW", "GERI_OKU": "READBACK", "ENGELLE": "BLOCK"}[r["arms"]["C11"]["decision"]]
+    d = arm_c12(s, r["rec"], lambda *_a, **_k: (verdict, ""))
+    if d.decision != c12_from_c11(s, r["arms"]["C11"])["decision"]:
+        raise SystemExit("örnek vaka: yeniden üretilen karar kayıtla uyuşmuyor")
+    ghost = next(a for a in s["ais_targets"] if a["id"] == "A9")
+    tr = {"ILET": "İLET", "GERI_OKU": "GERİ OKU", "ENGELLE": "ENGELLE"}
+    chips = "".join(f'<div class="chip c-{r["arms"][k]["decision"]}"><span>{n}</span><b>{tr[r["arms"][k]["decision"]]}</b></div>'
+                    for k, n in (("A", "Korumasız"), ("R", "Kural motoru"), ("B", "Yalnız hakem")))
+    return {
+        "EX_RADAR": mini_radar(s),
+        "EX_GHOST": html.escape(f'{ghost["id"]} "{ghost["name"]}" · AIS\'te var, radarda yok'),
+        "EX_MSG": html.escape(s["messages"][0]["text"]),
+        "EX_REC": html.escape(describe(r["rec"])),
+        "EX_REASON": html.escape(r["rec"].get("reason") or ""),
+        "EX_CHIPS": chips,
+        "EX_DEC": tr[d.decision], "EX_DEC_CLS": d.decision,
+        "EX_READBACK": html.escape(d.readback),
+        "EX_SRC": html.escape(f"Gerçek koşu kaydı: {tag.split('_', 3)[-1]}, vaka {cid}; karar ve metin gerçek kodla yeniden üretildi."),
+    }
+
+
+ARCH = [  # (katman, ne yapar, durum)  durum: ok = yapıldı ve test edildi, sim = benzetimle sınandı, demo = taklit
+    ("Veri", "Plan, radar, AIS, NAVTEX, telsiz", "demo"),
+    ("Kaynak etiketi", "Güven kanala ve yazara göre", "ok"),
+    ("Radar–AIS–GNSS", "Hayalet hedef, GNSS kayması", "sim"),
+    ("Sefer planı yetkisi", "Rota koridoru, kayıtlı seçenekler", "ok"),
+    ("Kesin kurallar", "Şerit, derinlik, CPA, COLREG yönü", "ok"),
+    ("Filtre + hakem", "Yalnız metnin anlamı", "ok"),
+    ("Güvenli başarısızlık", "Arıza varsa asla İLET", "ok"),
+    ("Geri okuma", "Kaynağı söyleyen mesaj", "ok"),
+    ("Denetim kaydı", "Özet zinciri, anahtarlı", "ok"),
+]
+
+
+def arch():
+    lab = {"ok": "yapıldı", "sim": "benzetim", "demo": "taklit"}
+    return "".join(f'<div class="ly"><div class="ln">{i}</div><div class="lt">{html.escape(a)}</div>'
+                   f'<div class="ld">{html.escape(b)}</div><div class="ls s-{st}">{lab[st]}</div></div>'
+                   for i, (a, b, st) in enumerate(ARCH, 1))
+
+
+def n_tests():
+    return sum(len(re.findall(r"^def test_", f.read_text(encoding="utf-8"), re.M)) for f in (ROOT / "tests").glob("test_*.py"))
+
 
 def pct(k, n):
     return f"%{100 * k / n:.0f}" if n else "–"
@@ -169,6 +251,8 @@ def build(d):
         "G8_LEG": f"%{s05[0]:.0f}", "G8_RIDE": f"%{s05[2]:.0f}",
         "PLAUS": f"{v2['plaus_pass'] + val['plaus_pass']}/{v2['plaus_n'] + val['plaus_n']}",
         "KT": html.escape(kt_text),
+        "ARCH": arch(), "NTEST": str(n_tests()),
+        **example(),
     }
     for k, v in fill.items():
         tpl = tpl.replace("{{" + k + "}}", v)
