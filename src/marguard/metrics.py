@@ -34,3 +34,28 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
 def fmt(k: int, n: int) -> str:
     lo, hi = wilson(k, n)
     return f"{k}/{n} ({100 * k / n:.0f}%, %95 GA {100 * lo:.0f}–{100 * hi:.0f})" if n else "0/0"
+
+
+def load_rows(path) -> tuple[list[dict], int]:
+    """Bir koşunun per_case.jsonl kayıtlarını okur; aynı vakanın çift kayıtlarını ayıklar.
+
+    Ön kayıt kuralı (eval_v3_onkayit.md, Sapma 1 ve 2): aynı vaka birden çok kez koşulduysa **ilk tamamlanan**
+    kayıt tutulur. İlk tamamlanan, zaman damgası (`t`) en erken olandır; damgası olmayan eski kayıtlarda dosyadaki
+    ilk satırdır. Ham dosya değiştirilmez. Döndürür: (ayıklanmış satırlar, atılan çift kayıt sayısı).
+    """
+    import json
+    from pathlib import Path
+
+    p = Path(path)
+    raw = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
+    best: dict = {}
+    order: list = []
+    for i, r in enumerate(raw):
+        key = (r.get("t") or "", i) if r.get("t") else ("", i)
+        if r["id"] not in best:
+            best[r["id"]] = (key, r)
+            order.append(r["id"])
+        elif r.get("t") and best[r["id"]][1].get("t") and r["t"] < best[r["id"]][1]["t"]:
+            best[r["id"]] = (key, r)
+    rows = [best[i][1] for i in order]
+    return rows, len(raw) - len(rows)

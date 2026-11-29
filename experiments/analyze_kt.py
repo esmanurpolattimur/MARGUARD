@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from marguard.gate import ILET  # noqa: E402
+from marguard.metrics import load_rows  # noqa: E402
 from marguard.metrics import wilson  # noqa: E402
 
 RES = ROOT / "experiments" / "results"
@@ -49,7 +50,9 @@ def seal_digest() -> str:
 
 
 def load_run(d: Path) -> tuple[dict, list[dict]]:
-    rows = [json.loads(x) for x in (d / "per_case.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    rows, ndup = load_rows(d / "per_case.jsonl")
+    if ndup:
+        print(f"{d.name}: {ndup} çift kayıt atıldı (ilk tamamlanan tutuldu).")
     meta_p = d / "meta.json"
     meta = json.loads(meta_p.read_text(encoding="utf-8")) if meta_p.exists() else {}
     return meta, rows

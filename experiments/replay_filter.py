@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from marguard.gate import ILET, c12_from_c11  # noqa: E402
+from marguard.metrics import load_rows  # noqa: E402
 
 RES = ROOT / "experiments" / "results"
 
@@ -55,7 +56,7 @@ def main():
     for d in sorted(p for p in RES.iterdir() if p.is_dir() and p.name.startswith(("eval_v2_2", "eval_v3_dev_openai"))):
         if not ((d / "meta.json").exists() or (d / "partial.md").exists()):
             continue  # hata nedeniyle yarıda kalmış koşu (özete katılmaz)
-        rows = [json.loads(x) for x in (d / "per_case.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+        rows, _ = load_rows(d / "per_case.jsonl")
         if not rows or "C11" not in rows[0]["arms"]:
             continue
         set_name = "eval_v2" if d.name.startswith("eval_v2") else "eval_v3_dev"

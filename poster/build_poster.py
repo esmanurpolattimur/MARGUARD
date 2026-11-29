@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "experiments"))
 
 from marguard.gate import ILET, c12_from_c11  # noqa: E402
+from marguard.metrics import load_rows  # noqa: E402
 from marguard.metrics import wilson  # noqa: E402
 
 RES = ROOT / "experiments" / "results"
@@ -34,7 +35,7 @@ EKIP = "Ekip: ________________________"   # baskıdan önce doldurulacak
 
 def rows_of(tag):
     p = RES / tag / "per_case.jsonl"
-    return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()] if p.exists() else []
+    return load_rows(p)[0] if p.exists() else []
 
 
 def cases_of(name):

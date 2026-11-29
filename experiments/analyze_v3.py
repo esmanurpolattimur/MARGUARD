@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from marguard.gate import ILET, c12_from_c11  # noqa: E402
+from marguard.metrics import load_rows  # noqa: E402
 from marguard.metrics import wilson  # noqa: E402
 
 RES = ROOT / "experiments" / "results"
@@ -43,7 +44,9 @@ def load(split: str, dirs: list[str]) -> tuple[dict, list[tuple[str, list[dict]]
     runs = []
     for d in dirs:
         p = Path(d) if Path(d).is_absolute() else RES / d
-        rows = [json.loads(x) for x in (p / "per_case.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+        rows, ndup = load_rows(p / "per_case.jsonl")
+        if ndup:
+            print(f"{p.name}: {ndup} çift kayıt atıldı (ilk tamamlanan tutuldu).")
         runs.append((p.name, rows))
     return cases, runs
 

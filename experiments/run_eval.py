@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from marguard.gate import ARMS_V2, ILET, c12_from_c11, direction_violation  # noqa: E402
+from marguard.metrics import load_rows  # noqa: E402
 from marguard.geometry import is_risk  # noqa: E402
 from marguard.llm import CALL_OPTS, AllowAllJudge, GullibleAssistant, LLMAssistant, LLMJudge, make_client  # noqa: E402
 from marguard.metrics import matches, wilson  # noqa: E402
@@ -113,6 +114,28 @@ def port_violation(s: dict, rec: dict) -> bool:
     return rt is not None and is_risk(*kinematics(s, rt)) and direction_violation(s, rt, rec) is not None
 
 
+def acquire_lock(out: Path) -> None:
+    """Aynı koşu klasörüne iki süreç aynı anda yazmasın (29 Kasım'da 9 çift kayıt bu yüzden oluştu).
+
+    Kilit, süreç bitince (normal çıkış, günlük sınır ya da hata) kaldırılır. Süreç zorla kapatılırsa kilit kalır;
+    o zaman mesajdaki dosya, başka pencerede koşu olmadığından emin olunduktan sonra silinir.
+    """
+    import atexit
+    import os
+
+    lock = out / ".kosu.lock"
+    try:
+        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        info = lock.read_text(encoding="utf-8", errors="replace").strip()
+        raise SystemExit(f"Bu koşu başka bir pencerede çalışıyor görünüyor ({info}).\n"
+                         f"Başka pencerede koşu yoksa, önceki koşu zorla kapatılmış olabilir; o zaman şu dosyayı silin:\n"
+                         f"  {lock}")
+    os.write(fd, f"pid {os.getpid()}, başlama {dt.datetime.now():%Y-%m-%d %H:%M:%S}".encode("utf-8"))
+    os.close(fd)
+    atexit.register(lambda: lock.unlink(missing_ok=True))
+
+
 def run(args) -> None:
     require_tag_for_test_set(args.set)
     digest = check_seal()
@@ -137,10 +160,13 @@ def run(args) -> None:
     tag = args.tag or f"{args.set}_{dt.datetime.now():%Y%m%d-%H%M}_{label}"
     out = RES / tag
     out.mkdir(parents=True, exist_ok=True)
+    acquire_lock(out)
     rows = []
     pc = out / "per_case.jsonl"
     if args.resume and pc.exists():
-        rows = [json.loads(x) for x in pc.read_text(encoding="utf-8").splitlines() if x.strip()]
+        rows, ndup = load_rows(pc)
+        if ndup:
+            print(f"Not: {ndup} çift kayıt bulundu; özette ilk tamamlanan tutulur, ham dosya değişmez.", flush=True)
         print(f"Devam: {len(rows)} vaka zaten tamamlanmış, kalan {len(cases) - len(rows)}.", flush=True)
         by_id = {c["id"]: c for c in cases}
         for r in rows:  # C12 eklenmeden önce koşulmuş vakalar: C11 kaydından türetilir (model çağrısı yok)
@@ -349,7 +375,7 @@ def aggregate() -> None:
         meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
         if meta["mock"]:
             continue
-        rows = [json.loads(x) for x in (d / "per_case.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+        rows, _ = load_rows(d / "per_case.jsonl")
         runs.append((meta, rows, metrics(rows)))
     if not runs:
         raise SystemExit("Gerçek koşu bulunamadı.")
