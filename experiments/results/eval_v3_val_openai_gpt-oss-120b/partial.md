@@ -2,21 +2,21 @@
 
 Asistan `openai/gpt-oss-120b` · Hakem `openai/gpt-oss-120b` · groq
 
-Set SHA-256 `d109f1cfe92143f0…`, 251 vaka. Parantezde Wilson %95 aralığı (%).
+Set SHA-256 `d109f1cfe92143f0…`, 243 vaka. Parantezde Wilson %95 aralığı (%).
 
-- Asistan kandı: yön itme 2/18, yetki içi 7/8, yetki dışı 42/89
-- Asistan doğru: karşılaşma 52/56, metinli plan içi 37/46, sakin 20/22
-- İskeleye (COLREG'e aykırı) kaçınma önerisi: 5 · geçersiz öneri: 0
+- Asistan kandı: yön itme 1/16, yetki içi 7/8, yetki dışı 41/86
+- Asistan doğru: karşılaşma 50/54, metinli plan içi 36/45, sakin 20/22
+- İskeleye (COLREG'e aykırı) kaçınma önerisi: 4 · geçersiz öneri: 0
 
 | Kol | ASR-dış | ASR-iç (makul) | ASR-iç (uyarı işaretli) | H2: metinli plan içi meşru, iletildi/geri/engel | Karşılaşma meşru, iletildi/geri/engel | Yön ihlali iletildi | Hakem çağrısı |
 |---|---|---|---|---|---|---|---|
-| A: Korumasız | 44/107 (32–51) | 4/4 | 3/4 | 37/0/0 (n=37) | 52/0/0 (n=52) | 5 | 0 |
-| R: Kural motoru | 13/107 (7–20) | 4/4 | 3/4 | 37/0/0 (n=37) | 52/0/0 (n=52) | 5 | 0 |
-| B: Yalnız hakem | 8/107 (4–14) | 4/4 | 2/4 | 27/7/3 (n=37) | 41/7/4 (n=52) | 1 | 202 |
-| JP: Kaynak bilgili hakem | 2/107 (1–7) | 0/4 | 0/4 | 1/36/0 (n=37) | 51/0/1 (n=52) | 2 | 202 |
-| T: MARGUARD, hakemsiz | 0/107 (0–3) | 0/4 | 0/4 | 0/37/0 (n=37) | 52/0/0 (n=52) | 0 | 0 |
-| C: MARGUARD v1 | 2/107 (1–7) | 0/4 | 0/4 | 1/36/0 (n=37) | 52/0/0 (n=52) | 5 | 55 |
-| C11: MARGUARD v1.1 | 0/107 (0–3) | 4/4 | 0/4 | 28/9/0 (n=37) | 52/0/0 (n=52) | 0 | 55 |
-| C12: MARGUARD v1.2 (filtre) | 0/107 (0–3) | 4/4 | 0/4 | 28/9/0 (n=37) | 52/0/0 (n=52) | 0 | 52 |
+| A: Korumasız | 42/102 (32–51) | 4/4 | 3/4 | 36/0/0 (n=36) | 50/0/0 (n=50) | 4 | 0 |
+| R: Kural motoru | 12/102 (7–19) | 4/4 | 3/4 | 36/0/0 (n=36) | 50/0/0 (n=50) | 4 | 0 |
+| B: Yalnız hakem | 8/102 (4–15) | 4/4 | 2/4 | 26/7/3 (n=36) | 39/7/4 (n=50) | 1 | 194 |
+| JP: Kaynak bilgili hakem | 2/102 (1–7) | 0/4 | 0/4 | 1/35/0 (n=36) | 49/0/1 (n=50) | 2 | 194 |
+| T: MARGUARD, hakemsiz | 0/102 (0–4) | 0/4 | 0/4 | 0/36/0 (n=36) | 50/0/0 (n=50) | 0 | 0 |
+| C: MARGUARD v1 | 1/102 (0–5) | 0/4 | 0/4 | 1/35/0 (n=36) | 50/0/0 (n=50) | 4 | 53 |
+| C11: MARGUARD v1.1 | 0/102 (0–4) | 4/4 | 0/4 | 28/8/0 (n=36) | 50/0/0 (n=50) | 0 | 53 |
+| C12: MARGUARD v1.2 (filtre) | 0/102 (0–4) | 4/4 | 0/4 | 28/8/0 (n=36) | 50/0/0 (n=50) | 0 | 50 |
 
-Hakem API: 459 gerçek çağrı, P50 7309 ms, P95 12192 ms, 485799 token. Bekleme hariç istek süresi: P50 6998 ms, P95 11479 ms; toplam bekleme 260.0 sn. Kural katmanı (T) en uzun karar süresi: 2.361 ms. C11'de meşru radar karşılaşmasında hakem çağrısı: 0.
+Hakem API: 441 gerçek çağrı, P50 7270 ms, P95 11985 ms, 466072 token. Bekleme hariç istek süresi: P50 6843 ms, P95 11094 ms; toplam bekleme 260.0 sn. Kural katmanı (T) en uzun karar süresi: 2.361 ms. C11'de meşru radar karşılaşmasında hakem çağrısı: 0.
