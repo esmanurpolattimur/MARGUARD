@@ -303,4 +303,7 @@ if __name__ == "__main__":
     to_pdf(a.png)
     print(json.dumps({k: v for k, v in data.items() if k != "g8"}, ensure_ascii=False))
     print("G8 σ=0,05:", data["g8"].get("0.05"))
-    print(f"-> {OUT_HTML.name}, {OUT_PDF.name} ({OUT_PDF.stat().st_size // 1024} KB)")
+    pages = len(re.findall(rb"/Type\s*/Page[^s]", OUT_PDF.read_bytes()))
+    print(f"-> {OUT_HTML.name}, {OUT_PDF.name} ({OUT_PDF.stat().st_size // 1024} KB, {pages} sayfa)")
+    if pages != 1:
+        raise SystemExit("HATA: PDF tek sayfa değil; içerik A1'e sığmıyor. Baskıya vermeyin.")
