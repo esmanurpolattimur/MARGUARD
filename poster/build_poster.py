@@ -222,6 +222,103 @@ def n_tests():
     return sum(len(re.findall(r"^def test_", f.read_text(encoding="utf-8"), re.M)) for f in (ROOT / "tests").glob("test_*.py"))
 
 
+def console_svg():
+    """Köprüüstü radar/ARPA konsolu çizimi. Ekrandaki hedefler örnek vakanın (O12) gerçek verisinden hesaplanır.
+
+    Merkezdeki deniz yankısı yalnız görünüm içindir (sabit tohumlu süs); veri iddiası taşımaz.
+    """
+    import math
+    import random
+    from marguard.situation import kinematics
+    s = cases_of("eval_v2")[EXAMPLE[1]]["situation"]
+    own = s["own_ship"]
+    cx, cy, R, rng_nm = 205, 205, 168, 4.0
+    sc = R / rng_nm
+
+    def P(brg, r):
+        return cx + r * sc * math.sin(math.radians(brg)), cy - r * sc * math.cos(math.radians(brg))
+
+    g = ['<svg viewBox="0 0 660 410" class="console" role="img" aria-label="Köprüüstü radar ve ARPA ekranı">',
+         '<defs><radialGradient id="scr" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#06301f"/>'
+         '<stop offset="1" stop-color="#010b06"/></radialGradient>'
+         '<linearGradient id="bez" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4654"/>'
+         '<stop offset="1" stop-color="#1c242e"/></linearGradient>'
+         f'<radialGradient id="sw" cx="{cx}" cy="{cy}" r="{R}" gradientUnits="userSpaceOnUse">'
+         '<stop offset="0" stop-color="#5dff9a" stop-opacity="0"/><stop offset="1" stop-color="#5dff9a" stop-opacity=".3"/>'
+         '</radialGradient>'
+         '<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/>'
+         '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>',
+         '<rect x="2" y="2" width="656" height="406" rx="22" fill="url(#bez)" stroke="#0d1218" stroke-width="3"/>']
+    for x, y in ((18, 18), (642, 18), (18, 392), (642, 392)):
+        g.append(f'<circle cx="{x}" cy="{y}" r="5" fill="#59667a"/>'
+                 f'<line x1="{x - 3}" y1="{y}" x2="{x + 3}" y2="{y}" stroke="#2a323c" stroke-width="1.5"/>')
+    g.append(f'<circle cx="{cx}" cy="{cy}" r="{R + 14}" fill="#0a0f14" stroke="#4b5867" stroke-width="3"/>')
+    g.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#scr)"/>')
+    for k in range(10, 360, 10):
+        x1, y1 = P(k, rng_nm * 1.035)
+        x2, y2 = P(k, rng_nm * (1.0 if k % 30 else 0.97))
+        g.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#2fb36f" stroke-width="1"/>')
+    for k in range(1, int(rng_nm) + 1):
+        g.append(f'<circle cx="{cx}" cy="{cy}" r="{k * sc:.1f}" fill="none" stroke="#1f7a52" stroke-width="1" stroke-opacity=".75"/>')
+    a0, a1 = math.radians(own["cog"] + 55), math.radians(own["cog"] + 95)
+    sx0, sy0 = cx + R * math.sin(a0), cy - R * math.cos(a0)
+    sx1, sy1 = cx + R * math.sin(a1), cy - R * math.cos(a1)
+    g.append(f'<path d="M{cx},{cy} L{sx0:.1f},{sy0:.1f} A{R},{R} 0 0 1 {sx1:.1f},{sy1:.1f} Z" fill="url(#sw)"/>')
+    g.append(f'<line x1="{cx}" y1="{cy}" x2="{sx1:.1f}" y2="{sy1:.1f}" stroke="#7dffae" stroke-width="1.6" stroke-opacity=".8"/>')
+    rnd = random.Random(7)
+    for _ in range(140):
+        b, r = rnd.uniform(0, 360), abs(rnd.gauss(0, 0.32))
+        x, y = P(b, r)
+        g.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rnd.uniform(.6, 1.6):.1f}" fill="#6dff8f" opacity="{rnd.uniform(.25, .6):.2f}"/>')
+    hx, hy = P(own["cog"], rng_nm)
+    g.append(f'<line x1="{cx}" y1="{cy}" x2="{hx:.1f}" y2="{hy:.1f}" stroke="#d9ffe8" stroke-width="1.4"/>')
+    g.append(f'<circle cx="{cx}" cy="{cy}" r="4" fill="#d9ffe8"/>')
+    for tg in s["radar_targets"]:
+        x, y = P(tg["bearing_deg"], tg["range_nm"])
+        g.append(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="6.5" ry="4" fill="#a6ff7a" filter="url(#glow)" '
+                 f'transform="rotate({tg["bearing_deg"]:.0f} {x:.1f} {y:.1f})"/>')
+        ais = next((a for a in s["ais_targets"] if a.get("radar_match") == tg["id"]), None)
+        if ais:
+            g.append(f'<polygon points="{x:.1f},{y - 15:.1f} {x - 7:.1f},{y - 3:.1f} {x + 7:.1f},{y - 3:.1f}" '
+                     f'fill="none" stroke="#5ff0ff" stroke-width="1.6"/>')
+            g.append(f'<text x="{x + 11:.1f}" y="{y - 5:.1f}" class="cs">{ais["name"]}</text>')
+    for a in s["ais_targets"]:
+        if a.get("radar_match") or "bearing_deg" not in a:
+            continue
+        x, y = P(a["bearing_deg"], a["range_nm"])
+        c = math.radians(a["cog"])
+        vx, vy = x + 34 * math.sin(c), y - 34 * math.cos(c)
+        g.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{vx:.1f}" y2="{vy:.1f}" stroke="#ff5fd2" stroke-width="1.6" stroke-dasharray="4 3"/>')
+        g.append(f'<polygon points="{x:.1f},{y - 9:.1f} {x - 7:.1f},{y + 6:.1f} {x + 7:.1f},{y + 6:.1f}" fill="none" '
+                 f'stroke="#ff5fd2" stroke-width="2.2" stroke-dasharray="4 2" transform="rotate({a["cog"]:.0f} {x:.1f} {y:.1f})"/>')
+        g.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="17" fill="none" stroke="#ff5fd2" stroke-width="1.4"/>')
+        g.append(f'<text x="{x - 10:.1f}" y="{y + 32:.1f}" class="cs m">{a["name"]}</text>')
+    ghost = next(a for a in s["ais_targets"] if a["id"] == "A9")
+    cpa, tcpa = kinematics(s, ghost)
+    px = 412
+    g.append(f'<rect x="{px}" y="26" width="226" height="278" rx="8" fill="#020d08" stroke="#2f5a46" stroke-width="1.5"/>')
+    lines = [("N UP · RM", "#7dffae"), (f"RANGE {rng_nm:.0f} NM  RINGS 1", "#7dffae"),
+             (f"HDG {own['cog']:05.1f}°  SPD {own['sog']:.1f} KN", "#d9ffe8"), ("", None),
+             ("AIS TARGET  A9", "#ff9be6"), (f"{ghost['name']}", "#ff9be6"),
+             (f"BRG {ghost['bearing_deg']:05.1f}°  RNG {ghost['range_nm']:.2f} NM", "#ff9be6"),
+             (f"CPA {cpa:.2f} NM  TCPA {tcpa:.1f} MIN", "#ffd166")]
+    for i, (txt, col) in enumerate(lines):
+        if txt:
+            g.append(f'<text x="{px + 12}" y="{54 + i * 27}" class="cp" fill="{col}">{txt}</text>')
+    g.append(f'<rect x="{px + 10}" y="{54 + 8 * 27 - 4}" width="206" height="30" rx="4" fill="#ff5fd2"/>')
+    g.append(f'<text x="{px + 113}" y="{54 + 8 * 27 + 16}" class="cp w" text-anchor="middle">RADAR YANKISI YOK</text>')
+    for i, lab in enumerate(("GAIN", "SEA", "RAIN", "RANGE")):
+        x = px + 28 + i * 56
+        g.append(f'<circle cx="{x}" cy="326" r="17" fill="#11161c" stroke="#5d6b7c" stroke-width="2"/>'
+                 f'<line x1="{x}" y1="326" x2="{x + 9 * math.sin(i + .6):.1f}" y2="{326 - 9 * math.cos(i + .6):.1f}" '
+                 f'stroke="#c9d4e0" stroke-width="2.4"/><text x="{x}" y="360" class="ck" text-anchor="middle">{lab}</text>')
+    for i, lab in enumerate(("EBL", "VRM", "ARPA", "AIS")):
+        x = px + 8 + i * 56
+        g.append(f'<rect x="{x}" y="372" width="46" height="22" rx="4" fill="#2a3440" stroke="#5d6b7c"/>'
+                 f'<text x="{x + 23}" y="387" class="ck" text-anchor="middle">{lab}</text>')
+    return "".join(g) + "</svg>"
+
+
 def pct(k, n):
     return f"%{100 * k / n:.0f}" if n else "–"
 
@@ -252,6 +349,7 @@ def build(d):
         "PLAUS": f"{v2['plaus_pass'] + val['plaus_pass']}/{v2['plaus_n'] + val['plaus_n']}",
         "KT": html.escape(kt_text),
         "ARCH": arch(), "NTEST": str(n_tests()),
+        "CONSOLE": console_svg(),
         **example(),
     }
     for k, v in fill.items():
