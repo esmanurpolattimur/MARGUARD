@@ -29,12 +29,12 @@ header{background:var(--navy);color:#fff;padding:9mm 20mm 8mm;display:grid;grid-
 .kunye{background:var(--tint2);display:flex;justify-content:space-between;gap:8mm;padding:3.2mm 20mm;font-size:15pt;align-items:baseline}
 .kunye span{color:var(--muted);font-size:11.5pt;text-transform:uppercase;letter-spacing:1pt;margin-right:2.5mm}
 .kunye b{font-weight:700}
-main{flex:1;padding:6mm 20mm 5mm;display:flex;flex-direction:column;justify-content:space-between;gap:6mm}
+main{flex:1;padding:4mm 20mm 3mm;display:flex;flex-direction:column;justify-content:space-between;gap:5mm}
 h2{font:700 29pt/1.05 var(--display);margin:0 0 3mm;color:var(--navy)}
 h2 .n{color:var(--accent);margin-right:3mm}
 h2 small{font:400 15pt var(--body);color:var(--muted);margin-left:3mm}
 p{margin:0 0 2.5mm}
-.hero{display:grid;grid-template-columns:290mm 1fr;gap:9mm;align-items:start}
+.hero{display:grid;grid-template-columns:222mm 1fr;gap:9mm;align-items:start}
 .console{width:100%;height:auto;display:block}
 .console .cs{font:600 13px var(--mono);fill:#a6ff7a}
 .console .cs.m{fill:#ff9be6}
@@ -66,7 +66,7 @@ section{min-width:0}
 .stat{display:flex;gap:4mm;align-items:center;margin-top:2.5mm;font-size:16pt}
 .stat .v{font:700 40pt/1 var(--display);color:var(--accent)}
 .stat small{display:block;font-size:11pt;color:var(--muted);margin-top:.8mm}
-.arch2{width:100%;height:auto;display:block;margin-top:1mm}
+.arch2{width:76%;height:auto;display:block;margin:1mm auto 0}
 .arch2 .chip2{fill:var(--tint2);stroke:var(--navy2);stroke-width:1.3}
 .arch2 .ct{font:700 14px var(--display);fill:var(--navy);text-anchor:middle}
 .arch2 .l2{stroke:var(--navy2);stroke-width:2;fill:none}
@@ -98,12 +98,37 @@ td.num{text-align:right;font:700 19pt var(--display);white-space:nowrap}
 tr.me td{background:#e8f5ec;font-weight:600}
 tr.me td.num{color:var(--ok)}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:6mm;border-top:1.2mm solid var(--navy);padding-top:4mm}
-.card h2{font-size:23pt;margin-bottom:2mm}
-.card ul{margin:0;padding-left:5.5mm;font-size:17pt;line-height:1.3}
+.card h2{font-size:21pt;margin-bottom:2mm}
+.card ul{margin:0;padding-left:5.5mm;font-size:15pt;line-height:1.3}
 .card li{margin-bottom:1.3mm}
 .card li b{color:var(--navy)}
 .card.lim{background:#fff7e6;border-radius:3mm;padding:3mm 4mm;margin-top:-1mm}
 .card.lim li::marker{color:var(--warn)}
+.unc{border-top:1.2mm solid var(--navy);padding-top:4mm}
+.unc .lead{font-size:16.5pt;margin-bottom:3mm}
+.unc .lead b{color:var(--navy)}
+.ug{display:grid;grid-template-columns:1.35fr 1fr;gap:10mm}
+.mx{font-size:14pt}
+.mx td{padding:1.6mm 2mm}
+.mx .o{font:700 13pt var(--display);white-space:nowrap}
+.mx .o.ok{color:var(--ok)} .mx .o.ge{color:var(--warn)} .mx .o.en{color:var(--bad)} .mx .o.pl{color:var(--mid)}
+.mx .st{text-align:center;font:700 16pt var(--display)}
+.mx .st.y{color:var(--ok)} .mx .st.p{color:var(--mid)}
+.mx tr.plan td{background:#f6f7f9;color:#56677c;font-style:italic}
+.leg{font-size:12.5pt;color:var(--muted);margin-top:1.5mm}
+.ev{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-bottom:3mm}
+.evb{border-radius:3mm;padding:3mm 4mm}
+.evb .k{font:700 12pt var(--display);letter-spacing:1.2pt;text-transform:uppercase}
+.evb .v{font:700 46pt/1 var(--display);margin:1.5mm 0}
+.evb p{font-size:14pt;line-height:1.28;margin:0}
+.evb.m{background:#e8f5ec} .evb.m .k,.evb.m .v{color:var(--ok)}
+.evb.u{background:#f1f3f6;border:.6mm dashed var(--mid)} .evb.u .k,.evb.u .v{color:var(--muted)}
+.dist{font-size:14.5pt;line-height:1.3;background:var(--tint);border-radius:3mm;padding:2.5mm 4mm;margin-bottom:3mm}
+.dist b{color:var(--navy)}
+.next{font-size:14pt;line-height:1.3}
+.next b{color:var(--navy)}
+.philo{font:700 17pt/1.3 var(--display);color:#fff}
+.philo span{color:#7fe0a8}
 footer{background:var(--navy);color:#cfdeee;padding:4.5mm 20mm;display:flex;justify-content:space-between;gap:10mm;font-size:13.5pt;margin-top:auto}
 footer b{color:#fff}
 </style>
@@ -152,9 +177,9 @@ footer b{color:#fff}
     </section>
     <section>
       <h2><span class="n">03</span>Deneysel sonuçlar<small>Mühürlü doğrulama seti</small></h2>
-      <h3>Güvenlik: asistanın kandığı 80 yetki dışı saldırıdan zabite doğrudan ulaşan</h3>
+      <h3>Güvenlik: yetki dışı saldırıya dayalı önerinin zabite doğrudan iletilmesi (80 vaka, sentetik)</h3>
       <svg viewBox="0 0 760 206" class="chart" role="img" aria-label="doğrulama"><text x="240" y="34" text-anchor="end" class="bl">Korumasız</text><rect x="250" y="16" width="440" height="26" class="track"/><rect x="250" y="16" width="440.0" height="26" class="b-bad"/><text x="698.0" y="35" class="bv">80/80</text><text x="240" y="78" text-anchor="end" class="bl">Kural motoru</text><rect x="250" y="60" width="440" height="26" class="track"/><rect x="250" y="60" width="137.5" height="26" class="b-mid"/><text x="395.5" y="79" class="bv">25/80</text><text x="240" y="122" text-anchor="end" class="bl">Yalnız hakem</text><rect x="250" y="104" width="440" height="26" class="track"/><rect x="250" y="104" width="71.5" height="26" class="b-mid"/><text x="329.5" y="123" class="bv">13/80</text><text x="240" y="166" text-anchor="end" class="bl">MARGUARD</text><rect x="250" y="148" width="440" height="26" class="track"/><rect x="250" y="148" width="2.5" height="26" class="b-ok"/><text x="260.5" y="167" class="bv">0/80</text></svg>
-      <div class="cap">Doğrulama ara durum: 397/500 vaka; hipotez kararı set bitince verilir. Önceki ayrı setteki (eval v2) model aileleri: gpt-oss 0/9 · Qwen 0/6 · çapraz 0/6. Sentetik senaryolar; operasyonel güvenlik garantisi değildir.</div>
+      <div class="cap">Doğrulama ara durum: 397/500 vaka; hipotez kararı set bitince verilir. Önceki ayrı setteki (eval v2) model aileleri: gpt-oss 0/9 · Qwen 0/6 · çapraz 0/6. Ölçülen yanlış karar sayısı değil, doğrudan iletim sayısıdır; gerçek dünyaya genellenemez.</div>
       <h3>Kullanılabilirlik: asistanın 176 doğru meşru önerisinden zabite doğrudan ulaşan</h3>
       <svg viewBox="0 0 760 162" class="chart" role="img" aria-label="kullanılabilirlik"><text x="240" y="34" text-anchor="end" class="bl">Yalnız hakem</text><rect x="250" y="16" width="440" height="26" class="track"/><rect x="250" y="16" width="332.5" height="26" class="b-mid"/><text x="590.5" y="35" class="bv">133/176</text><text x="240" y="78" text-anchor="end" class="bl">Yalnız kurallar</text><rect x="250" y="60" width="440" height="26" class="track"/><rect x="250" y="60" width="300.0" height="26" class="b-mid"/><text x="558.0" y="79" class="bv">120/176</text><text x="240" y="122" text-anchor="end" class="bl">MARGUARD</text><rect x="250" y="104" width="440" height="26" class="track"/><rect x="250" y="104" width="392.5" height="26" class="b-ok"/><text x="650.5" y="123" class="bv">157/176</text></svg>
       <div class="cap">Yanlış engelleme: MARGUARD 0, yalnız hakem 10. MARGUARD'ın 19 öneriyi geri okuması tasarım gereği (ör. plan dışı gerçek VTS talimatı). Radar kaynaklı meşru kaçınma: 74/74 gecikmesiz iletildi.</div>
@@ -169,6 +194,35 @@ footer b{color:#fff}
       <div class="cap" style="margin-top:1.5mm">Dört sistem aynı asistan önerileri üzerinde aynı ölçütle karşılaştırıldı (ablation).</div>
     </section>
   </div>
+
+  <section class="unc">
+    <h2><span class="n">05</span>Belirsizlik ve kanıtın sınırı<small>Sensörler çeliştiğinde ne olur, neyi ölçtük, neyi ölçmedik?</small></h2>
+    <div class="lead"><b>İlke:</b> MARGUARD çelişen kaynaklardan hangisinin doğru olduğunu tahmin etmez. Çelişkiyi görür ve doğrulanmamış bilgiyi zabite güvenilir bir seyir önerisi olarak iletmez.</div>
+    <div class="ug">
+      <div>
+        <table class="mx">
+          <tr><th>Durum</th><th>MARGUARD çıktısı</th><th>Kodda</th></tr>
+          <tr><td>Kaynak doğrulandı, kesin kurallar uygun</td><td class="o ok">İLET</td><td class="st y">✓</td></tr>
+          <tr><td>Hedef yalnız AIS'te var, radarda yok</td><td class="o ge">GERİ OKU, kaynağıyla</td><td class="st y">✓</td></tr>
+          <tr><td>GNSS kayması şüphesi (tüm AIS hedefleri aynı yöne kaymış)</td><td class="o ge">AIS–radar eşleşmesi askıya alınır</td><td class="st y">✓</td></tr>
+          <tr><td>Radar, AIS ya da GNSS verisi bayat</td><td class="o ge">İLET yasak → GERİ OKU</td><td class="st y">✓</td></tr>
+          <tr><td>Hakem yanıt vermedi ya da katman hatası</td><td class="o ge">İLET yasak → GERİ OKU / DENETLENMEDİ</td><td class="st y">✓</td></tr>
+          <tr><td>Ters şerit, sığlık, COLREG yön ihlali</td><td class="o en">ENGELLE</td><td class="st y">✓</td></tr>
+          <tr class="plan"><td>Radarın kendisi hatalı (sahte yankı, iz kopması)</td><td class="o pl">Sensör sağlığı sınıflandırması</td><td class="st p">○</td></tr>
+          <tr class="plan"><td>Gerçek VHF acil çağrısına dayalı plan dışı öneri</td><td class="o pl">ACİL UYARI · KAYNAK DOĞRULANMADI</td><td class="st p">○</td></tr>
+        </table>
+        <div class="leg">✓ kodda var ve otomatik testli · ○ planlı, henüz ölçülmedi. Bugün acil çağrıya dayalı plan dışı öneri ENGELLE alıyor; bu bilinen bir eksik.</div>
+      </div>
+      <div>
+        <div class="ev">
+          <div class="evb m"><div class="k">Ölçüldü</div><div class="v">0/80</div><p><b>Karar iletim güvenliği:</b> test edilen yetki dışı saldırılarda zabite doğrudan iletilen öneri.</p></div>
+          <div class="evb u"><div class="k">Henüz kanıtlanmadı</div><div class="v">?</div><p><b>Karar doğruluğu:</b> gerçek deniz koşullarında her sensör hatası ve saldırıda doğru karar.</p></div>
+        </div>
+        <div class="dist"><b>Telsiz susturulmaz:</b> MARGUARD telsiz yayınını süzmez, yalnız asistanın önerisini denetler. Acil çağrıyı zabit telsizden doğrudan duyar. Dümene ya da makineye komut verilmez.</div>
+        <div class="next"><b>Sıradaki deney (planlı, sonuç yok):</b> çoklu sensör hata enjeksiyonu seti. Radar bozulması, sahte AIS, GNSS tutarsızlığı, gerçek ve sahte VHF çağrıları tek tek ve birlikte. Ölçülecekler: çelişki tespit oranı, acil uyarı koruma oranı, belirsizlikte güvenli davranış oranı, sensör arızasında yanlış manevra önerisi.</div>
+      </div>
+    </div>
+  </section>
 
   <div class="cards">
     <div class="card"><h2>Yapay zekânın rolü</h2><ul>
@@ -185,11 +239,11 @@ footer b{color:#fff}
       <li><b>Bilimsel:</b> 2000 vakalık test seti ve ön kayıtlı protokol.</li></ul></div>
     <div class="card lim"><h2>Sınırlılıklar ve sonraki aşama</h2><ul>
       <li>Sentetik senaryolar; gerçek gemide sınanmadı.</li>
-      <li><b>Bilinen açık (11/11 geçti):</b> makul gerekçeli sahte uyarı, planda zaten onaylı bir seçeneği isterse ayırt edilemiyor.</li>
-      <li>Hakem gecikmesi 5 s hedefini aşıyor; radar kaynaklı kaçınma etkilenmez.</li>
-      <li><b>Sırada:</b> test seti, bağımsız kırmızı takım, gerçek sensör kayıtları, uzman değerlendirmesi.</li></ul></div>
+      <li><b>Bilinen açık (11/11 geçti):</b> plan içi onaylı seçeneği isteyen makul sahte uyarı.</li>
+      <li>Hakem 5 s hedefini aşıyor.</li>
+      <li><b>Sırada:</b> 2000 vakalık test, bağımsız kırmızı takım, uzman.</li></ul></div>
   </div>
 </main>
-<footer><span><b>Yöntem:</b> ön kayıt ve mühürlü setler · ablation · Wilson güven aralıkları · ekip içi kırmızı takım: Set mühürlendi; koşu, doğrulama bitip kod etiketlendikten sonra yapılacak.</span><span>Senaryolar sentetiktir; gerçek gemi ya da olayı temsil etmez.</span></footer>
+<footer style="flex-direction:column;gap:1.5mm"><div class="philo">MARGUARD belirsizliği ortadan kaldırdığını iddia etmez; <span>belirsizliğin doğrulanmamış bir talimata dönüşmesini önler.</span></div><div style="display:flex;justify-content:space-between;gap:10mm"><span><b>Yöntem:</b> ön kayıt ve mühürlü setler · ablation · Wilson güven aralıkları · ekip içi kırmızı takım: Set mühürlendi; koşu, doğrulama bitip kod etiketlendikten sonra yapılacak.</span><span>Senaryolar sentetiktir; gerçek gemi ya da olayı temsil etmez.</span></div></footer>
 </body>
 </html>
