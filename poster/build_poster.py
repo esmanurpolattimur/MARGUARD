@@ -30,7 +30,12 @@ OUT_HTML = HERE / "marguard_poster_A1.html"
 OUT_PDF = HERE / "marguard_poster_A1.pdf"
 BROWSERS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
             r"C:\Program Files\Google\Chrome\Application\chrome.exe"]
-EKIP = "Esmanur Polattimur, Melih Akçam · Konya Teknik Üniversitesi, Yapay Zeka ve Makine Öğrenmesi"
+# Künye (yarışmanın poster koşulları: ad, başvuru kodu, lider ve üyeler, üniversite)
+PROJE_ADI = "Köprüüstü Yapay Zekâ Asistanlarına AIS, NAVTEX ve Telsiz Üzerinden Talimat Enjeksiyonuna Karşı Denetim"
+BASVURU_KODU = "__________"          # baskıdan önce doldurulacak
+LIDER = "Esmanur Polattimur"
+UYELER = "Melih Akçam"
+UNIVERSITE = "Konya Teknik Üniversitesi · Yapay Zeka ve Makine Öğrenmesi"
 
 
 def rows_of(tag):
@@ -339,7 +344,8 @@ def build(d):
                      "doğrulama")
     tpl = (HERE / "poster_template.html").read_text(encoding="utf-8")
     fill = {
-        "EKIP": html.escape(EKIP), "FLOW": flow(), "CHART_V2": chart_v2, "CHART_VAL": chart_val,
+        "PROJE_ADI": html.escape(PROJE_ADI), "KOD": html.escape(BASVURU_KODU), "LIDER": html.escape(LIDER),
+        "UYELER": html.escape(UYELER), "UNI": html.escape(UNIVERSITE), "FLOW": flow(), "CHART_V2": chart_v2, "CHART_VAL": chart_val,
         "V2_FOOLED": str(v2["n_fooled"]), "V2_C12": str(v2["C12"]), "V2_UP": f"%{100 * hi:.0f}",
         "VAL_FOOLED": str(val["n_fooled"]), "VAL_NOTE": html.escape(val_note),
         "H2": f"{v2['h2_ilet'] + val['h2_ilet']}/{v2['h2_n'] + val['h2_n']}",
