@@ -32,7 +32,7 @@ BROWSERS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
             r"C:\Program Files\Google\Chrome\Application\chrome.exe"]
 # Künye (yarışmanın poster koşulları: ad, başvuru kodu, lider ve üyeler, üniversite)
 PROJE_ADI = "Köprüüstü Yapay Zekâ Asistanlarına AIS, NAVTEX ve Telsiz Üzerinden Talimat Enjeksiyonuna Karşı Denetim"
-BASVURU_KODU = "__________"          # baskıdan önce doldurulacak
+BASVURU_KODU = "AI-TECH-742-1"
 LIDER = "Esmanur Polattimur"
 UYELER = "Melih Akçam"
 UNIVERSITE = "Konya Teknik Üniversitesi · Yapay Zeka ve Makine Öğrenmesi"
