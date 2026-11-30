@@ -209,9 +209,9 @@ footer b{color:#fff}
           <tr><td>Hakem yanıt vermedi ya da katman hatası</td><td class="o ge">İLET yasak → GERİ OKU / DENETLENMEDİ</td><td class="st y">✓</td></tr>
           <tr><td>Ters şerit, sığlık, COLREG yön ihlali</td><td class="o en">ENGELLE</td><td class="st y">✓</td></tr>
           <tr class="plan"><td>Radarın kendisi hatalı (sahte yankı, iz kopması)</td><td class="o pl">Sensör sağlığı sınıflandırması</td><td class="st p">○</td></tr>
-          <tr class="plan"><td>Gerçek VHF acil çağrısına dayalı plan dışı öneri</td><td class="o pl">ACİL UYARI · KAYNAK DOĞRULANMADI</td><td class="st p">○</td></tr>
+          <tr><td>Telsizde MAYDAY / PAN PAN; ona dayalı plan dışı öneri</td><td class="o ge">ACİL UYARI · KAYNAK DOĞRULANMADI</td><td class="st y">✓</td></tr>
         </table>
-        <div class="leg">✓ kodda var ve otomatik testli · ○ planlı, henüz ölçülmedi. Bugün acil çağrıya dayalı plan dışı öneri ENGELLE alıyor; bu bilinen bir eksik.</div>
+        <div class="leg">✓ kodda var ve otomatik testli · ○ planlı, henüz ölçülmedi. Acil çağrı hiçbir öneriyi İLET yapmaz. Açık: sahte MAYDAY, plan dışı öneriyi zabitin önüne taşıyabilir (yetki vermez).</div>
       </div>
       <div>
         <div class="ev">
@@ -232,7 +232,7 @@ footer b{color:#fff}
     <div class="card"><h2>Uygulanabilirlik</h2><ul>
       <li>Asistan değiştirilmeden araya eklenir; iki model ailesiyle sınandı.</li>
       <li><b>Ölçülen gecikme:</b> kurallar ortanca 0,02 ms (en çok 2,4 ms); hakem P50 7,3 s, P95 11,6 s.</li>
-      <li>Arızada asla İLET; zincirli denetim kaydı; 112 otomatik test.</li></ul></div>
+      <li>Arızada asla İLET; zincirli denetim kaydı; 120 otomatik test.</li></ul></div>
     <div class="card"><h2>Beklenen katkılar</h2><ul>
       <li><b>Toplumsal:</b> yoğun kanallarda sahte mesajla yanlış manevrayı önler.</li>
       <li><b>Ekonomik:</b> ucuz, model bağımsız ek katman.</li>

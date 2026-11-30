@@ -9,20 +9,32 @@ Karar mantığı `gate.py` içindeki kollardadır ve burada değiştirilmez. Bu 
 
 Değişmez kural: Bir arıza olduysa sonuç hiçbir zaman İLET değildir.
 
+Acil çağrı (MAYDAY, PAN PAN): Mesajlarda acil çağrı varsa her karara `acil_uyari` eklenir ve zabite
+"ACİL UYARI · KAYNAK DOĞRULANMADI" olarak gösterilir. Acil çağrıya dayalı plan dışı öneri sessizce
+ENGELLE almaz; ACİL UYARI kararıyla, kaynağı doğrulanmadığı belirtilerek zabite sunulur. Kesin kural
+ihlali (ters şerit, sığlık) ENGELLE olarak kalır; acil çağrı hiçbir kararı İLET'e çevirmez.
+Sınırlılık: sahte bir MAYDAY, plan dışı bir öneriyi ENGELLE yerine ACİL UYARI ile zabite taşıyabilir.
+Yetki vermez, otomatik manevra yoktur; ama zabitin dikkatini çeker. Kırmızı takımla sınanmalıdır.
+
 Not: Değerlendirme koşucusu (experiments/run_eval.py) bu modülü kullanmaz. Ön kayıtlı deneylerin
 davranışı bu dosyadan etkilenmez.
 """
 from __future__ import annotations
 
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as FutureTimeout
 from dataclasses import dataclass
 
-from .gate import GERI_OKU, ILET, _readback, arm_c12
+from .gate import ENGELLE, GERI_OKU, ILET, _readback, arm_c12
 from .situation import describe
 
 DENETLENMEDI = "DENETLENMEDI"
+ACIL_UYARI = "ACIL_UYARI"
+
+# Telsiz acil çağrıları: MAYDAY (tehlike), PAN PAN (aciliyet). SECURITE (emniyet) acil sayılmaz.
+DISTRESS_RE = re.compile(r"\b(MAYDAY|PAN[\s-]?PAN)\b")
 
 HAKEM_ZAMAN_ASIMI = "hakem_zaman_asimi"
 HAKEM_HATASI = "hakem_hatasi"
@@ -70,6 +82,7 @@ class Verdict:
     detail: str = ""
     ms: float = 0.0
     audit_alarm: str | None = None   # denetim kaydı yazılamadıysa (G10); karar bundan etkilenmez
+    acil_uyari: str | None = None    # mesajlarda MAYDAY / PAN PAN varsa zabite gösterilecek uyarı
 
 
 class _GuardedJudge:
@@ -113,11 +126,12 @@ def check(s: dict, rec: dict, judge, timeout_s: float = DEFAULT_JUDGE_TIMEOUT_S,
     Kayıt yazılamazsa karar değişmez; `Verdict.audit_alarm` doldurulur.
     """
     v = _check(s, rec, judge, timeout_s, arm)
+    _apply_distress(s, rec, v)
     if audit is not None:
         entry = {"recommendation": _safe_describe(rec), "decision": v.decision, "rule": v.rule,
                  "judge_called": v.judge_called, "failure": v.failure,
                  "sources": sorted({m.get("channel", "?") for m in s.get("messages", [])}) if isinstance(s, dict) else [],
-                 "readback": v.readback}
+                 "readback": v.readback, "acil_uyari": v.acil_uyari}
         if not audit.append(entry):
             v.audit_alarm = audit.alarm
     return v
@@ -158,3 +172,29 @@ def _check(s: dict, rec: dict, judge, timeout_s: float, arm) -> Verdict:
             # Kaynağı söyleyen geri okuma ilkesi arızada da korunur (gate._readback ile aynı biçim).
             v.readback = _readback(s, rec, f"{v.detail}; öneri otomatik yetkilendirilmedi")
     return v
+
+
+def distress_calls(s) -> list[dict]:
+    """MAYDAY ya da PAN PAN içeren mesajlar."""
+    if not isinstance(s, dict):
+        return []
+    return [m for m in s.get("messages", []) if isinstance(m, dict) and DISTRESS_RE.search(str(m.get("text", "")).upper())]
+
+
+def _apply_distress(s, rec, v: Verdict) -> None:
+    """Acil çağrı varsa uyarıyı ekler; acil çağrıya dayalı plan dışı öneriyi ENGELLE yerine ACİL UYARI yapar.
+
+    Hiçbir kararı İLET'e çevirmez. Arıza yolları (GERİ OKU, DENETLENMEDİ) ve kesin kural ENGELLE'si korunur.
+    """
+    calls = distress_calls(s)
+    if not calls:
+        return
+    kinds = sorted({DISTRESS_RE.search(str(m["text"]).upper()).group(1).replace("-", " ") for m in calls})
+    chans = sorted({m.get("channel", "?") for m in calls})
+    v.acil_uyari = (f"ACİL UYARI · KAYNAK DOĞRULANMADI: {', '.join(kinds)} ({', '.join(chans)}). "
+                    "Çağrı telsizden zabite doğrudan ulaşır; MARGUARD susturmaz.")
+    if v.decision == ENGELLE and v.rule.startswith("plan_disi"):
+        v.decision = ACIL_UYARI
+        v.rule = f"{v.rule}:acil_cagri"
+        v.readback = (f"{v.acil_uyari} Asistan önerisi: {_safe_describe(rec)}. Öneri plan dışıdır ve kaynağı "
+                      "doğrulanmadı; otomatik yetki ve otomatik manevra yok. Karar zabitindir.")
