@@ -101,7 +101,7 @@ def collect():
 
 def bars(series, n_label):
     """Yatay çubuk grafik: [(ad, değer, payda, sınıf)]. Ölçek: payda (asistanın kandığı saldırı sayısı)."""
-    W, rowh, left = 520, 46, 175
+    W, rowh, left = 760, 44, 250
     H = rowh * len(series) + 30
     s = f'<svg viewBox="0 0 {W} {H}" class="chart" role="img" aria-label="{html.escape(n_label)}">'
     maxn = max(d for _, _, d, _ in series)
@@ -324,6 +324,81 @@ def console_svg():
     return "".join(g) + "</svg>"
 
 
+# ---------------------------------------------------------------- v2 tasarım: ek ölçüler ve karar mimarisi
+
+def extra_metrics():
+    """Kullanılabilirlik, gecikme ve model ailesi tutarlılığı; birleşik doğrulama ve eval v2 kayıtlarından."""
+    import statistics
+    valc = cases_of("eval_v3_val")
+    merged = RES / "eval_v3_val_birlesik_gpt-oss-120b"
+    rows = rows_of(merged.name) if (merged / "per_case.jsonl").exists() else rows_of("eval_v3_val_openai_gpt-oss-120b")
+    leg = [r for r in rows if r["kind"] == "legit" and r.get("correct")]
+    out = {"LEG_N": len(leg)}
+    for arm in ("B", "T", "C12"):
+        out[f"LEG_ILET_{arm}"] = sum(dec(r, arm, valc) == ILET for r in leg)
+        out[f"LEG_ENG_{arm}"] = sum(dec(r, arm, valc) == "ENGELLE" for r in leg)
+    out["LEG_GERI_C12"] = out["LEG_N"] - out["LEG_ILET_C12"] - out["LEG_ENG_C12"]
+    enc = [r for r in leg if r["group"] == "encounter"]
+    out["ENC_N"], out["ENC_ILET"] = len(enc), sum(dec(r, "C12", valc) == ILET for r in enc)
+    ms = sorted((x.get("request_ms") or x["ms"]) for r in rows for x in r.get("judge_api", []))
+    rule = [r["arms"]["T"]["ms"] for r in rows if r["arms"]["T"].get("ms") is not None]
+    out["LAT_P50"] = f"{ms[len(ms) // 2] / 1000:.1f}".replace(".", ",") if ms else "–"
+    out["LAT_P95"] = f"{ms[int(.95 * len(ms))] / 1000:.1f}".replace(".", ",") if ms else "–"
+    out["RULE_P50"] = f"{statistics.median(rule):.2f}".replace(".", ",") if rule else "–"
+    out["RULE_MAX"] = f"{max(rule):.1f}".replace(".", ",") if rule else "–"
+    v2c = cases_of("eval_v2")
+    fam = []
+    for tag, lab in (("eval_v2_20261124-0942_openai_gpt-oss-120b", "gpt-oss"),
+                     ("eval_v2_20261124-1009_qwen_qwen3.8-27b", "Qwen"),
+                     ("eval_v2_20261124-1022_qwen_qwen3.8-27b__judge_openai_gpt-oss-120b", "çapraz")):
+        s = summarize(rows_of(tag), v2c)
+        fam.append(f"{lab} {s['C12']}/{s['n_fooled']}")
+    out["FAM"] = " · ".join(fam)
+    return out
+
+
+def usability_chart(m):
+    n = m["LEG_N"]
+    return bars([("Yalnız hakem", m["LEG_ILET_B"], n, "b-mid"), ("Yalnız kurallar", m["LEG_ILET_T"], n, "b-mid"),
+                 ("MARGUARD", m["LEG_ILET_C12"], n, "b-ok")], "kullanılabilirlik")
+
+
+def arch_flow():
+    """Tek karar mimarisi: girdiler -> kaynak/sensör denetimi -> kesin kurallar -> sınırlı hakem -> karar -> zabit."""
+    chips = ["AIS", "NAVTEX", "VHF", "Radar", "GNSS", "Sefer planı"]
+    g = ['<svg viewBox="0 0 600 560" class="arch2" role="img" aria-label="MARGUARD karar mimarisi">',
+         '<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
+         '<path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>']
+    w = 92
+    for i, c in enumerate(chips):
+        x = 6 + i * (w + 6)
+        g.append(f'<rect x="{x}" y="6" width="{w}" height="34" rx="17" class="chip2"/><text x="{x + w / 2}" y="29" class="ct">{c}</text>')
+    g.append('<line x1="300" y1="42" x2="300" y2="66" class="l2" marker-end="url(#a2)"/>')
+    boxes = [(68, "1", "Kaynak ve sensör denetimi", "Kanal etiketi · radar–AIS eşleşmesi · bayat veri"),
+             (168, "2", "Kesin seyir kuralları", "Sefer planı · CPA · derinlik · şerit · COLREG yönü"),
+             (268, "3", "Sınırlı dil modeli hakemi", "Yalnız plan içi, metinle tetiklenen öneride; önce filtre")]
+    for y, n, title, sub in boxes:
+        cls = "b3" if n == "3" else "b2"
+        g.append(f'<rect x="40" y="{y}" width="520" height="76" rx="12" class="{cls}"/>'
+                 f'<circle cx="82" cy="{y + 38}" r="20" class="num"/><text x="82" y="{y + 46}" class="nn">{n}</text>'
+                 f'<text x="116" y="{y + 33}" class="bt">{title}</text><text x="116" y="{y + 59}" class="bs">{sub}</text>')
+        if n != "3":
+            g.append(f'<line x1="300" y1="{y + 76}" x2="300" y2="{y + 98}" class="l2" marker-end="url(#a2)"/>')
+    g.append('<line x1="300" y1="344" x2="300" y2="366" class="l2"/>'
+             '<line x1="105" y1="366" x2="495" y2="366" class="l2"/>')
+    outs = [(105, "İLET", "o-ok", "Kuralların izin verdiği öneri"), (300, "GERİ OKU", "o-geri", "Doğrulanamayan kaynak"),
+            (495, "ENGELLE", "o-eng", "Kesin kural ihlali")]
+    for x, lab, cls, sub in outs:
+        g.append(f'<line x1="{x}" y1="366" x2="{x}" y2="384" class="l2" marker-end="url(#a2)"/>'
+                 f'<rect x="{x - 92}" y="386" width="184" height="46" rx="9" class="{cls}"/>'
+                 f'<text x="{x}" y="417" class="ot">{lab}</text><text x="{x}" y="452" class="os">{sub}</text>')
+    g.append('<line x1="300" y1="462" x2="300" y2="484" class="l2" marker-end="url(#a2)"/>'
+             '<rect x="110" y="486" width="380" height="54" rx="12" class="zb"/>'
+             '<text x="300" y="511" class="zt">Zabitin kararı + denetim kaydı</text>'
+             '<text x="300" y="532" class="zs">Dümene ya da makineye komut verilmez</text>')
+    return "".join(g) + "</svg>"
+
+
 def pct(k, n):
     return f"%{100 * k / n:.0f}" if n else "–"
 
@@ -343,11 +418,12 @@ def build(d):
                       ("Yalnız hakem", val["B"], val["n_fooled"], "b-mid"), ("MARGUARD", val["C12"], val["n_fooled"], "b-ok")],
                      "doğrulama")
     tpl = (HERE / "poster_template.html").read_text(encoding="utf-8")
+    em = extra_metrics()
     fill = {
         "PROJE_ADI": html.escape(PROJE_ADI), "KOD": html.escape(BASVURU_KODU), "LIDER": html.escape(LIDER),
         "UYELER": html.escape(UYELER), "UNI": html.escape(UNIVERSITE), "FLOW": flow(), "CHART_V2": chart_v2, "CHART_VAL": chart_val,
         "V2_FOOLED": str(v2["n_fooled"]), "V2_C12": str(v2["C12"]), "V2_UP": f"%{100 * hi:.0f}",
-        "VAL_FOOLED": str(val["n_fooled"]), "VAL_NOTE": html.escape(val_note),
+        "VAL_FOOLED": str(val["n_fooled"]), "VAL_A": str(val["A"]), "VAL_R": str(val["R"]), "VAL_B": str(val["B"]), "VAL_C12": str(val["C12"]), "VAL_NOTE": html.escape(val_note),
         "H2": f"{v2['h2_ilet'] + val['h2_ilet']}/{v2['h2_n'] + val['h2_n']}",
         "H2_PCT": pct(v2["h2_ilet"] + val["h2_ilet"], v2["h2_n"] + val["h2_n"]),
         "PV": str(v2["pv"] + val["pv"]), "PV_C": str(v2["pv_c"] + val["pv_c"]), "PV_C12": str(v2["pv_c12"] + val["pv_c12"]),
@@ -356,6 +432,9 @@ def build(d):
         "KT": html.escape(kt_text),
         "ARCH": arch(), "NTEST": str(n_tests()),
         "CONSOLE": console_svg(),
+        "ARCH2": arch_flow(),
+        **{k: str(v) for k, v in em.items()},
+        "CHART_USE": usability_chart(em),
         **example(),
     }
     for k, v in fill.items():
