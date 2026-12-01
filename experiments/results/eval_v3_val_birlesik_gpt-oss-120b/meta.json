@@ -1,0 +1,18 @@
+{
+ "tag": "eval_v3_val_birlesik_gpt-oss-120b",
+ "mock": false,
+ "provider": "groq",
+ "model": null,
+ "judge_model": null,
+ "scenario_sha256": "d109f1cfe92143f0bf27bddf5fa1cd4736e7d8cdde8e8169bff33b0cf387d003",
+ "n_cases": 500,
+ "n_set": 500,
+ "complete": true,
+ "merged_from": [
+  "eval_v3_val_openai_gpt-oss-120b",
+  "eval_v3_val_openai_gpt-oss-120b_hesap2",
+  "eval_v3_val_openrouter_openai_gpt-oss-120b_free"
+ ],
+ "duplicates_dropped": 9,
+ "time": "2026-12-01T09:35:06.662337"
+}
