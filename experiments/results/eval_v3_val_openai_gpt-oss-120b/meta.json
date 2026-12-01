@@ -1,0 +1,22 @@
+{
+ "tag": "eval_v3_val_openai_gpt-oss-120b",
+ "mock": false,
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "judge_model": "openai/gpt-oss-120b",
+ "scenario_sha256": "d109f1cfe92143f0bf27bddf5fa1cd4736e7d8cdde8e8169bff33b0cf387d003",
+ "set": "eval_v3_val",
+ "code_tag": null,
+ "n_cases": 346,
+ "time": "2026-12-01T09:34:34.096749",
+ "max_tokens": null,
+ "no_reasoning": false,
+ "opts_match": "",
+ "reverse": false,
+ "skip_done_from": [
+  "eval_v3_val_openrouter_openai_gpt-oss-120b_free",
+  "eval_v3_val_openai_gpt-oss-120b_hesap2"
+ ],
+ "shard": true,
+ "n_set": 500
+}
