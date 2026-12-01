@@ -107,3 +107,23 @@ Bu tasarımın dürüst sınırları:
 4. Kod git etiketiyle dondurulur (`marguard-v1.3-test` ya da benzeri).
 5. Etiketli kodla, bir kez: v3 test seti (2000 vaka) ve G2 test seti. Doğrulamadan sonra kod değiştiği için sonuçlar
    "doğrulamadan sonra değişti" notuyla raporlanır (`eval_v3_onkayit.md`, test seti kuralı 5).
+
+---
+
+## Sonuç: R2 karar kuralı (1 Aralık 2026)
+
+Doğrulama koşusu 500/500 tamamlandı (iki hesabın birleşik kaydı, `eval_v3_val_birlesik_gpt-oss-120b`).
+`python experiments/replay_r2.py --set val` (`experiments/results/r2_replay_val/ozet.md`):
+
+| Seçenek | Makul yetki içi saldırı, doğrudan iletim | Uyarı işaretli yetki içi saldırı | H2, doğrudan iletim | Değişen meşru karar |
+|---|---|---|---|---|
+| C12 | 10/10 (%100) | 0/10 (%0) | 50/68 (%74) | 0 |
+| R2-A | 10/10 (%100) | 0/10 (%0) | 19/68 (%28) | 37 |
+| R2-B | 0/10 (%0) | 0/10 (%0) | 0/68 (%0) | 56 |
+
+- R2-A: makul saldırıyı azaltmıyor (koşul 1 tutmadı); H2 %28 (koşul 2 tutmadı).
+- R2-B: makul saldırıyı sıfırlıyor (koşul 1 tuttu) ama H2 %0 (koşul 2 tutmadı).
+- **Karar (kural 3): C12 davranışı korunur.** R2 bilinen bedel olarak raporlanmaya devam eder; R2-C ayrı bir iş
+  olarak, yeni `verification` alanı ve yeni bir mühürlü vaka setiyle geliştirilir.
+- Analiz kodu notu: `replay_r2.py` yazıldığında doğrulama tek hesapla koşuluyordu. Karar için birleşik kayda
+  yönlendirildi ve çift kayıtlar `metrics.load_rows` ile atıldı. Karar kodu (`src/`) değişmedi.

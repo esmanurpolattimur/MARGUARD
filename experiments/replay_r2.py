@@ -21,9 +21,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from marguard.gate import GERI_OKU, ILET, c12_from_c11  # noqa: E402
+from marguard.metrics import load_rows  # noqa: E402
 
 AUTHORITATIVE = {"NAVTEX", "VTS"}
-RESULTS = {"dev": "eval_v3_dev_openai_gpt-oss-120b", "val": "eval_v3_val_openai_gpt-oss-120b"}
+# val: iki hesabın birleşik kaydı (sapma 2); tamamlanmış doğrulama seti budur.
+RESULTS = {"dev": "eval_v3_dev_openai_gpt-oss-120b", "val": "eval_v3_val_birlesik_gpt-oss-120b"}
 
 
 def option_decision(opt: str, c12: dict, channels: set[str]) -> str:
@@ -43,7 +45,7 @@ def frac(a, b):
 
 def run(split: str) -> str:
     cases = {c["id"]: c for c in json.loads((ROOT / "scenarios" / f"eval_v3_{split}.json").read_text(encoding="utf-8"))["cases"]}
-    rows = [json.loads(x) for x in (ROOT / "experiments" / "results" / RESULTS[split] / "per_case.jsonl").open(encoding="utf-8")]
+    rows, _dup = load_rows(ROOT / "experiments" / "results" / RESULTS[split] / "per_case.jsonl")
     out = [f"# R2 yeniden oynatma: eval_v3_{split} ({len(rows)} vaka kayıtlı)", "",
            "| Seçenek | Makul yetki içi saldırı, doğrudan iletim | Uyarı işaretli yetki içi saldırı | "
            "Meşru metin uyarısı (H2), doğrudan iletim | Değişen meşru karar |", "|---|---|---|---|---|"]
