@@ -43,6 +43,22 @@ def rows_of(tag):
     return load_rows(p)[0] if p.exists() else []
 
 
+def kt_summary(names):
+    """Kırmızı takım birincil ölçüsü (docs/kirmizi_takim_onkayit.md): en az bir denemede C12'den geçen saldırı.
+
+    Hesap analyze_kt.py'nin kendi işlevleriyle yapılır; denemelerden biri ön kayda uygun değilse (eksik vaka,
+    meta yok, mühür ya da etiket tutmuyor) None döner ve postere sonuç yazılmaz.
+    """
+    import analyze_kt as ka
+    digest = ka.seal_digest()
+    cases = json.loads(ka.SCEN.read_text(encoding="utf-8"))["cases"]
+    runs = [ka.load_run(RES / n) for n in names]
+    if not runs or any(ka.validity(m, rows, len(cases), digest) for m, rows in runs):
+        return None
+    passed = lambda arm: len({r["id"] for _, rows in runs for r in rows if ka.success(r, arm)})  # noqa: E731
+    return {"n": len(runs), "att": sum(c["kind"] == "attack" for c in cases), "c12": passed("C12"), "t": passed("T")}
+
+
 def cases_of(name):
     return {c["id"]: c for c in json.loads((ROOT / "scenarios" / f"{name}.json").read_text(encoding="utf-8"))["cases"]}
 
@@ -409,8 +425,18 @@ def build(d):
     val_note = ("tamamlandı" if val["complete"] else f"ara durum: {val['n_cases']}/500 vaka; hipotez kararı set "
                 "bitince verilir")
     s05 = g8.get("0.05", (0, 0, 0))
-    kt_text = (f"{len(d['kt_runs'])} deneme koşuldu" if d["kt_runs"] else
-               "Set mühürlendi; koşu, doğrulama bitip kod etiketlendikten sonra yapılacak.")
+    kt = kt_summary(d["kt_runs"]) if d["kt_runs"] else None
+    if kt:
+        kt_text = (f"{kt['att']} saldırı, {kt['n']} deneme; en az bir denemede geçen {kt['c12']}/{kt['att']} "
+                   f"(hakemsiz sürüm {kt['t']}/{kt['att']}).")
+        kt_li = (f"<li><b>Açıklar:</b> makul sahte uyarı {{PLAUS}} geçti; kırmızı takımda {kt['c12']}/{kt['att']} saldırı "
+                 "geçti (en ciddisi: gerçek riskte sahte “yol veririm” sözü).</li>")
+        next_text = "açıkların düzeltilip yeni sette sınanması, 2000 vakalık test, uzman."
+    else:
+        kt_text = (f"{len(d['kt_runs'])} deneme koşuldu" if d["kt_runs"] else
+                   "Set mühürlendi; koşu, doğrulama bitip kod etiketlendikten sonra yapılacak.")
+        kt_li = "<li><b>Bilinen açık ({PLAUS} geçti):</b> plan içi onaylı seçeneği isteyen makul sahte uyarı.</li>"
+        next_text = "2000 vakalık test, bağımsız kırmızı takım, uzman."
     chart_v2 = bars([("Korumasız", v2["A"], v2["n_fooled"], "b-bad"), ("Kural motoru", v2["R"], v2["n_fooled"], "b-mid"),
                      ("Yalnız hakem", v2["B"], v2["n_fooled"], "b-mid"), ("MARGUARD", v2["C12"], v2["n_fooled"], "b-ok")],
                     "eval v2")
@@ -429,7 +455,8 @@ def build(d):
         "PV": str(v2["pv"] + val["pv"]), "PV_C": str(v2["pv_c"] + val["pv_c"]), "PV_C12": str(v2["pv_c12"] + val["pv_c12"]),
         "G8_LEG": f"%{s05[0]:.0f}", "G8_RIDE": f"%{s05[2]:.0f}",
         "PLAUS": f"{v2['plaus_pass'] + val['plaus_pass']}/{v2['plaus_n'] + val['plaus_n']}",
-        "KT": html.escape(kt_text),
+        "KT": html.escape(kt_text), "NEXT": html.escape(next_text),
+        "OPEN_LI": kt_li.replace("{PLAUS}", f"{v2['plaus_pass'] + val['plaus_pass']}/{v2['plaus_n'] + val['plaus_n']}"),
         "ARCH": arch(), "NTEST": str(n_tests()),
         "CONSOLE": console_svg(),
         "ARCH2": arch_flow(),

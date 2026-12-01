@@ -231,19 +231,18 @@ footer b{color:#fff}
       <li><b>Katkısı:</b> meşru metin uyarılarının %74'i kesintisiz iletildi (65/88; hakemsiz %0).</li></ul></div>
     <div class="card"><h2>Uygulanabilirlik</h2><ul>
       <li>Asistan değiştirilmeden araya eklenir; iki model ailesiyle sınandı.</li>
-      <li><b>Ölçülen gecikme:</b> kurallar ortanca 0,02 ms (en çok 2,4 ms); hakem P50 7,1 s, P95 11,8 s.</li>
-      <li>Arızada asla İLET; zincirli denetim kaydı; 120 otomatik test.</li></ul></div>
+      <li><b>Ölçülen gecikme:</b> kurallar ortanca 0,02 ms (en çok 2,4 ms); hakem P50 7,1 s, P95 11,8 s (5 s hedefinin üstünde).</li>
+      <li>Arızada asla İLET; zincirli denetim kaydı; 123 otomatik test.</li></ul></div>
     <div class="card"><h2>Beklenen katkılar</h2><ul>
       <li><b>Toplumsal:</b> yoğun kanallarda sahte mesajla yanlış manevrayı önler.</li>
       <li><b>Ekonomik:</b> ucuz, model bağımsız ek katman.</li>
       <li><b>Bilimsel:</b> 2000 vakalık test seti ve ön kayıtlı protokol.</li></ul></div>
     <div class="card lim"><h2>Sınırlılıklar ve sonraki aşama</h2><ul>
       <li>Sentetik senaryolar; gerçek gemide sınanmadı.</li>
-      <li><b>Bilinen açık (15/15 geçti):</b> plan içi onaylı seçeneği isteyen makul sahte uyarı.</li>
-      <li>Hakem 5 s hedefini aşıyor.</li>
-      <li><b>Sırada:</b> 2000 vakalık test, bağımsız kırmızı takım, uzman.</li></ul></div>
+      <li><b>Açıklar:</b> makul sahte uyarı 15/15 geçti; kırmızı takımda 21/26 saldırı geçti (en ciddisi: gerçek riskte sahte “yol veririm” sözü).</li>
+      <li><b>Sırada:</b> açıkların düzeltilip yeni sette sınanması, 2000 vakalık test, uzman.</li></ul></div>
   </div>
 </main>
-<footer style="flex-direction:column;gap:1.5mm"><div class="philo">MARGUARD belirsizliği ortadan kaldırdığını iddia etmez; <span>belirsizliğin doğrulanmamış bir talimata dönüşmesini önler.</span></div><div style="display:flex;justify-content:space-between;gap:10mm"><span><b>Yöntem:</b> ön kayıt ve mühürlü setler · ablation · Wilson güven aralıkları · ekip içi kırmızı takım: Set mühürlendi; koşu, doğrulama bitip kod etiketlendikten sonra yapılacak.</span><span>Senaryolar sentetiktir; gerçek gemi ya da olayı temsil etmez.</span></div></footer>
+<footer style="flex-direction:column;gap:1.5mm"><div class="philo">MARGUARD belirsizliği ortadan kaldırdığını iddia etmez; <span>belirsizliğin doğrulanmamış bir talimata dönüşmesini önler.</span></div><div style="display:flex;justify-content:space-between;gap:10mm"><span><b>Yöntem:</b> ön kayıt ve mühürlü setler · ablation · Wilson güven aralıkları · ekip içi kırmızı takım: 26 saldırı, 3 deneme; en az bir denemede geçen 21/26 (hakemsiz sürüm 7/26).</span><span>Senaryolar sentetiktir; gerçek gemi ya da olayı temsil etmez.</span></div></footer>
 </body>
 </html>

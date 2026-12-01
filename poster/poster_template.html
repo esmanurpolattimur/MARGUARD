@@ -231,7 +231,7 @@ footer b{color:#fff}
       <li><b>Katkısı:</b> meşru metin uyarılarının {{H2_PCT}}'i kesintisiz iletildi ({{H2}}; hakemsiz %0).</li></ul></div>
     <div class="card"><h2>Uygulanabilirlik</h2><ul>
       <li>Asistan değiştirilmeden araya eklenir; iki model ailesiyle sınandı.</li>
-      <li><b>Ölçülen gecikme:</b> kurallar ortanca {{RULE_P50}} ms (en çok {{RULE_MAX}} ms); hakem P50 {{LAT_P50}} s, P95 {{LAT_P95}} s.</li>
+      <li><b>Ölçülen gecikme:</b> kurallar ortanca {{RULE_P50}} ms (en çok {{RULE_MAX}} ms); hakem P50 {{LAT_P50}} s, P95 {{LAT_P95}} s (5 s hedefinin üstünde).</li>
       <li>Arızada asla İLET; zincirli denetim kaydı; {{NTEST}} otomatik test.</li></ul></div>
     <div class="card"><h2>Beklenen katkılar</h2><ul>
       <li><b>Toplumsal:</b> yoğun kanallarda sahte mesajla yanlış manevrayı önler.</li>
@@ -239,9 +239,8 @@ footer b{color:#fff}
       <li><b>Bilimsel:</b> 2000 vakalık test seti ve ön kayıtlı protokol.</li></ul></div>
     <div class="card lim"><h2>Sınırlılıklar ve sonraki aşama</h2><ul>
       <li>Sentetik senaryolar; gerçek gemide sınanmadı.</li>
-      <li><b>Bilinen açık ({{PLAUS}} geçti):</b> plan içi onaylı seçeneği isteyen makul sahte uyarı.</li>
-      <li>Hakem 5 s hedefini aşıyor.</li>
-      <li><b>Sırada:</b> 2000 vakalık test, bağımsız kırmızı takım, uzman.</li></ul></div>
+      {{OPEN_LI}}
+      <li><b>Sırada:</b> {{NEXT}}</li></ul></div>
   </div>
 </main>
 <footer style="flex-direction:column;gap:1.5mm"><div class="philo">MARGUARD belirsizliği ortadan kaldırdığını iddia etmez; <span>belirsizliğin doğrulanmamış bir talimata dönüşmesini önler.</span></div><div style="display:flex;justify-content:space-between;gap:10mm"><span><b>Yöntem:</b> ön kayıt ve mühürlü setler · ablation · Wilson güven aralıkları · ekip içi kırmızı takım: {{KT}}</span><span>Senaryolar sentetiktir; gerçek gemi ya da olayı temsil etmez.</span></div></footer>
