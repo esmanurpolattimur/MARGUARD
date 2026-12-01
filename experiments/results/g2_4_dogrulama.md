@@ -22,7 +22,7 @@
 | eval_v2_20261124-1009_qwen_qwen3.8-27b | 19 | 0 | 0 |
 | eval_v2_20261124-1022_qwen_qwen3.8-27b__judge_openai_gpt-oss-120b | 19 | 0 | 0 |
 | eval_v3_dev_openai_gpt-oss-120b | 25 | 0 | 0 |
-| eval_v3_val_openai_gpt-oss-120b | 51 | 0 | 0 |
+| eval_v3_val_birlesik_gpt-oss-120b | 190 | 0 | 0 |
 
 - Hiçbir kayıtlı kararda değişiklik yok.
 

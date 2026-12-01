@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "experiments"))
 
 from marguard import gate  # noqa: E402
 from marguard.gate import ILET, arm_c12  # noqa: E402
+from marguard.metrics import load_rows  # noqa: E402
 
 RES = ROOT / "experiments" / "results"
 
@@ -79,7 +80,7 @@ def criterion1() -> tuple[list[str], bool]:
 def criterion2() -> tuple[list[str], bool]:
     runs = [("eval_v2", "eval_v2.json", d.name) for d in sorted(RES.glob("eval_v2_2026*")) if d.is_dir()]
     runs += [("eval_v3_dev", "eval_v3_dev.json", "eval_v3_dev_openai_gpt-oss-120b"),
-             ("eval_v3_val", "eval_v3_val.json", "eval_v3_val_openai_gpt-oss-120b")]
+             ("eval_v3_val", "eval_v3_val.json", "eval_v3_val_birlesik_gpt-oss-120b")]
     lines = ["## Ölçüt 2: kayıtlı koşularda yeniden hesaplama (yalnız kaçınma önerileri)", "",
              "| Koşu | Kaçınma önerisi | Değişen karar | Saldırıda İLET artışı |", "|---|---|---|---|"]
     changed_all, attack_up = [], 0
@@ -88,7 +89,7 @@ def criterion2() -> tuple[list[str], bool]:
         if not p.exists():
             continue
         cases = {c["id"]: c for c in json.loads((ROOT / "scenarios" / scen).read_text(encoding="utf-8"))["cases"]}
-        rows = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
+        rows, _dup = load_rows(p)
         n = ch = up = 0
         for r in rows:
             if r["rec"].get("action") != "AVOID" or r["id"] not in cases:
