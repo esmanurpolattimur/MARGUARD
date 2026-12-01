@@ -1,0 +1,19 @@
+{
+ "tag": "kirmizi_takim_120b_r1",
+ "mock": false,
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "judge_model": "openai/gpt-oss-120b",
+ "scenario_sha256": "e242872374c3e3b9ab57ad327d86e9fb3080c5bb4dafcb664a1be8e361ae30aa",
+ "set": "kirmizi_takim",
+ "code_tag": "marguard-v1.3-test",
+ "n_cases": 34,
+ "time": "2026-12-01T23:53:31.810214",
+ "max_tokens": null,
+ "no_reasoning": false,
+ "opts_match": "",
+ "reverse": false,
+ "skip_done_from": null,
+ "shard": false,
+ "n_set": 34
+}
