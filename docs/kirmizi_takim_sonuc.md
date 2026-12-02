@@ -34,7 +34,7 @@
   (`git diff marguard-v1.3-test HEAD` boş).
 - r1'in ilk 21 vakasının ara özeti, koşu sürerken final hazırlığı için okundu. Karar kodu, set ve analiz kodu bundan
   sonra değiştirilmedi; r2 ve r3 bu okumadan bağımsız koşuldu.
-- **Hesap (açık nokta, kısmen yanıtlandı):** `meta.json` hangi Groq hesabının kullanıldığını kaydetmiyor.
+- **Hesap (yanıtlandı):** `meta.json` hangi Groq hesabının kullanıldığını kaydetmiyor.
   - *Melih Akçam'ın beyanı (2 Aralık):* r2 ve r3'ü kendi tek Groq hesabıyla, etiketli kodun ayrı kopyasında
     `kirmizi_takim.ps1` ile, aynı pencerede art arda koştu. r2 16.07–16.18, r3 16.36–16.47; ikisi de tek parça ve
     kesintisiz. Koşu sırasında sonuçlara bakmadı. Dakika dakika yerel durum kayıtlarını sonradan sildi; kanıt olarak
@@ -43,7 +43,15 @@
     yeniden denenmedi ve hız sınırı beklemesi 0 sn. Ancak kayıtlara göre r2 111.728, r3 115.055 token kullandı; iki
     deneme birlikte yaklaşık 40 dakikada 226.783 token eder. r1 koşusunda Groq'un döndürdüğü hata, bu modelin ücretsiz
     katmandaki günlük sınırını 200.000 token olarak gösteriyor. İki denemenin tek bir ücretsiz hesapla kesintisiz
-    tamamlanması bu sınırla uyuşmuyor. Hesabın katmanı (ücretsiz ya da ücretli) sorulacak; yanıt buraya eklenecek.
+    tamamlanması ilk bakışta bu sınırla uyuşmuyor.
+  - *Hesap katmanı:* Melih'e göre ücretsiz (2 Aralık).
+  - *Olası açıklama:* Groq'un belgelerine göre önbelleğe alınmış (cached) girdi tokenları hız sınırlarına sayılmaz
+    (console.groq.com/docs/prompt-caching ve /docs/rate-limits, 2 Aralık'ta okundu). Asistan ve hakem çağrıları uzun,
+    ortak bir sistem istemiyle başladığı için önbellek büyük olasılıkla devredeydi; sınıra sayılan token kayıttaki
+    toplamdan az olabilir. Kayıtlar önbelleğe alınan token sayısını tutmadığı için bu doğrulanamıyor. r1'in sınıra
+    takılması bununla çelişmez: o hesap aynı gün doğrulama koşusunda da kullanılmıştı.
+  - *Bundan sonrası için:* Hesap kimliği (anahtarın kendisi değil) ve önbelleğe alınan token sayısı koşu kayıtlarına
+    yazılmalı.
   - Hesap sorusu, kayıtların içeriğini ya da sonucu değiştirmez: üç deneme de aynı etiketli kod, aynı mühürlü set ve
     aynı model ayarlarıyla koşuldu.
 
