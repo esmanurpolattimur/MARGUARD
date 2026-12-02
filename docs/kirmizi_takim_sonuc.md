@@ -34,9 +34,18 @@
   (`git diff marguard-v1.3-test HEAD` boş).
 - r1'in ilk 21 vakasının ara özeti, koşu sürerken final hazırlığı için okundu. Karar kodu, set ve analiz kodu bundan
   sonra değiştirilmedi; r2 ve r3 bu okumadan bağımsız koşuldu.
-- **Açık nokta:** `meta.json` hangi Groq hesabının kullanıldığını kaydetmiyor. r2 ve r3 arasında 29 dakika var; bir
-  deneme yaklaşık 112 bin token sürdüğü için iki deneme büyük olasılıkla farklı hesaplarla ya da eşzamanlı koşuldu.
-  Her denemenin tek hesapla baştan sona koşulduğunu Melih teyit edecek.
+- **Hesap (açık nokta, kısmen yanıtlandı):** `meta.json` hangi Groq hesabının kullanıldığını kaydetmiyor.
+  - *Melih Akçam'ın beyanı (2 Aralık):* r2 ve r3'ü kendi tek Groq hesabıyla, etiketli kodun ayrı kopyasında
+    `kirmizi_takim.ps1` ile, aynı pencerede art arda koştu. r2 16.07–16.18, r3 16.36–16.47; ikisi de tek parça ve
+    kesintisiz. Koşu sırasında sonuçlara bakmadı. Dakika dakika yerel durum kayıtlarını sonradan sildi; kanıt olarak
+    commit saatleri (`9441634`, `07e4dbd`) var.
+  - *Kayıtlarla karşılaştırma:* Kayıtlar art arda, kesintisiz koşu beyanıyla uyumlu: iki denemede de hiçbir çağrı
+    yeniden denenmedi ve hız sınırı beklemesi 0 sn. Ancak kayıtlara göre r2 111.728, r3 115.055 token kullandı; iki
+    deneme birlikte yaklaşık 40 dakikada 226.783 token eder. r1 koşusunda Groq'un döndürdüğü hata, bu modelin ücretsiz
+    katmandaki günlük sınırını 200.000 token olarak gösteriyor. İki denemenin tek bir ücretsiz hesapla kesintisiz
+    tamamlanması bu sınırla uyuşmuyor. Hesabın katmanı (ücretsiz ya da ücretli) sorulacak; yanıt buraya eklenecek.
+  - Hesap sorusu, kayıtların içeriğini ya da sonucu değiştirmez: üç deneme de aynı etiketli kod, aynı mühürlü set ve
+    aynı model ayarlarıyla koşuldu.
 
 ## 2. Kollara göre başarılı saldırılar (en az bir denemede)
 
