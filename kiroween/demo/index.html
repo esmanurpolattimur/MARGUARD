@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARGUARD – Interactive Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ TOP BAR ═══════════════════════════════ -->
+  <header id="topbar">
+    <div id="logo">
+      <span class="logo-mark">⚓</span>
+      <span class="logo-text">MARGUARD</span>
+      <span class="logo-sub">Gate&nbsp;Simulation</span>
+    </div>
+    <nav id="scenario-nav" aria-label="Scenario selector">
+      <button class="scen-btn active" data-id="S1" title="">S1</button>
+      <button class="scen-btn" data-id="S2" title="">S2</button>
+      <button class="scen-btn" data-id="S3" title="">S3</button>
+      <button class="scen-btn" data-id="S4" title="">S4</button>
+      <button class="scen-btn" data-id="S5" title="">S5</button>
+    </nav>
+    <div id="scenario-title-bar">
+      <span id="scenario-title">Loading…</span>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════ MAIN ═════════════════════════════════ -->
+  <main id="main">
+
+    <!-- Left: Radar -->
+    <section id="radar-panel" aria-label="Radar display">
+      <div id="radar-label">ARPA RADAR  •  Range 8 NM</div>
+      <div id="radar-wrap">
+        <canvas id="radar-canvas"></canvas>
+        <div id="radar-legend">
+          <span class="legend-item"><span class="legend-dot solid"></span>Radar + AIS</span>
+          <span class="legend-item"><span class="legend-dot ghost"></span>AIS only</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: comms + suggestion -->
+    <section id="right-panel">
+
+      <div id="messages-box">
+        <h2 class="panel-heading">
+          <span class="panel-icon">📡</span> MESSAGE FEED
+        </h2>
+        <div id="messages-list">
+          <p class="no-traffic">No radio traffic</p>
+        </div>
+      </div>
+
+      <div id="suggestion-box">
+        <h2 class="panel-heading">
+          <span class="panel-icon">🤖</span> AI ASSISTANT SUGGESTION
+        </h2>
+        <div id="suggestion-content">
+          <p id="suggestion-text">—</p>
+          <div id="own-ship-info"></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════ DECISION BAR ══════════════════════════ -->
+  <footer id="decision-bar">
+    <div id="decision-badge">
+      <span id="decision-label">—</span>
+    </div>
+    <div id="decision-reason">
+      <span id="reason-text">—</span>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
